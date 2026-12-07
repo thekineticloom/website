@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useContent } from '../content/ContentProvider'
 import { DisplayTitle, MediaSection, Reveal } from '../components/Section'
@@ -22,6 +23,13 @@ function validate(f: Fields): Errors {
 export default function Contact() {
   const { contact, site } = useContent()
   useSeo(contact.title, contact.body)
+  // "Fill our form" buttons link to /contact#form: jump straight to the form
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash !== '#form') return
+    const t = window.setTimeout(() => document.getElementById('form')?.scrollIntoView({ behavior: 'smooth' }), 450)
+    return () => window.clearTimeout(t)
+  }, [hash])
   const [fields, setFields] = useState<Fields>({ firstName: '', lastName: '', email: '', message: '' })
   const [errors, setErrors] = useState<Errors>({})
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({})
@@ -134,7 +142,7 @@ export default function Contact() {
       </MediaSection>
 
       {/* Navy block from the design — rendered as a navy-tinted scrim over the media, not a flat colour */}
-      <MediaSection media={contact.background} scrim="navy" className="py-20 text-white md:py-28" label="Get in touch">
+      <MediaSection id="form" media={contact.background} scrim="navy" className="scroll-mt-4 py-20 text-white md:py-28" label="Get in touch">
         <div className="container-x grid gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
           <div>
             <Reveal>

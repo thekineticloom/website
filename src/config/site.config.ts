@@ -253,7 +253,7 @@ export const siteConfig: SiteContent = {
   cta: {
     heading: 'Ready to work with us?',
     body: 'Tell us what you are building. We will come back within 48 hours with ideas, a plan and an honest quote.',
-    primary: { label: 'Contact Us', href: '/contact' },
+    primary: { label: 'Fill our form', href: '/contact#form' },
     secondary: { label: 'See Our Work', href: '/industries' },
     background: media.tripod,
   },

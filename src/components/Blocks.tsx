@@ -4,8 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useContent } from '../content/ContentProvider'
 import { MediaSection, Reveal } from './Section'
 import { MediaView } from './MediaView'
-import { CopyButton } from './EmailCopy'
-import { Arrow } from './Icons'
+import { Arrow, Instagram, Mail } from './Icons'
 
 /** Internal paths use the client-side router; anything else is a normal link. */
 export function SmartLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
@@ -26,6 +25,8 @@ export function SmartLink({ href, className, children }: { href: string; classNa
 
 export function CtaBand() {
   const { cta } = useContent()
+  // Older published content still says "Contact Us": show the form button instead
+  const primary = cta.primary.label.trim().toLowerCase() === 'contact us' ? { label: 'Fill our form', href: '/contact#form' } : cta.primary
   return (
     <MediaSection media={cta.background} scrim="page" className="py-24 md:py-36" label="Call to action">
       <div className="container-x">
@@ -36,8 +37,8 @@ export function CtaBand() {
           <p className="mt-6 max-w-3xl text-lg font-semibold md:text-2xl">{cta.body}</p>
         </Reveal>
         <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-4">
-          <SmartLink href={cta.primary.href} className="pill">
-            {cta.primary.label}
+          <SmartLink href={primary.href} className="pill">
+            {primary.label}
           </SmartLink>
           <SmartLink href={cta.secondary.href} className="pill">
             {cta.secondary.label}
@@ -141,46 +142,37 @@ export function Footer() {
         <Reveal>
           <h2 className="font-wide text-lg md:text-2xl">{footer.heading}</h2>
         </Reveal>
-        <Reveal delay={0.1}>
-          <a
-            href={`mailto:${site.email}`}
-            className="mt-10 block font-display text-[clamp(1.35rem,6.2vw,5.5rem)] leading-none break-all md:mt-16"
-            style={{
-              backgroundImage: 'linear-gradient(90deg, #ffffff 0%, #e8e2da 40%, #a89480 100%)',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              color: 'transparent',
-            }}
-          >
-            {site.email}
-          </a>
+        <Reveal delay={0.1} className="mt-10 md:mt-16">
+          <p className="label-wide text-white/80">Reach us at</p>
+          <ul className="mt-6 grid gap-4 text-lg md:text-2xl">
+            <li>
+              <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center gap-3 break-all hover:opacity-80">
+                <Mail className="h-6 w-6 shrink-0 md:h-7 md:w-7" />
+                <span aria-hidden="true">-</span>
+                <span>{site.email}</span>
+              </a>
+            </li>
+            <li>
+              <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-3 hover:opacity-80">
+                <Instagram className="h-6 w-6 shrink-0 md:h-7 md:w-7" />
+                <span aria-hidden="true">-</span>
+                <span>{site.instagramHandle}</span>
+              </a>
+            </li>
+          </ul>
         </Reveal>
-        <div className="mt-8">
-          <CopyButton text={site.email} className="border-white/80 text-white hover:bg-white hover:text-navy" />
-        </div>
-        <div className="mt-16 flex flex-col-reverse gap-8 md:mt-24 md:flex-row md:items-end md:justify-between">
+        <div className="mt-16 flex flex-col-reverse gap-6 md:mt-24 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="mb-4 h-px w-56 bg-white/70" />
             <p className="text-sm font-semibold md:text-base">
               © {new Date().getFullYear()} {footer.copyright}
             </p>
           </div>
-          <nav className="flex flex-wrap gap-3" aria-label="Footer">
-            <Link to="/contact" className="pill border-white/90 text-white hover:bg-white hover:text-navy">
-              Contact Us
-            </Link>
-            <Link to="/industries" className="pill border-white/90 text-white hover:bg-white hover:text-navy">
-              Our Work
-            </Link>
-            <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="pill border-white/90 text-white hover:bg-white hover:text-navy">
-              {site.instagramHandle}
+          {site.clientPortalUrl && (
+            <a href={site.clientPortalUrl} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:opacity-80">
+              Client login
             </a>
-            {site.clientPortalUrl && (
-              <a href={site.clientPortalUrl} className="pill border-white/90 text-white hover:bg-white hover:text-navy">
-                Client login
-              </a>
-            )}
-          </nav>
+          )}
         </div>
       </footer>
     </MediaSection>

@@ -15,7 +15,7 @@ export function Header() {
   const btnRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const openedByKeyboard = useRef(false)
-  // Phone only: slide the top bar away while scrolling down, bring it back when scrolling up,
+  // Slide the top bar away while scrolling down, bring it back when scrolling up,
   // so page text never runs underneath the logo.
   const [tucked, setTucked] = useState(false)
   useEffect(() => {
@@ -95,7 +95,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[var(--ease-loom)] ${tucked && !open ? 'max-md:-translate-y-full' : ''}`}
+      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[var(--ease-loom)] ${tucked && !open ? '-translate-y-full' : ''}`}
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
       <div className="container-x flex h-18 items-center gap-3 md:h-20 md:gap-5">
