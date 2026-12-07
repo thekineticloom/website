@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { siteConfig } from '../config/site.config'
 import type { SiteContent } from './types'
-import { mergeContent } from './merge'
+import { mergeContent, upgradeContent } from './merge'
 
 interface ContentState {
   content: SiteContent
@@ -31,7 +31,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       .catch(() => null)
       .then((data) => {
         if (cancelled || gotPreview) return
-        setState((s) => ({ ...s, ready: true, content: data && typeof data === 'object' ? mergeContent(siteConfig, data) : s.content }))
+        setState((s) => ({ ...s, ready: true, content: data && typeof data === 'object' ? upgradeContent(mergeContent(siteConfig, data), siteConfig) : s.content }))
       })
       .finally(() => window.clearTimeout(timer))
 
@@ -39,7 +39,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.data?.type !== PREVIEW_MESSAGE) return
       gotPreview = true
-      setState({ content: mergeContent(siteConfig, e.data.content), ready: true, preview: true })
+      setState({ content: upgradeContent(mergeContent(siteConfig, e.data.content), siteConfig), ready: true, preview: true })
     }
     if (isPreview()) {
       window.addEventListener('message', onMessage)

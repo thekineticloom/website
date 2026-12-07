@@ -93,18 +93,19 @@ export default function Home() {
       </MediaSection>
 
       {/* ---------------- INDUSTRY STRIPS (Motorsport / Sample / Fitness from the design) ---------------- */}
-      <MediaSection media={home.background} scrim="page" className="pt-28 pb-16 md:py-24" label="Industries">
+      <MediaSection media={home.background} scrim="deep" className="pt-28 pb-16 md:py-24" label="Industries">
         <div className="container-x">
-          <Reveal>
-            <h2 className="label-wide mb-8 md:mb-10">{industries.heading}</h2>
+          <Reveal className="mb-8 max-w-2xl md:mb-10">
+            <h2 className="label-wide">{industries.heading}</h2>
+            <p className="mt-5 text-lg leading-snug font-semibold md:text-2xl">{industries.intro}</p>
           </Reveal>
         </div>
-        <div className="flex flex-col gap-1">
+        <div className="container-x flex flex-col gap-3 md:max-w-none md:gap-1 md:px-0">
           {industries.items.map((ind, i) => (
             <Reveal key={ind.slug} delay={i * 0.05}>
               <Link
                 to={`/industries/${ind.slug}`}
-                className="group relative block h-[38vh] min-h-56 overflow-hidden md:h-[42vh] md:rounded-xl"
+                className="group relative block h-[34vh] min-h-56 overflow-hidden rounded-2xl md:h-[42vh] md:rounded-xl"
               >
                 <MediaView media={ind.cover} className="transition-transform duration-[1.2s] ease-[var(--ease-loom)] group-hover:scale-105" />
                 <div className="scrim-card absolute inset-0" />

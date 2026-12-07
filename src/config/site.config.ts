@@ -99,7 +99,7 @@ export const siteConfig: SiteContent = {
   industries: {
     kicker: 'Industries',
     heading: 'Who we move.',
-    intro: 'We go deep in three worlds where motion matters most. Tap an industry to see the work.',
+    intro: 'Brands, athletes and teams with momentum. Here are a few of the worlds we move in, and we are always ready for the next one.',
     background: media.motorsport,
     workHeading: 'Selected work',
     items: [

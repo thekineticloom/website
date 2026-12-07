@@ -153,7 +153,11 @@
       linear-gradient(180deg, rgb(var(--scrim-rgb) / 0.55) 0%, rgb(var(--scrim-rgb) / 0.05) 30%, rgb(var(--scrim-rgb) / 0.15) 65%, rgb(var(--scrim-rgb) / 0.85) 100%);
   }
   .scrim-page {
-    background: linear-gradient(180deg, rgb(var(--scrim-rgb) / 0.7) 0%, rgb(var(--scrim-rgb) / 0.55) 40%, rgb(var(--scrim-rgb) / 0.82) 100%);
+    background: linear-gradient(180deg, rgb(var(--scrim-rgb) / 0.7) 0%, rgb(var(--scrim-rgb) / 0.55) 40%, rgb(var(--scrim-rgb) / 0.95) 100%);
+  }
+  /* Darker at the edges so neighbouring sections blend instead of showing a hard cut */
+  .scrim-deep {
+    background: linear-gradient(180deg, rgb(var(--scrim-rgb) / 0.95) 0%, rgb(var(--scrim-rgb) / 0.8) 18%, rgb(var(--scrim-rgb) / 0.8) 82%, rgb(var(--scrim-rgb) / 0.95) 100%);
   }
   .scrim-card {
     background: linear-gradient(90deg, rgb(3 5 14 / 0.72) 0%, rgb(3 5 14 / 0.25) 55%, rgb(3 5 14 / 0.05) 100%);

@@ -13,3 +13,21 @@ export function mergeContent<T>(defaults: T, override: unknown): T {
 }
 
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
+
+/** Old default wording that was published before we changed it: swap in the new default. */
+const RETIRED: Array<[string[], string]> = [
+  [['industries', 'intro'], 'We go deep in three worlds where motion matters most. Tap an industry to see the work.'],
+]
+export function upgradeContent<T>(content: T, defaults: T): T {
+  for (const [path, oldText] of RETIRED) {
+    let node = content as unknown as Record<string, unknown>
+    let def = defaults as unknown as Record<string, unknown>
+    for (const k of path.slice(0, -1)) {
+      node = node?.[k] as Record<string, unknown>
+      def = def?.[k] as Record<string, unknown>
+    }
+    const last = path[path.length - 1]
+    if (node && def && typeof node[last] === 'string' && (node[last] as string).trim() === oldText) node[last] = def[last]
+  }
+  return content
+}

@@ -3,7 +3,7 @@ import { motion, type HTMLMotionProps } from 'motion/react'
 import type { Media } from '../content/types'
 import { MediaView } from './MediaView'
 
-type Scrim = 'hero' | 'page' | 'navy' | 'card' | 'none'
+type Scrim = 'hero' | 'page' | 'navy' | 'card' | 'none' | 'deep'
 
 interface SectionProps {
   media: Media
