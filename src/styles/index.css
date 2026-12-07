@@ -1,0 +1,209 @@
+@import 'tailwindcss';
+@import '@fontsource/michroma/400.css';
+@import '@fontsource/audiowide/400.css';
+@import '@fontsource-variable/manrope';
+
+@custom-variant day (&:where([data-theme='day'], [data-theme='day'] *));
+
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-wide: 'Michroma', 'Manrope Variable', sans-serif; /* WHAT WE DO. / Lets Work Together */
+  --font-display: 'Audiowide', 'Michroma', sans-serif; /* MOTORSPORT / CONTACT / FITNESS */
+
+  --color-navy: #001c55;
+  --color-navy-600: #0a2a72;
+  --color-cream: #ffefd3;
+  --color-tan: #a89480;
+  --color-silver: #d9dce3;
+  --color-ink: #05060a;
+
+  --ease-loom: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Theme tokens (night is the signature look; day is the light editorial variant) ---------- */
+:root {
+  color-scheme: dark;
+  --fg: #f5f6f8;
+  --fg-muted: rgb(245 246 248 / 0.78);
+  --line: rgb(255 255 255 / 0.85);
+  --glass: rgb(6 9 20 / 0.55);
+  --glass-strong: rgb(4 7 18 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.14);
+  --scrim-rgb: 3 5 14;
+  --title-gradient: linear-gradient(90deg, #f2f3f6 0%, #c9ccd6 35%, #5d6c9c 60%, #10307e 100%);
+  --email-gradient: linear-gradient(90deg, #ffffff 0%, #e8e2da 40%, #a89480 100%);
+}
+[data-theme='day'] {
+  color-scheme: light;
+  --fg: #0a0d18;
+  --fg-muted: rgb(10 13 24 / 0.78);
+  --line: rgb(10 13 24 / 0.85);
+  --glass: rgb(250 248 243 / 0.66);
+  --glass-strong: rgb(250 248 243 / 0.82);
+  --glass-border: rgb(10 13 24 / 0.12);
+  --scrim-rgb: 245 243 238;
+  --title-gradient: linear-gradient(90deg, #05060a 0%, #05060a 45%, #001c55 60%, #001c55 100%);
+  --email-gradient: linear-gradient(90deg, #001c55 0%, #1d3a86 45%, #8a735c 100%);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* No sideways scroll from carousels / big type, without breaking position: sticky */
+    overflow-x: clip;
+  }
+  body {
+    @apply font-sans antialiased;
+    color: var(--fg);
+    /* Media backdrops cover everything; this only shows for a split second before the first paint. */
+    background: #05060a;
+    overflow-x: clip;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--color-navy);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #8fb0ff;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 88rem;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-left: max(2.5rem, env(safe-area-inset-left));
+      padding-right: max(2.5rem, env(safe-area-inset-right));
+    }
+  }
+
+  /* Pill / outlined action buttons from the reference designs */
+  .pill {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-5 py-2 text-sm font-medium whitespace-nowrap transition-all duration-300 select-none;
+    border-color: var(--line);
+    color: var(--fg);
+    transition-timing-function: var(--ease-loom);
+  }
+  .pill:hover {
+    background: var(--fg);
+    color: rgb(var(--scrim-rgb));
+  }
+  /* use together with .pill: className="pill pill-solid" */
+  .pill-solid {
+    background: var(--fg);
+    color: rgb(var(--scrim-rgb));
+  }
+  .pill-solid:hover {
+    background: transparent;
+    color: var(--fg);
+  }
+
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .glass-strong {
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+  }
+
+  /* Readability scrims layered over photos/videos — gradients, never a flat wall */
+  .scrim-hero {
+    background:
+      radial-gradient(120% 80% at 20% 60%, rgb(var(--scrim-rgb) / 0.15), rgb(var(--scrim-rgb) / 0.55)),
+      linear-gradient(180deg, rgb(var(--scrim-rgb) / 0.55) 0%, rgb(var(--scrim-rgb) / 0.05) 30%, rgb(var(--scrim-rgb) / 0.15) 65%, rgb(var(--scrim-rgb) / 0.85) 100%);
+  }
+  .scrim-page {
+    background: linear-gradient(180deg, rgb(var(--scrim-rgb) / 0.7) 0%, rgb(var(--scrim-rgb) / 0.55) 40%, rgb(var(--scrim-rgb) / 0.82) 100%);
+  }
+  .scrim-card {
+    background: linear-gradient(90deg, rgb(3 5 14 / 0.72) 0%, rgb(3 5 14 / 0.25) 55%, rgb(3 5 14 / 0.05) 100%);
+  }
+  .scrim-navy {
+    background:
+      linear-gradient(180deg, rgb(0 28 85 / 0.86) 0%, rgb(0 28 85 / 0.78) 50%, rgb(0 14 45 / 0.92) 100%);
+  }
+
+  .text-gradient-title {
+    background: var(--title-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-email {
+    background: var(--email-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .label-wide {
+    @apply font-wide text-sm tracking-[0.14em] uppercase md:text-base;
+  }
+  .h-display {
+    @apply font-display leading-[0.95] tracking-tight uppercase;
+  }
+  .muted {
+    color: var(--fg-muted);
+  }
+  .rule {
+    border-color: var(--line);
+  }
+}
+
+@utility h-screen-safe {
+  height: 100vh;
+  height: 100dvh;
+}
+@utility min-h-screen-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+@utility pt-safe-header {
+  padding-top: calc(env(safe-area-inset-top) + 6rem);
+}
+
+/* ---------- Admin editing suite ---------- */
+@layer components {
+  .adm-input {
+    @apply w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm text-white outline-none placeholder:text-white/30 focus:border-sky-400;
+  }
+  .adm-btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-white/15 px-4 text-sm font-medium text-white transition hover:bg-white/10 disabled:opacity-40;
+  }
+  .adm-btn-primary {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-sky-400 px-4 text-sm font-semibold text-black transition hover:bg-sky-300 disabled:opacity-40;
+  }
+  .adm-btn-sm {
+    @apply inline-flex min-h-8 items-center rounded-md border border-white/15 px-2.5 text-xs text-white/85 transition hover:bg-white/10 disabled:opacity-40;
+  }
+  .adm-icon {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-xs text-white/70 transition hover:bg-white/10 disabled:opacity-25;
+  }
+}

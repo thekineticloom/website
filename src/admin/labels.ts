@@ -1,0 +1,97 @@
+import type { Path } from './path'
+
+/** Friendly names + help text shown in the editor. Anything not listed gets an automatic label. */
+export const LABELS: Record<string, string> = {
+  site: 'Site & contact details',
+  hero: 'Home — hero (top of the home page)',
+  home: 'Home — sections',
+  about: 'About Us page',
+  services: 'What We Do page (carousel)',
+  industries: 'Industries & portfolio',
+  process: 'Our Process page',
+  testimonials: 'Client reviews',
+  cta: '“Ready to work with us?” band',
+  contact: 'Contact page',
+  footer: 'Footer (“Lets Work Together”)',
+
+  titleTop: 'Small title line',
+  titleMain: 'Big title',
+  primaryCta: 'Main button',
+  secondaryCta: 'Second button',
+  primary: 'Main button',
+  secondary: 'Second button',
+  href: 'Link (e.g. /contact or https://…)',
+  web3formsKey: 'Web3Forms access key (optional, emails you each enquiry)',
+  clientPortalUrl: 'Client portal link (optional)',
+  ogImage: 'Social share image',
+  url: 'Live website address',
+  instagramHandle: 'Instagram handle',
+  instagramUrl: 'Instagram link',
+  slideSeconds: 'Seconds per slide',
+  heroMedia: 'Industry page header media',
+  cover: 'Cover (card) media',
+  gallery: 'Gallery (photos & videos)',
+  paragraphs: 'Paragraphs',
+  bullets: 'Bullet points',
+  highlights: 'Highlights',
+  details: 'Details',
+  workHeading: '“Selected work” heading',
+  pathways: 'Explore links (under the hero)',
+  pathwaysHeading: 'Explore heading',
+  featured: 'Show on “Selected work”',
+  items: 'Items',
+  slides: 'Slides',
+  steps: 'Stages',
+  projects: 'Portfolio projects',
+  stats: 'Stats',
+  srcWebm: 'WebM version (optional, smaller)',
+  srcMobile: 'Phone version (optional)',
+  successMessage: 'Message after sending',
+  submitLabel: 'Send button text',
+}
+
+export const HINTS: Record<string, string> = {
+  slug: 'Used in the web address, e.g. /industries/fitness. Lowercase letters, numbers and dashes only. Changing it changes the link.',
+  web3formsKey: 'Free at web3forms.com: enter your email, paste the key here. Messages are always saved in Inbox either way.',
+  url: 'Your real domain, e.g. https://thekineticloom.com — used for Google and social previews.',
+  clientPortalUrl: 'Leave empty until the client portal exists. When filled in, a “Client login” button shows in the footer.',
+  icon: 'Icon shown in the circle for this stage.',
+  focus: 'Which part of the picture stays visible when cropped, e.g. "50% 30%" keeps the upper middle.',
+  slideSeconds: 'How long each slide shows before moving on (users can also swipe or click).',
+  featured: 'Featured projects appear on the Industries page grid.',
+}
+
+/** Long-form text gets a multi-line box. */
+const LONG = new Set(['body', 'intro', 'summary', 'task', 'solution', 'result', 'quote', 'description', 'subtitle', 'paragraphs', 'message', 'blurb', 'tagline', 'successMessage'])
+
+export const isLongText = (path: Path) => {
+  const lastKey = [...path].reverse().find((p) => typeof p === 'string')
+  return typeof lastKey === 'string' && LONG.has(lastKey)
+}
+
+export function labelFor(key: string | number) {
+  if (typeof key === 'number') return `#${key + 1}`
+  if (LABELS[key]) return LABELS[key]
+  const s = key.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase())
+  return s
+}
+
+/** Preview page to show while editing a section. */
+export function previewPathFor(path: Path, content: { industries: { items: { slug: string }[] } }): string {
+  const [top, , idx] = path
+  switch (top) {
+    case 'about':
+      return '/about'
+    case 'services':
+      return '/what-we-do'
+    case 'industries':
+      if (path[1] === 'items' && typeof idx === 'number' && content.industries.items[idx]) return `/industries/${content.industries.items[idx].slug}`
+      return '/industries'
+    case 'process':
+      return '/process'
+    case 'contact':
+      return '/contact'
+    default:
+      return '/'
+  }
+}
