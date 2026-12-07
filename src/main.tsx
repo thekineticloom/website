@@ -10,6 +10,24 @@ import NotFound from './pages/NotFound'
 
 document.documentElement.dataset.theme = currentTheme()
 
+// After a new deploy, an open tab can ask for page files that no longer exist. Reload once to get the new ones.
+window.addEventListener('vite:preloadError', () => {
+  try {
+    if (sessionStorage.getItem('tkl-reload')) return
+    sessionStorage.setItem('tkl-reload', '1')
+  } catch {
+    /* private mode */
+  }
+  window.location.reload()
+})
+window.setTimeout(() => {
+  try {
+    sessionStorage.removeItem('tkl-reload')
+  } catch {
+    /* ignore */
+  }
+}, 15000)
+
 // Every page is its own URL (shareable, back/forward works). Pages load on demand to keep the first load small.
 const About = lazy(() => import('./pages/About'))
 const WhatWeDo = lazy(() => import('./pages/WhatWeDo'))

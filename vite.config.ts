@@ -17,6 +17,10 @@ export default defineConfig({
     target: 'es2020',
     rollupOptions: {
       output: {
+        // Files live in a versioned folder so a fresh deploy never collides with old cached files
+        entryFileNames: 'assets/v2/[name]-[hash].js',
+        chunkFileNames: 'assets/v2/[name]-[hash].js',
+        assetFileNames: 'assets/v2/[name]-[hash][extname]',
         manualChunks(id) {
           if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) return 'motion'
           if (id.includes('node_modules/react')) return 'react'

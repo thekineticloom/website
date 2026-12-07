@@ -31,6 +31,8 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Safety net: if a fresh deploy left this tab with an out-of-date page and nothing showed, reload once -->
+    <script>setTimeout(function(){try{var r=document.getElementById('root');if(r&&!r.firstChild&&!sessionStorage.getItem('tkl-reload')){sessionStorage.setItem('tkl-reload','1');location.reload()}}catch(e){}},5000)</script>
     <noscript>The Kinetic Loom — Video Production Agency. Email us: thekineticloom@gmail.com</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

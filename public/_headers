@@ -5,8 +5,9 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
 
+# Page files: let browsers check for a fresh copy (never lock a bad response in for a year)
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
 /media/*
   Cache-Control: public, max-age=604800
