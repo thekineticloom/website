@@ -10,12 +10,26 @@ const ease = [0.22, 1, 0.36, 1] as const
 export function Header() {
   const { industries, site } = useContent()
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
   const menuId = useId()
   const btnRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const openedByKeyboard = useRef(false)
+  // Phone only: slide the top bar away while scrolling down, bring it back when scrolling up,
+  // so page text never runs underneath the logo.
+  const [tucked, setTucked] = useState(false)
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (y < 80) setTucked(false)
+      else if (y > last + 4) setTucked(true)
+      else if (y < last - 4) setTucked(false)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const groups = [
     {
@@ -36,13 +50,6 @@ export function Header() {
 
   // Close on route change
   useEffect(() => setOpen(false), [location.pathname])
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   // Esc to close, click/tap outside to close, focus first link on open
   useEffect(() => {
@@ -88,13 +95,9 @@ export function Header() {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 transition-[background,backdrop-filter,border-color] duration-500"
+      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[var(--ease-loom)] ${tucked && !open ? 'max-md:-translate-y-full' : ''}`}
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
-      <div
-        className={`absolute inset-0 -z-10 border-b transition-opacity duration-500 ${scrolled ? 'glass-strong opacity-100' : 'border-transparent opacity-0'}`}
-        aria-hidden="true"
-      />
       <div className="container-x flex h-18 items-center gap-3 md:h-20 md:gap-5">
         {/* Top-left animated dropdown menu */}
         {/* Phone: logo left, plain hamburger right. Desktop: circled menu button left as before. */}
@@ -102,7 +105,7 @@ export function Header() {
           <button
             ref={btnRef}
             type="button"
-            className="-mr-3 inline-flex size-12 items-center justify-center rounded-full text-[var(--fg)] md:mr-0 md:border md:border-[var(--line)] md:transition-colors md:duration-300 md:hover:bg-[var(--fg)] md:hover:text-[rgb(var(--scrim-rgb))]"
+            className="-mr-3 drop-shadow-[0_1px_6px_rgb(0_0_0/0.6)] inline-flex size-12 items-center justify-center rounded-full text-[var(--fg)] md:mr-0 md:border md:border-[var(--line)] md:transition-colors md:duration-300 md:hover:bg-[var(--fg)] md:hover:text-[rgb(var(--scrim-rgb))]"
             aria-expanded={open}
             aria-controls={menuId}
             aria-haspopup="true"
@@ -209,12 +212,12 @@ export function Header() {
           </AnimatePresence>
         </div>
 
-        <Link to="/" className="flex min-h-11 items-center gap-3" aria-label={`${site.name} home`}>
+        <Link to="/" className="flex min-h-11 items-center gap-3 drop-shadow-[0_1px_6px_rgb(0_0_0/0.6)]" aria-label={`${site.name} home`}>
           <Logo className="h-8 w-auto md:h-10 [--logo-accent:currentColor] day:[--logo-accent:var(--color-cream)]" />
           <span className="hidden text-sm font-semibold lg:inline">{site.tagline}</span>
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="ml-auto hidden items-center gap-1 md:flex drop-shadow-[0_1px_6px_rgb(0_0_0/0.6)]" aria-label="Primary">
           {inline.map((l) => (
             <NavLink
               key={l.href}

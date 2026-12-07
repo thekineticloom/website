@@ -68,7 +68,7 @@ export default function Home() {
       </MediaSection>
 
       {/* ---------------- ABOUT + WHAT WE DO teaser ---------------- */}
-      <MediaSection media={about.background} scrim="page" className="py-24 md:py-36" label="About">
+      <MediaSection media={about.background} scrim="page" className="pt-28 pb-20 md:py-36" label="About">
         <div className="container-x grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
           <div>
             <Reveal>
@@ -86,17 +86,17 @@ export default function Home() {
               </Link>
             </Reveal>
           </div>
-          <Reveal delay={0.15} className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+          <Reveal delay={0.15} className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl md:block">
             <MediaView media={services.slides[1]?.media ?? services.background} />
           </Reveal>
         </div>
       </MediaSection>
 
       {/* ---------------- INDUSTRY STRIPS (Motorsport / Sample / Fitness from the design) ---------------- */}
-      <MediaSection media={home.background} scrim="page" className="py-16 md:py-24" label="Industries">
+      <MediaSection media={home.background} scrim="page" className="pt-28 pb-16 md:py-24" label="Industries">
         <div className="container-x">
           <Reveal>
-            <h2 className="label-wide mb-10">{industries.heading}</h2>
+            <h2 className="label-wide mb-8 md:mb-10">{industries.heading}</h2>
           </Reveal>
         </div>
         <div className="flex flex-col gap-1">
