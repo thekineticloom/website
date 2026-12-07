@@ -8,7 +8,7 @@ import { useContentState } from '../content/ContentProvider'
 import { Logo } from './Logo'
 
 export function Layout() {
-  const { theme, toggle } = useTheme()
+  useTheme()
   const { pathname } = useLocation()
   const { ready } = useContentState()
 
@@ -22,7 +22,7 @@ export function Layout() {
       <a href="#main" className="pill pill-solid sr-only fixed top-3 left-3 z-[100] focus:not-sr-only">
         Skip to content
       </a>
-      <Header theme={theme} onToggleTheme={toggle} />
+      <Header />
       <AnimatePresence mode="wait">
         <motion.main
           key={pathname}

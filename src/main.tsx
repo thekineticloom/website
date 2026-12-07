@@ -4,11 +4,11 @@ import { createBrowserRouter, RouterProvider } from 'react-router'
 import './styles/index.css'
 import { ContentProvider } from './content/ContentProvider'
 import { Layout } from './components/Layout'
-import { getInitialTheme } from './lib/theme'
+import { currentTheme } from './lib/theme'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 
-document.documentElement.dataset.theme = getInitialTheme()
+document.documentElement.dataset.theme = currentTheme()
 
 // Every page is its own URL (shareable, back/forward works). Pages load on demand to keep the first load small.
 const About = lazy(() => import('./pages/About'))

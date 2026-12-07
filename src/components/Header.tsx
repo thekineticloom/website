@@ -3,16 +3,10 @@ import { Link, NavLink, useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useContent } from '../content/ContentProvider'
 import { Logo } from './Logo'
-import { Chevron, Moon, Sun } from './Icons'
-
-interface Props {
-  theme: 'night' | 'day'
-  onToggleTheme: () => void
-}
 
 const ease = [0.22, 1, 0.36, 1] as const
 
-export function Header({ theme, onToggleTheme }: Props) {
+export function Header() {
   const { industries, site } = useContent()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -103,16 +97,30 @@ export function Header({ theme, onToggleTheme }: Props) {
           <button
             ref={btnRef}
             type="button"
-            className="pill gap-1.5 px-4"
+            className="pill size-12 justify-center p-0"
             aria-expanded={open}
             aria-controls={menuId}
             aria-haspopup="true"
+            aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((o) => !o)}
           >
-            <span>Menu</span>
-            <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.4, ease }} className="inline-flex">
-              <Chevron />
-            </motion.span>
+            <span className="relative block h-3.5 w-5" aria-hidden="true">
+              <motion.span
+                className="absolute left-0 top-0 h-0.5 w-5 rounded-full bg-current"
+                animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }}
+                transition={{ duration: 0.35, ease }}
+              />
+              <motion.span
+                className="absolute left-0 top-1.5 h-0.5 w-5 rounded-full bg-current"
+                animate={{ opacity: open ? 0 : 1, scaleX: open ? 0.4 : 1 }}
+                transition={{ duration: 0.25, ease }}
+              />
+              <motion.span
+                className="absolute left-0 top-3 h-0.5 w-5 rounded-full bg-current"
+                animate={open ? { y: -6, rotate: -45 } : { y: 0, rotate: 0 }}
+                transition={{ duration: 0.35, ease }}
+              />
+            </span>
           </button>
 
           <AnimatePresence>
@@ -146,7 +154,7 @@ export function Header({ theme, onToggleTheme }: Props) {
                               end
                               role="menuitem"
                               className={({ isActive }) =>
-                                `flex min-h-11 items-center rounded-xl px-3 text-lg transition-colors hover:bg-white/10 day:hover:bg-black/5 ${isActive ? 'font-semibold' : ''}`
+                                `flex min-h-11 items-center rounded-xl px-3 text-lg transition-colors hover:bg-white/10 day:hover:bg-white/10 ${isActive ? 'font-semibold' : ''}`
                               }
                             >
                               {l.label}
@@ -171,7 +179,7 @@ export function Header({ theme, onToggleTheme }: Props) {
         </div>
 
         <Link to="/" className="flex min-h-11 items-center gap-3" aria-label={`${site.name} home`}>
-          <Logo className="h-8 w-auto md:h-10 [--logo-accent:currentColor] day:[--logo-accent:var(--color-navy)]" />
+          <Logo className="h-8 w-auto md:h-10 [--logo-accent:currentColor] day:[--logo-accent:var(--color-cream)]" />
           <span className="hidden text-sm font-semibold lg:inline">{site.tagline}</span>
         </Link>
 
@@ -195,15 +203,6 @@ export function Header({ theme, onToggleTheme }: Props) {
           ))}
         </nav>
 
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          className="pill ml-auto h-11 w-11 px-0 md:ml-2"
-          aria-label={theme === 'night' ? 'Switch to day mode' : 'Switch to night mode'}
-          title={theme === 'night' ? 'Day mode' : 'Night mode'}
-        >
-          {theme === 'night' ? <Sun /> : <Moon />}
-        </button>
       </div>
     </header>
   )

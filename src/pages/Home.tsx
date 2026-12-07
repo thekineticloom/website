@@ -8,6 +8,7 @@ import { Logo } from '../components/Logo'
 import { CtaBand, SmartLink, Testimonials } from '../components/Blocks'
 import { Arrow } from '../components/Icons'
 import { useSeo } from '../lib/seo'
+import { useIsMobile } from '../lib/hooks'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -17,7 +18,9 @@ export default function Home() {
   const reduce = useReducedMotion()
   const heroRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const titleY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '35%'])
+  const isMobile = useIsMobile()
+  // Whole hero block moves together (no sliding over the buttons); no slide at all on phones.
+  const titleY = useTransform(scrollYProgress, [0, 1], ['0%', reduce || isMobile ? '0%' : '18%'])
   const titleOpacity = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0])
 
   const words = hero.titleMain.split(' ')
@@ -26,9 +29,10 @@ export default function Home() {
     <>
       {/* ---------------- HERO ---------------- */}
       <MediaSection media={hero.background} scrim="hero" priority full label="Intro" className="flex flex-col">
-        <div ref={heroRef} className="container-x pt-safe-header flex min-h-screen-safe flex-1 flex-col justify-center pb-[max(2.5rem,env(safe-area-inset-bottom))]">
-          <motion.div style={{ y: titleY, opacity: titleOpacity }}>
-            <Logo animate delay={0.15} className="mb-8 h-20 w-auto md:mb-10 md:h-28 [--logo-accent:currentColor] day:[--logo-accent:var(--color-navy)]" />
+        <div ref={heroRef} className="flex flex-1 flex-col">
+        <motion.div style={{ y: titleY, opacity: titleOpacity }} className="container-x pt-safe-header flex min-h-screen-safe flex-1 flex-col justify-center pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+          <div>
+            <Logo animate delay={0.15} className="mb-8 h-20 w-auto md:mb-10 md:h-28 [--logo-accent:currentColor] day:[--logo-accent:var(--color-cream)]" />
             <motion.p
               className="label-wide"
               initial={{ opacity: 0, y: 12 }}
@@ -72,7 +76,7 @@ export default function Home() {
                 {hero.secondaryCta.label}
               </SmartLink>
             </motion.div>
-          </motion.div>
+          </div>
 
           {/* Pathways into each part of the site */}
           <motion.nav
@@ -88,6 +92,7 @@ export default function Home() {
               </SmartLink>
             ))}
           </motion.nav>
+        </motion.div>
         </div>
       </MediaSection>
 

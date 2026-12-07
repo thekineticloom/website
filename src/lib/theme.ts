@@ -1,28 +1,29 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export type Theme = 'night' | 'day'
-const KEY = 'tkl-theme'
+const QUERY = '(prefers-color-scheme: light)'
 
-export function getInitialTheme(): Theme {
-  try {
-    const saved = localStorage.getItem(KEY)
-    if (saved === 'day' || saved === 'night') return saved
-  } catch {
-    /* private mode */
-  }
-  return 'night' // dark editorial look is the signature default
+/** Follows the device's light/dark setting, live. Dark is used when the device gives no preference. */
+export function currentTheme(): Theme {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'night'
+  return window.matchMedia(QUERY).matches ? 'day' : 'night'
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  const [theme, setTheme] = useState<Theme>(currentTheme)
+  useEffect(() => {
+    const mq = window.matchMedia(QUERY)
+    const on = () => setTheme(mq.matches ? 'day' : 'night')
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     try {
-      localStorage.setItem(KEY, theme)
+      localStorage.removeItem('tkl-theme') // old manual choice from the removed toggle
     } catch {
-      /* ignore */
+      /* private mode */
     }
   }, [theme])
-  const toggle = useCallback(() => setTheme((t) => (t === 'night' ? 'day' : 'night')), [])
-  return { theme, toggle }
+  return { theme }
 }

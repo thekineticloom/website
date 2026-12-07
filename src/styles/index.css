@@ -34,16 +34,28 @@
   --email-gradient: linear-gradient(90deg, #ffffff 0%, #e8e2da 40%, #a89480 100%);
 }
 [data-theme='day'] {
-  color-scheme: light;
-  --fg: #0a0d18;
-  --fg-muted: rgb(10 13 24 / 0.78);
-  --line: rgb(10 13 24 / 0.85);
-  --glass: rgb(250 248 243 / 0.66);
-  --glass-strong: rgb(250 248 243 / 0.82);
-  --glass-border: rgb(10 13 24 / 0.12);
-  --scrim-rgb: 245 243 238;
-  --title-gradient: linear-gradient(90deg, #05060a 0%, #05060a 45%, #001c55 60%, #001c55 100%);
-  --email-gradient: linear-gradient(90deg, #001c55 0%, #1d3a86 45%, #8a735c 100%);
+  /* Day = dark filter over the media with solid white text (no light haze), cream accents */
+  color-scheme: dark;
+  --fg: #ffffff;
+  --fg-muted: rgb(255 255 255 / 0.85);
+  --line: rgb(255 255 255 / 0.85);
+  --glass: rgb(6 9 20 / 0.5);
+  --glass-strong: rgb(4 7 18 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.16);
+  --scrim-rgb: 5 5 8;
+  --title-gradient: linear-gradient(90deg, #ffffff 0%, #ffffff 45%, #ffefd3 60%, #ffefd3 100%);
+  --email-gradient: linear-gradient(90deg, #ffffff 0%, #ffefd3 100%);
+}
+[data-theme='day'] .pill-solid,
+[data-theme='day'] .pill:hover {
+  background: var(--color-cream);
+  border-color: var(--color-cream);
+  color: var(--color-navy);
+}
+[data-theme='day'] .pill-solid:hover {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--fg);
 }
 
 @layer base {
