@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useContent } from '../content/ContentProvider'
+import { Instagram, Mail } from './Icons'
 import { Logo } from './Logo'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -91,7 +92,7 @@ export function Header() {
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
       <div
-        className={`absolute inset-0 -z-10 border-b transition-opacity duration-500 ${scrolled || open ? 'glass-strong opacity-100' : 'border-transparent opacity-0'}`}
+        className={`absolute inset-0 -z-10 border-b transition-opacity duration-500 ${scrolled ? 'glass-strong opacity-100' : 'border-transparent opacity-0'}`}
         aria-hidden="true"
       />
       <div className="container-x flex h-18 items-center gap-3 md:h-20 md:gap-5">
@@ -184,11 +185,23 @@ export function Header() {
                   ))}
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-2 border-t border-[var(--glass-border)] p-3">
-                  <a className="pill text-xs" href={`mailto:${site.email}`}>
-                    {site.email}
+                  <a
+                    className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+                    href={`mailto:${site.email}`}
+                    aria-label={`Email ${site.email}`}
+                    title={site.email}
+                  >
+                    <Mail className="h-6 w-6" />
                   </a>
-                  <a className="pill text-xs" href={site.instagramUrl} target="_blank" rel="noreferrer">
-                    {site.instagramHandle}
+                  <a
+                    className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+                    href={site.instagramUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Instagram ${site.instagramHandle}`}
+                    title={site.instagramHandle}
+                  >
+                    <Instagram className="h-6 w-6" />
                   </a>
                 </div>
               </motion.div>

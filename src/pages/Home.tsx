@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import { useContent } from '../content/ContentProvider'
 import { MediaSection, Reveal } from '../components/Section'
 import { MediaView } from '../components/MediaView'
-import { CtaBand, SmartLink, Testimonials } from '../components/Blocks'
+import { CtaBand, Testimonials } from '../components/Blocks'
 import { Arrow } from '../components/Icons'
 import { useSeo } from '../lib/seo'
 import { useIsMobile } from '../lib/hooks'
@@ -61,35 +61,8 @@ export default function Home() {
             >
               {hero.subtitle}
             </motion.p>
-            <motion.div
-              className="mt-8 flex flex-wrap gap-3"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.8, duration: 0.8, ease }}
-            >
-              <SmartLink href={hero.primaryCta.href} className="pill pill-solid">
-                {hero.primaryCta.label}
-              </SmartLink>
-              <SmartLink href={hero.secondaryCta.href} className="pill">
-                {hero.secondaryCta.label}
-              </SmartLink>
-            </motion.div>
           </div>
 
-          {/* Pathways into each part of the site */}
-          <motion.nav
-            aria-label="Explore sections"
-            className="mt-12 flex flex-wrap gap-2 md:mt-16"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 2.1, duration: 0.8 }}
-          >
-            {home.pathways.map((p) => (
-              <SmartLink key={p.href} href={p.href} className="pill text-xs md:text-sm">
-                {p.title}
-              </SmartLink>
-            ))}
-          </motion.nav>
         </motion.div>
         </div>
       </MediaSection>
