@@ -14,6 +14,7 @@ export function Header() {
   const menuId = useId()
   const btnRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const openedByKeyboard = useRef(false)
 
   const groups = [
     {
@@ -57,7 +58,9 @@ export function Header() {
     }
     document.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onDown)
-    const f = window.setTimeout(() => panelRef.current?.querySelector<HTMLAnchorElement>('a')?.focus(), 60)
+    const f = window.setTimeout(() => {
+      if (openedByKeyboard.current) panelRef.current?.querySelector<HTMLAnchorElement>('a')?.focus()
+    }, 60)
     return () => {
       document.removeEventListener('keydown', onKey)
       document.removeEventListener('pointerdown', onDown)
@@ -93,15 +96,20 @@ export function Header() {
       />
       <div className="container-x flex h-18 items-center gap-3 md:h-20 md:gap-5">
         {/* Top-left animated dropdown menu */}
-        <div className="relative">
+        {/* Phone: logo left, plain hamburger right. Desktop: circled menu button left as before. */}
+        <div className="relative order-last ml-auto md:order-none md:ml-0">
           <button
             ref={btnRef}
             type="button"
-            className="pill size-12 justify-center p-0"
+            className="-mr-3 inline-flex size-12 items-center justify-center rounded-full text-[var(--fg)] md:mr-0 md:border md:border-[var(--line)] md:transition-colors md:duration-300 md:hover:bg-[var(--fg)] md:hover:text-[rgb(var(--scrim-rgb))]"
             aria-expanded={open}
             aria-controls={menuId}
             aria-haspopup="true"
             aria-label={open ? 'Close menu' : 'Open menu'}
+            onPointerDown={() => (openedByKeyboard.current = false)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') openedByKeyboard.current = true
+            }}
             onClick={() => setOpen((o) => !o)}
           >
             <span className="relative block h-3.5 w-5" aria-hidden="true">
@@ -131,17 +139,17 @@ export function Header() {
                 role="menu"
                 aria-label="Site menu"
                 onKeyDown={onPanelKey}
-                className="glass-strong absolute top-[calc(100%+0.75rem)] left-0 w-[min(88vw,34rem)] origin-top-left overflow-hidden rounded-3xl p-2 shadow-2xl shadow-black/40"
+                className="glass-strong absolute top-[calc(100%+0.75rem)] right-0 w-[min(88vw,34rem)] origin-top-right md:right-auto md:left-0 md:origin-top-left overflow-hidden rounded-3xl p-2 shadow-2xl shadow-black/40"
                 initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0 round 24px)', y: -6 }}
                 animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0 round 24px)', y: 0 }}
                 exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0 round 24px)', y: -6 }}
                 transition={{ duration: 0.5, ease }}
               >
-                <div className="grid gap-1 p-2 sm:grid-cols-2 sm:gap-4">
+                <div className="grid gap-1 p-1 sm:grid-cols-2 sm:gap-4">
                   {groups.map((g, gi) => (
                     <div key={g.title}>
-                      <p className="label-wide muted px-3 pt-2 pb-1 text-[0.65rem]! md:text-[0.65rem]!">{g.title}</p>
-                      <ul>
+                      <p className="label-wide muted px-4 pt-2 pb-1 text-[0.65rem]! md:text-[0.65rem]!">{g.title}</p>
+                      <ul className="grid gap-1">
                         {g.links.map((l, li) => (
                           <motion.li
                             key={l.href}
@@ -154,10 +162,20 @@ export function Header() {
                               end
                               role="menuitem"
                               className={({ isActive }) =>
-                                `flex min-h-11 items-center rounded-xl px-3 text-lg transition-colors hover:bg-white/10 day:hover:bg-white/10 ${isActive ? 'font-semibold' : ''}`
+                                `menu-item flex min-h-12 items-center rounded-2xl px-4 text-lg transition-colors hover:bg-white/[0.07] ${isActive ? 'run-border font-semibold' : ''}`
                               }
                             >
-                              {l.label}
+                              {({ isActive }) => (
+                                <>
+                                  {l.label}
+                                  {isActive && (
+                                    <svg className="run-line" aria-hidden="true">
+                                      <rect className="tail" x="0" y="0" width="100%" height="100%" rx="16" pathLength={100} />
+                                      <rect className="head" x="0" y="0" width="100%" height="100%" rx="16" pathLength={100} />
+                                    </svg>
+                                  )}
+                                </>
+                              )}
                             </NavLink>
                           </motion.li>
                         ))}

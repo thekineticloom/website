@@ -4,7 +4,6 @@ import { useRef } from 'react'
 import { useContent } from '../content/ContentProvider'
 import { MediaSection, Reveal } from '../components/Section'
 import { MediaView } from '../components/MediaView'
-import { Logo } from '../components/Logo'
 import { CtaBand, SmartLink, Testimonials } from '../components/Blocks'
 import { Arrow } from '../components/Icons'
 import { useSeo } from '../lib/seo'
@@ -32,7 +31,6 @@ export default function Home() {
         <div ref={heroRef} className="flex flex-1 flex-col">
         <motion.div style={{ y: titleY, opacity: titleOpacity }} className="container-x pt-safe-header flex min-h-screen-safe flex-1 flex-col justify-center pb-[max(2.5rem,env(safe-area-inset-bottom))]">
           <div>
-            <Logo animate delay={0.15} className="mb-8 h-20 w-auto md:mb-10 md:h-28 [--logo-accent:currentColor] day:[--logo-accent:var(--color-cream)]" />
             <motion.p
               className="label-wide"
               initial={{ opacity: 0, y: 12 }}
