@@ -12,7 +12,7 @@ bucket_name = "tkl-media"
 [vars]
 # Optional. Once you connect https://media.thekineticloom.com to the R2 bucket (see READ-ME-FIRST step 7),
 # put it here so uploads are served straight from Cloudflare's CDN instead of through /cdn.
-MEDIA_PUBLIC_BASE = ""
+MEDIA_PUBLIC_BASE = "https://media.thekineticloom.com"
 
 # Secrets are NOT stored here. Set them in the Cloudflare dashboard (Pages > Settings > Variables)
 # or locally in a `.dev.vars` file (see .dev.vars.example):
