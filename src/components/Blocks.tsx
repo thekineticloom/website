@@ -172,14 +172,10 @@ export function Footer() {
         <div className="mt-16 flex flex-col-reverse gap-6 md:mt-24 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="footer-mirage text-sm font-semibold md:text-base">
-              © {new Date().getFullYear()} {footer.copyright}
-            </p>
-            <p className="mt-3 flex gap-5 text-sm text-white/60">
-              <Link to="/privacy" className="inline-flex min-h-11 items-center hover:text-white">
+              © {new Date().getFullYear()} {footer.copyright}{' '}
+              <span aria-hidden="true">·</span>{' '}
+              <Link to="/privacy" className="py-3 hover:underline hover:underline-offset-4">
                 Privacy Policy
-              </Link>
-              <Link to="/terms" className="inline-flex min-h-11 items-center hover:text-white">
-                Terms of Use
               </Link>
             </p>
           </div>
