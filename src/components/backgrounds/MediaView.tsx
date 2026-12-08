@@ -106,6 +106,7 @@ export function MediaView({ media, className = '', priority = false, pauseOffscr
           playsInline
           disablePictureInPicture
           disableRemotePlayback
+          controlsList="nodownload noplaybackrate noremoteplayback"
           preload={priority ? 'auto' : 'metadata'}
           poster={poster}
           onPlaying={() => setPlaying(true)}
@@ -116,6 +117,8 @@ export function MediaView({ media, className = '', priority = false, pauseOffscr
           <source src={videoSrc} type="video/mp4" onError={() => setFailed(true)} />
         </video>
       )}
+      {/* Clear layer over the media: right-click / long-press lands here, not on the file (see lib/mediaGuard.ts) */}
+      <div className="media-shield" aria-hidden="true" />
     </div>
   )
 }
