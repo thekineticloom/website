@@ -26,6 +26,7 @@ export function PhotoCarousel({ photos, seconds = 2 }: { photos: Media[]; second
           style={{ objectPosition: p.focus || '50% 50%' }}
         />
       ))}
+      <div className="media-shield" />
     </div>
   )
 }

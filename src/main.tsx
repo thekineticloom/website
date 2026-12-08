@@ -5,10 +5,12 @@ import './styles/index.css'
 import { ContentProvider } from './content/ContentProvider'
 import { Layout } from './components/layout/Layout'
 import { currentTheme } from './lib/theme'
+import { installMediaGuard } from './lib/mediaGuard'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 
 document.documentElement.dataset.theme = currentTheme()
+installMediaGuard()
 
 // After a new deploy, an open tab can ask for page files that no longer exist. Reload once to get the new ones.
 window.addEventListener('vite:preloadError', () => {

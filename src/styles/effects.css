@@ -43,6 +43,7 @@
 
 /* Home "Our clients": logos separated by dots, running on a loop. No borders, frames or lines. */
 .logo-band {
+  position: relative;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
@@ -93,4 +94,22 @@
   .logo-track {
     animation: none;
   }
+}
+
+/* Media guard (see src/lib/mediaGuard.ts): a clear layer over photos and videos so right-click and
+   long-press don't offer "Save image". Pictures can't be dragged out or text-selected; normal text still can. */
+.media-shield {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+img,
+video {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
