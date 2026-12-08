@@ -37,6 +37,23 @@ function structuredData(meta: PageMeta, c: SiteContent, base: string) {
   const out: unknown[] = []
   if (meta.path === '/') {
     out.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: c.site.name, alternateName: ['TKL', 'Kinetic Loom'], url: `${base}/` })
+    // Service-area business: no street address shown (no public studio), based in Bengaluru, works across India.
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      '@id': `${base}/#business`,
+      name: c.site.name,
+      alternateName: 'TKL',
+      url: `${base}/`,
+      logo: `${base}/apple-touch-icon.png`,
+      image: base + c.site.ogImage,
+      description: c.site.description,
+      email: c.site.email,
+      address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
+      areaServed: [{ '@type': 'City', name: 'Bengaluru' }, { '@type': 'Country', name: 'India' }],
+      knowsAbout: ['Video production', 'Videography', 'Photography', 'Instagram Reels', 'Social media content', 'Video editing'],
+      sameAs: [c.site.instagramUrl],
+    })
   }
   if (meta.crumbs.length) {
     out.push({

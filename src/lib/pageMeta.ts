@@ -49,15 +49,15 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
     case '/':
       return {
         ...base,
-        title: `${brand} | Video Production, Photography & Reels`,
-        description: clip(c.site.description),
+        title: `${brand} | Video Production & Photography in Bengaluru`,
+        description: `${brand} is a Bengaluru video production and photography studio: reels, brand films, photos and carousels for fitness, small businesses and motorsport, across India.`,
         heading: `${c.hero.titleTop} ${c.hero.titleMain}`,
         text: [c.hero.eyebrow, c.hero.subtitle, ...c.services.slides.map((s) => `${s.title}: ${s.body}`), ...c.industries.items.map((i) => `${i.title}: ${i.tagline}`)],
       }
     case '/about':
       return {
         ...base,
-        title: t('About Us: Video & Photo Studio'),
+        title: t('About Us: Bengaluru Video & Photo Studio'),
         description: clip(c.about.paragraphs[0] || c.site.description),
         crumbs: [{ name: c.about.kicker, path }],
         heading: c.about.heading,
@@ -113,7 +113,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
   if (ind) {
     return {
       ...base,
-      title: t(`${ind.title} Videography & Photography`),
+      title: t(`${ind.title} Videography & Photography in Bengaluru`),
       description: clip(`${ind.tagline} ${ind.intro}`),
       crumbs: [
         { name: c.industries.kicker, path: '/industries' },
