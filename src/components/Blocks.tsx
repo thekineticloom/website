@@ -121,11 +121,11 @@ export function Testimonials() {
 export function Footer() {
   const { footer, site } = useContent()
   return (
-    <MediaSection media={footer.background} scrim="navy" className="text-white" label="Footer">
+    <section aria-label="Footer" className="relative isolate overflow-hidden bg-[#212121] text-white">
       {/* Signature TKL monogram: navy → beige gradient fading into black, as on the invoices */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[4vw] -bottom-[6vw] -z-[5] font-display text-[38vw] leading-none tracking-tighter select-none md:text-[30vw]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -z-[5] -translate-x-1/2 -translate-y-1/2 font-display text-[44vw] leading-none tracking-tighter whitespace-nowrap select-none md:top-auto md:-right-[4vw] md:-bottom-[6vw] md:left-auto md:translate-x-0 md:translate-y-0 md:text-[30vw]"
         style={{
           background: 'linear-gradient(115deg, #1d3f99 0%, #6f7fa8 35%, #ffefd3 70%, rgba(255,239,211,0) 100%)',
           WebkitBackgroundClip: 'text',
@@ -163,8 +163,7 @@ export function Footer() {
         </Reveal>
         <div className="mt-16 flex flex-col-reverse gap-6 md:mt-24 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="mb-4 h-px w-56 bg-white/70" />
-            <p className="text-sm font-semibold md:text-base">
+            <p className="footer-mirage text-sm font-semibold md:text-base">
               © {new Date().getFullYear()} {footer.copyright}
             </p>
           </div>
@@ -175,6 +174,6 @@ export function Footer() {
           )}
         </div>
       </footer>
-    </MediaSection>
+    </section>
   )
 }

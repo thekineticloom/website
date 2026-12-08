@@ -294,3 +294,8 @@
     animation: none;
   }
 }
+
+/* Footer copyright: soft, solid grey on the #212121 panel */
+.footer-mirage {
+  color: rgb(255 255 255 / 0.62);
+}
