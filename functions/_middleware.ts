@@ -85,7 +85,7 @@ function snapshot(meta: PageMeta, c: SiteContent) {
   )
 }
 
-export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
+const seo: PagesFunction<Env> = async ({ request, env, next }) => {
   const url = new URL(request.url)
 
   if (url.hostname.startsWith('www.')) {
@@ -124,6 +124,37 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
     const out = new Response(rewritten.body, { status: meta.found ? res.status : 404, headers: rewritten.headers })
     // Test copies on *.pages.dev stay out of Google; only thekineticloom.com is indexed.
     if (url.hostname.endsWith('.pages.dev')) out.headers.set('X-Robots-Tag', 'noindex')
+    return out
+  } catch {
+    return res
+  }
+}
+
+/**
+ * Security headers for every response that runs through Functions (API answers, sitemap, pages).
+ * public/_headers only covers plain files, so this fills the gap. Values already set are kept.
+ */
+const SECURITY_HEADERS: Record<string, string> = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+}
+
+export const onRequest: PagesFunction<Env> = async (ctx) => {
+  const res = await seo(ctx)
+  try {
+    const out = new Response(res.body, res)
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (!out.headers.has(k)) out.headers.set(k, v)
+    // Only this site's own pages may read its data (no open cross-site access)
+    out.headers.delete('Access-Control-Allow-Origin')
+    const type = out.headers.get('Content-Type') || ''
+    if (!out.headers.has('Content-Security-Policy') && !type.includes('text/html')) {
+      out.headers.set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'")
+    }
     return out
   } catch {
     return res

@@ -1,1 +1,8 @@
-10055	IGNORE	(CSP: style-src unsafe-inline) Needed for the site's animations; scripts stay locked down.
+10109	IGNORE	(Modern Web Application) Informational only.
+10049	IGNORE	(Storable/Non-Storable Content) Informational caching notes.
+10050	IGNORE	(Retrieved from Cache) Expected: Cloudflare caches photos and videos.
+10015	IGNORE	(Re-examine Cache-control Directives) Caching is set on purpose.
+90005	IGNORE	(Sec-Fetch headers missing) About the scanner's own requests, not the site.
+10027	IGNORE	(Suspicious Comments) Comments inside the React library file.
+120000	IGNORE	(sessionStorage) Only a harmless "already reloaded once" flag.
+10094	IGNORE	(Base64 Disclosure) Image/file fingerprints, no secrets.
