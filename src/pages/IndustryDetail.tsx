@@ -14,7 +14,7 @@ export default function IndustryDetail() {
   const index = industries.items.findIndex((i) => i.slug === slug)
   const ind = industries.items[index]
   const { hash } = useLocation()
-  useSeo(ind?.title, ind?.intro, ind?.cover.type === 'image' ? ind.cover.src : ind?.cover.poster)
+  useSeo()
 
   // Deep links to a project: /industries/fitness#rock
   useEffect(() => {

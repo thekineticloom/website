@@ -22,7 +22,7 @@ function validate(f: Fields): Errors {
 
 export default function Contact() {
   const { contact, site } = useContent()
-  useSeo(contact.title, contact.body)
+  useSeo()
   // "Fill our form" buttons link to /contact#form: jump straight to the form
   const { hash } = useLocation()
   useEffect(() => {

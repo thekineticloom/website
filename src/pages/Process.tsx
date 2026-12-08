@@ -10,7 +10,7 @@ const ease = [0.22, 1, 0.36, 1] as const
 
 export default function Process() {
   const { process } = useContent()
-  useSeo(process.kicker, process.intro)
+  useSeo()
   const steps = process.steps
   const [active, setActive] = useState(0)
   const refs = useRef<(HTMLElement | null)[]>([])

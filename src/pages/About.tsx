@@ -5,7 +5,7 @@ import { useSeo } from '../lib/seo'
 
 export default function About() {
   const { about } = useContent()
-  useSeo(about.kicker, about.paragraphs[0])
+  useSeo()
 
   return (
     <>

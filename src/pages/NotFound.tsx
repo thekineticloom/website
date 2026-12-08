@@ -5,7 +5,7 @@ import { useSeo } from '../lib/seo'
 
 export default function NotFound() {
   const { hero } = useContent()
-  useSeo('Page not found')
+  useSeo()
   return (
     <MediaSection media={hero.background} scrim="hero" full label="Page not found" className="flex items-center">
       <div className="container-x pt-safe-header pb-16">

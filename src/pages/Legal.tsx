@@ -8,7 +8,7 @@ const UPDATED = '8 December 2026'
 
 function Shell({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   const { contact } = useContent()
-  useSeo(title, intro)
+  useSeo()
   return (
     <MediaSection media={contact.background} scrim="deep" label={title} className="min-h-screen-safe">
       <div className="container-x pt-safe-header pb-24">

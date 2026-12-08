@@ -8,7 +8,7 @@ import { useSeo } from '../lib/seo'
 
 export default function Industries() {
   const { industries } = useContent()
-  useSeo(industries.kicker, industries.intro)
+  useSeo()
   const featured = industries.items.flatMap((ind) => ind.projects.filter((p) => p.featured).map((p) => ({ ...p, industry: ind })))
 
   return (

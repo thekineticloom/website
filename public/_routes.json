@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": ["/assets/*", "/media/*", "/favicon.svg", "/apple-touch-icon.png", "/boot.js", "/robots.txt"]
+}

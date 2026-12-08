@@ -12,7 +12,7 @@ const ease = [0.22, 1, 0.36, 1] as const
 
 export default function WhatWeDo() {
   const { services } = useContent()
-  useSeo(services.kicker, services.intro)
+  useSeo()
   const slides = services.slides
   const n = slides.length
   const [[index, dir], setIndex] = useState<[number, number]>([0, 1])
