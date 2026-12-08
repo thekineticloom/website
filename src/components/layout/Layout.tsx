@@ -2,11 +2,12 @@ import { useEffect } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import { Header } from './Header'
-import { Footer } from './Blocks'
-import { useTheme } from '../lib/theme'
-import { useContentState } from '../content/ContentProvider'
-import { Logo } from './Logo'
+import { LoadingCurtain } from './LoadingCurtain'
+import { Footer } from '../../sections/shared/Footer'
+import { useTheme } from '../../lib/theme'
+import { useContentState } from '../../content/ContentProvider'
 
+/** Every public page: skip link, top bar, page fade between routes, footer, loading curtain. */
 export function Layout() {
   useTheme()
   const { pathname } = useLocation()
@@ -39,20 +40,7 @@ export function Layout() {
       </AnimatePresence>
       <Footer />
       <ScrollRestoration />
-
-      {/* Brief intro curtain while live content loads (max ~2.5s, usually <300ms) */}
-      <AnimatePresence>
-        {!ready && (
-          <motion.div
-            key="curtain"
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-[#05060a] text-white"
-            exit={{ opacity: 0, transition: { duration: 0.6 } }}
-            aria-hidden="true"
-          >
-            <Logo animate className="h-24 w-auto [--logo-accent:currentColor] md:h-32" />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <LoadingCurtain show={!ready} />
     </MotionConfig>
   )
 }

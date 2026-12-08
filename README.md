@@ -4,9 +4,11 @@ Cinematic, media-first portfolio site for **The Kinetic Loom** (video production
 
 **→ To put it online, follow [READ-ME-FIRST.md](READ-ME-FIRST.md)** (no Terminal needed).
 
+**→ For a one-page overview and a map of every file, see [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md).**
+
 ## Stack (all free)
 - **React 19 + Vite + TypeScript**: fast, simple, static output
-- **Tailwind CSS v4**: styling; theme tokens in `src/styles/index.css`
+- **Tailwind CSS v4**: styling; theme tokens in `src/styles/tokens.css`
 - **Motion** (Framer Motion): logo reveal, dropdown menu, carousel, page and scroll animations
 - **React Router**: real URLs for every page, with back/forward working
 - **Cloudflare Pages + Pages Functions + R2**: hosting, editor backend, media storage ($0 egress)
@@ -38,7 +40,7 @@ npm run dev:full                 # site http://localhost:5173 · editor http://l
 | `/industries` | Fitness / Small Businesses / Motorsport cards + "Selected work" grid |
 | `/industries/:slug` | Dedicated industry page: intro, highlights, Task/Solution/Result case studies, galleries |
 | `/process` | Five stages with circular icons, sticky progress row, scroll-driven states |
-| `/contact` | CONTACT hero, validated form (saved to Inbox, optional email), mailto + one-click copy |
+| `/contact` | CONTACT hero, validated form (saved to Inbox, optional email), email + Instagram buttons |
 | `/admin` | The editing suite |
 
 ## Where to change things

@@ -1,0 +1,13 @@
+/* Safe-area height/padding helpers (iPhone notch and home bar). */
+
+@utility h-screen-safe {
+  height: 100vh;
+  height: 100dvh;
+}
+@utility min-h-screen-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+@utility pt-safe-header {
+  padding-top: calc(env(safe-area-inset-top) + 6rem);
+}

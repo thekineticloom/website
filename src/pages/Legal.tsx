@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useContent } from '../content/ContentProvider'
-import { DisplayTitle, MediaSection } from '../components/Section'
+import { MediaSection } from '../components/backgrounds/MediaSection'
+import { DisplayTitle } from '../components/ui/DisplayTitle'
 import { useSeo } from '../lib/seo'
 
 const UPDATED = '8 December 2026'
