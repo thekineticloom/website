@@ -41,6 +41,7 @@ export const LABELS: Record<string, string> = {
   featured: 'Show on “Selected work”',
   items: 'Items',
   slides: 'Slides',
+  photos: 'Background photos (carousel, 2 s each)',
   steps: 'Stages',
   projects: 'Portfolio projects',
   stats: 'Stats',

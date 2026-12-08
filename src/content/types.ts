@@ -175,6 +175,8 @@ export interface CtaContent {
   primary: Link
   secondary: Link
   background: Media
+  /** Background carousel: each photo shows for 2 s, then loops. Empty list = use background. */
+  photos?: Media[]
 }
 
 export interface ContactContent {

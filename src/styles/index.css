@@ -317,3 +317,14 @@
 .run-pill .run-line rect {
   animation-delay: var(--run-delay, 0s);
 }
+
+/* "Ready to work with us?" photo carousel: soft cross-fade with a slow push-in */
+.cta-photo {
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.9s ease, transform 2.9s linear;
+}
+.cta-photo.is-on {
+  opacity: 1;
+  transform: scale(1);
+}

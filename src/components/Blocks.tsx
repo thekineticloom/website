@@ -5,6 +5,8 @@ import { useContent } from '../content/ContentProvider'
 import { MediaSection, Reveal } from './Section'
 import { MediaView } from './MediaView'
 import { Arrow, Instagram, Mail } from './Icons'
+import { usePrefersReducedMotion } from '../lib/hooks'
+import type { Media } from '../content/types'
 
 /** Only web, email and phone links are allowed (blocks script links pasted into the editor). */
 export const safeHref = (href: string | undefined) => {
@@ -30,12 +32,56 @@ export function SmartLink({ href: rawHref, className, children }: { href: string
   )
 }
 
+/** Outline button with the same silver running light as the current page in the menu. */
+export function RunPill({ href, delay = 0, children }: { href: string; delay?: number; children: ReactNode }) {
+  return (
+    <span className="relative inline-flex" style={{ ['--run-delay' as string]: `${delay}s` }}>
+      <SmartLink href={href} className="pill run-pill relative h-11">
+        {children}
+        <svg className="run-line" aria-hidden="true">
+          <rect className="tail" x="0" y="0" width="100%" height="100%" rx="22" pathLength={100} />
+          <rect className="head" x="0" y="0" width="100%" height="100%" rx="22" pathLength={100} />
+        </svg>
+      </SmartLink>
+    </span>
+  )
+}
+
+/** Background photos that cross-fade every `seconds`, looping. One photo (or reduced motion) = still. */
+function PhotoCarousel({ photos, seconds = 2 }: { photos: Media[]; seconds?: number }) {
+  const reduce = usePrefersReducedMotion()
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (reduce || photos.length < 2) return
+    const t = window.setInterval(() => setI((n) => (n + 1) % photos.length), seconds * 1000)
+    return () => window.clearInterval(t)
+  }, [reduce, photos.length, seconds])
+  return (
+    <div className="absolute inset-0 -z-20 overflow-hidden" aria-hidden="true">
+      {photos.map((p, k) => (
+        <img
+          key={k}
+          src={p.src}
+          alt=""
+          loading={k < 2 ? 'eager' : 'lazy'}
+          decoding="async"
+          draggable={false}
+          className={`cta-photo absolute inset-0 h-full w-full object-cover ${k === i ? 'is-on' : ''}`}
+          style={{ objectPosition: p.focus || '50% 50%' }}
+        />
+      ))}
+    </div>
+  )
+}
+
 export function CtaBand() {
   const { cta } = useContent()
   // Older published content still says "Contact Us": show the form button instead
   const primary = cta.primary.label.trim().toLowerCase() === 'contact us' ? { label: 'Fill our form', href: '/contact#form' } : cta.primary
+  const photos = (cta.photos || []).filter((p) => p?.src && p.type === 'image')
   return (
     <MediaSection media={cta.background} scrim="page" className="py-24 md:py-36" label="Call to action">
+      {photos.length > 1 && <PhotoCarousel photos={photos} />}
       <div className="container-x">
         <Reveal>
           <h2 className="label-wide">{cta.heading}</h2>
@@ -44,12 +90,10 @@ export function CtaBand() {
           <p className="mt-6 max-w-3xl text-lg font-semibold md:text-2xl">{cta.body}</p>
         </Reveal>
         <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-4">
-          <SmartLink href={primary.href} className="pill">
-            {primary.label}
-          </SmartLink>
-          <SmartLink href={cta.secondary.href} className="pill">
+          <RunPill href={primary.href}>{primary.label}</RunPill>
+          <RunPill href={cta.secondary.href} delay={-2.5}>
             {cta.secondary.label}
-          </SmartLink>
+          </RunPill>
         </Reveal>
       </div>
     </MediaSection>

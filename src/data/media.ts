@@ -53,5 +53,6 @@ export const media = {
   gymFrame: img('gym-frame', 'Stylised gym action frame'),
   motorsport: img('motorsport', 'Red Yezdi motorcycle tank detail', '50% 60%'),
   foam: img('foam', 'Macro coffee foam texture'),
+  playStill: { type: 'image', src: `${MEDIA_BASE}/media/posters/play.jpg`, alt: 'Footballers mid-play on a sunlit pitch' },
   tripod: img('tripod', 'Camera on a tripod mid-shoot', '50% 40%'),
 } satisfies Record<string, Media>

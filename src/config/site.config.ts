@@ -256,6 +256,8 @@ export const siteConfig: SiteContent = {
     primary: { label: 'Fill our form', href: '/contact#form' },
     secondary: { label: 'See Our Work', href: '/industries' },
     background: media.tripod,
+    // Placeholder photos: swap them for your own in /admin (Ready to work with us band → Background photos)
+    photos: [media.tripod, media.fitnessPose, media.gymFrame, media.motorsport, media.fitnessBack, media.playStill],
   },
 
   contact: {
