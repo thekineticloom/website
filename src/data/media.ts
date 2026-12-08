@@ -30,7 +30,12 @@ const img = (name: string, alt: string, focus?: string): Media => ({
 
 export const media = {
   // Background videos (looping, muted)
-  heroVideo: v('hero', 'Showreel: fitness, motorsport and behind-the-camera moments'),
+  heroVideo: {
+    ...v('hero', 'Showreel: fitness, motorsport and behind-the-camera moments'),
+    // Phones get their own portrait loop (720×1280, 3 s, ~0.8 MB)
+    srcMobile: `${MEDIA_BASE}/media/videos/hero-mobile.mp4`,
+    posterMobile: `${MEDIA_BASE}/media/posters/hero-mobile.jpg`,
+  },
   aboutVideo: v('about', 'Athlete silhouetted against a dark gym wall', '50% 30%'),
   servicesVideo: v('services', 'Stylised gym footage'),
   processVideo: v('process', 'Macro coffee foam texture'),

@@ -16,6 +16,8 @@ export interface Media {
   srcMobile?: string
   /** Still image shown instantly before a video starts, and instead of it for reduced-motion / data-saver users. */
   poster?: string
+  /** Optional still for phones, matching srcMobile. */
+  posterMobile?: string
   /** Describe the picture for screen readers and SEO. */
   alt?: string
   /** Focal point for cropping, CSS object-position, e.g. "50% 30%". */

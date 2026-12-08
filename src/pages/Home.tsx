@@ -29,7 +29,7 @@ export default function Home() {
       {/* ---------------- HERO ---------------- */}
       <MediaSection media={hero.background} scrim="hero" priority full label="Intro" className="flex flex-col">
         <div ref={heroRef} className="flex flex-1 flex-col">
-        <motion.div style={{ y: titleY, opacity: titleOpacity }} className="container-x pt-safe-header flex min-h-screen-safe flex-1 flex-col justify-center pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+        <motion.div style={{ y: titleY, opacity: titleOpacity }} className="hero-copy container-x pt-safe-header flex min-h-screen-safe flex-1 flex-col justify-center pb-[max(2.5rem,env(safe-area-inset-bottom))]">
           <div>
             <motion.p
               className="label-wide"
@@ -41,9 +41,9 @@ export default function Home() {
             </motion.p>
             <h1 className="mt-2 font-wide text-[clamp(2.6rem,12vw,4.5rem)] md:text-[7.3vw] 2xl:text-[8.5rem] leading-[0.95] tracking-[-0.02em] uppercase" aria-label={`${hero.titleTop} ${hero.titleMain}`}>
               {words.map((w, i) => (
-                <span key={i} className="inline-block overflow-hidden pr-[0.25em] align-bottom">
+                <span key={i} className="inline-block pr-[0.25em] align-bottom [clip-path:inset(-50%_-30%_-8%_-30%)]">
                   <motion.span
-                    className="text-gradient-title inline-block"
+                    className="text-pop inline-block"
                     initial={{ y: '110%' }}
                     animate={{ y: '0%' }}
                     transition={{ delay: 1.2 + i * 0.12, duration: 1, ease }}

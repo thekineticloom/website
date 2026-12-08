@@ -23,7 +23,8 @@
     <meta name="twitter:description" content="Cinematic videography, photography and carousels for fitness, small businesses and motorsport." />
     <meta name="twitter:image" content="https://thekineticloom.com/media/posters/hero.jpg" />
     <!-- Start fetching the hero poster immediately so there's never a blank first frame -->
-    <link rel="preload" as="image" href="/media/posters/hero.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/media/posters/hero.jpg" fetchpriority="high" media="(min-width: 768px)" />
+    <link rel="preload" as="image" href="/media/posters/hero-mobile.jpg" fetchpriority="high" media="(max-width: 767px)" />
     <link rel="preconnect" href="https://api.web3forms.com" crossorigin />
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Organization","name":"The Kinetic Loom","alternateName":"TKL","url":"https://thekineticloom.com","logo":"https://thekineticloom.com/apple-touch-icon.png","description":"Media production studio: videos, reels, photography and social media content","email":"thekineticloom@gmail.com","sameAs":["https://www.instagram.com/thekineticloom/"]}
