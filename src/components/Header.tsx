@@ -2,8 +2,9 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useContent } from '../content/ContentProvider'
-import { Instagram, Mail } from './Icons'
+import { Chevron, Instagram, Mail } from './Icons'
 import { Logo } from './Logo'
+import { useIsMobile } from '../lib/hooks'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -15,6 +16,9 @@ export function Header() {
   const btnRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const openedByKeyboard = useRef(false)
+  // Industries sub-list in the menu is a dropdown; it starts open when you are on an industry page
+  const [industriesOpen, setIndustriesOpen] = useState(false)
+  const isMobile = useIsMobile() // dropdown on phones only; desktop shows the full list
   // Slide the top bar away while scrolling down, bring it back when scrolling up,
   // so page text never runs underneath the logo.
   const [tucked, setTucked] = useState(false)
@@ -50,6 +54,9 @@ export function Header() {
 
   // Close on route change
   useEffect(() => setOpen(false), [location.pathname])
+  useEffect(() => {
+    if (open) setIndustriesOpen(location.pathname.startsWith('/industries'))
+  }, [open, location.pathname])
 
   // Esc to close, click/tap outside to close, focus first link on open
   useEffect(() => {
@@ -150,10 +157,37 @@ export function Header() {
                 transition={{ duration: 0.5, ease }}
               >
                 <div className="grid gap-1 p-1 sm:grid-cols-2 sm:gap-4">
-                  {groups.map((g, gi) => (
+                  {groups.map((g, gi) => {
+                    const collapsible = g.title === 'Industries' && isMobile
+                    const shown = !collapsible || industriesOpen
+                    return (
                     <div key={g.title}>
-                      <p className="label-wide muted px-4 pt-2 pb-1 text-[0.65rem]! md:text-[0.65rem]!">{g.title}</p>
-                      <ul className="grid gap-1">
+                      {collapsible ? (
+                        <button
+                          type="button"
+                          className="menu-item flex min-h-12 w-full items-center justify-between rounded-2xl px-4 text-left text-lg transition-colors hover:bg-white/[0.07]"
+                          aria-expanded={industriesOpen}
+                          aria-controls={`${menuId}-industries`}
+                          onClick={() => setIndustriesOpen((o) => !o)}
+                        >
+                          {g.title}
+                          <motion.span animate={{ rotate: industriesOpen ? 180 : 0 }} transition={{ duration: 0.35, ease }} className="inline-flex">
+                            <Chevron />
+                          </motion.span>
+                        </button>
+                      ) : (
+                        <p className="label-wide muted px-4 pt-2 pb-1 text-[0.65rem]! md:text-[0.65rem]!">{g.title}</p>
+                      )}
+                      <AnimatePresence initial={false}>
+                      {shown && (
+                      <motion.ul
+                        id={collapsible ? `${menuId}-industries` : undefined}
+                        className={`grid gap-1 overflow-hidden ${collapsible ? 'pl-3' : ''}`}
+                        initial={collapsible ? { height: 0, opacity: 0 } : false}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease }}
+                      >
                         {g.links.map((l, li) => (
                           <motion.li
                             key={l.href}
@@ -183,9 +217,12 @@ export function Header() {
                             </NavLink>
                           </motion.li>
                         ))}
-                      </ul>
+                      </motion.ul>
+                      )}
+                      </AnimatePresence>
                     </div>
-                  ))}
+                    )
+                  })}
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-2 border-t border-[var(--glass-border)] p-3">
                   <a
