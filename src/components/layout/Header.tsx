@@ -3,9 +3,8 @@ import { Link, useLocation } from 'react-router'
 import { AnimatePresence } from 'motion/react'
 import { useContent } from '../../content/ContentProvider'
 import { Logo } from '../ui/Logo'
-import { useIsMobile } from '../../lib/hooks'
 import { useHideOnScroll } from '../../lib/scroll'
-import { menuGroups } from './menuLinks'
+import { MENU_LINKS } from './menuLinks'
 import { MenuButton } from './MenuButton'
 import { SiteMenu } from './SiteMenu'
 import { DesktopNav } from './DesktopNav'
@@ -15,24 +14,17 @@ import { DesktopNav } from './DesktopNav'
  * Hides while scrolling down and comes back on scroll up, so page text never runs under the logo.
  */
 export function Header() {
-  const { industries, site } = useContent()
+  const { site } = useContent()
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const menuId = useId()
   const btnRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const openedByKeyboard = useRef(false)
-  // Industries sub-list in the menu is a dropdown; it starts open when you are on an industry page
-  const [industriesOpen, setIndustriesOpen] = useState(false)
-  const isMobile = useIsMobile() // dropdown on phones only; desktop shows the full list
   const tucked = useHideOnScroll()
-  const groups = menuGroups(industries.items)
 
   // Close on route change
   useEffect(() => setOpen(false), [location.pathname])
-  useEffect(() => {
-    if (open) setIndustriesOpen(location.pathname.startsWith('/industries'))
-  }, [open, location.pathname])
 
   // Esc to close, click/tap outside to close, focus first link on open
   useEffect(() => {
@@ -78,11 +70,8 @@ export function Header() {
               <SiteMenu
                 ref={panelRef}
                 menuId={menuId}
-                groups={groups}
+                links={MENU_LINKS}
                 site={site}
-                isMobile={isMobile}
-                industriesOpen={industriesOpen}
-                onToggleIndustries={() => setIndustriesOpen((o) => !o)}
               />
             )}
           </AnimatePresence>

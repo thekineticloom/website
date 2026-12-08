@@ -33,3 +33,64 @@
   opacity: 1;
   transform: scale(1);
 }
+
+/* Home Gallery block: darken the bottom so the label and button read over any clip */
+.gallery-reel-scrim {
+  background:
+    linear-gradient(to top, rgb(var(--scrim-rgb) / 0.82) 0%, rgb(var(--scrim-rgb) / 0.25) 45%, rgb(var(--scrim-rgb) / 0.1) 100%),
+    linear-gradient(to right, rgb(var(--scrim-rgb) / 0.35), transparent 60%);
+}
+
+/* Home "Our clients": logos separated by dots, running on a loop. No borders, frames or lines. */
+.logo-band {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: logo-run 30s linear infinite;
+}
+.logo-band:hover .logo-track {
+  animation-play-state: paused;
+}
+.logo-run {
+  display: flex;
+  align-items: center;
+}
+.logo-img {
+  /* tall enough for round/square logos; wide wordmarks are capped by max-width so all look balanced */
+  height: 3.25rem;
+  width: auto;
+  max-width: 8.5rem;
+  object-fit: contain;
+  user-select: none;
+}
+.logo-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-inline: 2rem;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.7;
+}
+@media (min-width: 768px) {
+  .logo-img {
+    height: 4.5rem;
+    max-width: 11.5rem;
+  }
+  .logo-dot {
+    margin-inline: 3.5rem;
+  }
+}
+@keyframes logo-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-track {
+    animation: none;
+  }
+}

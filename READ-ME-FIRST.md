@@ -65,8 +65,9 @@ This makes videos stream straight from Cloudflare's network. They stay free and 
 2. **Left:** pick a section. **Middle:** edit. **Right:** live preview (Mobile / Tablet / Desktop).
 3. **Photos and videos:** click **Change**, then **Upload** (or drag a file in). For videos, a still "poster" image is made automatically.
 4. Press **Publish**, then reload the website. Your change is live.
-5. **Lists** (slides, industries, projects, steps, reviews): **+ Add item**, ↑ ↓ to reorder, ⧉ to copy, ✕ to remove.
-   - **New industry page:** ⧉ copy one, then change **Slug** (for example `real-estate`). It appears at `/industries/real-estate`.
+5. **Lists** (slides, gallery clips, client logos, steps, reviews): **+ Add item**, ↑ ↓ to reorder, ⧉ to copy, ✕ to remove.
+   - **New gallery clip:** Gallery → Clips → + Add item → upload a short silent loop (and a lighter Phone version). The first 4 also run on the home page.
+   - **New client logo:** Home — "Our clients" logo band → Logos → + Add item → type the name and upload a transparent PNG or WebP.
 6. **Inbox:** contact-form messages. **Versions & backup:** undo a publish (Load an old version, then Publish).
 
 ## Step 9. Optional extras
@@ -75,7 +76,7 @@ This makes videos stream straight from Cloudflare's network. They stay free and 
 - **Client portal later:** in /admin → Site & contact details, set **Client portal link** to `https://portal.thekineticloom.com`. A "Client login" button then appears in the footer.
 
 ## Step 10. Test
-On **iPhone Safari** and **Mac Chrome**, in light and dark (the ☀️/🌙 button), check: Home, Menu (top left), each industry page, the swipe carousel on *What We Do*, and send yourself a test message on *Contact*.
+On **iPhone Safari** and **Mac Chrome**, in light and dark (the ☀️/🌙 button), check: Home, Menu (top left), the Gallery page, the swipe carousel on *What We Do*, and send yourself a test message on *Contact*.
 
 ---
 

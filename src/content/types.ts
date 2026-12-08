@@ -103,39 +103,43 @@ export interface ServicesContent {
   slides: ServiceSlide[]
 }
 
-export interface Project {
-  id: string
-  title: string
-  client: string
-  year: string
-  /** Show this project on the "Selected work" grid. */
-  featured: boolean
-  cover: Media
-  task: string
-  solution: string
-  result: string
-  gallery: Media[]
-}
-
-export interface Industry {
-  /** Used in the web address: /industries/<slug>. Lowercase letters, numbers and dashes only. */
-  slug: string
-  title: string
-  tagline: string
+/** Home "What we've done": heading, intro and the "View work" button. */
+export interface WorkContent {
+  heading: string
   intro: string
-  highlights: string[]
-  cover: Media
-  heroMedia: Media
-  projects: Project[]
+  button: Link
 }
 
-export interface IndustriesContent {
+/** The gallery: looping snippets shown on /gallery, and the first few on the home Gallery block. */
+export interface GalleryContent {
   kicker: string
   heading: string
   intro: string
+  /** Backdrop behind the gallery page. */
   background: Media
-  workHeading: string
-  items: Industry[]
+  /** Label on the home Gallery block. */
+  homeLabel: string
+  /** Button on the home Gallery block. */
+  homeButton: Link
+  /** Short silent looping clips (portrait 9:16 works best). Add as many as you like. */
+  clips: Media[]
+  /** Bottom of the gallery page: line + buttons. */
+  moreHeading: string
+  moreBody: string
+  morePrimary: Link
+  moreSecondary: Link
+}
+
+export interface ClientLogo {
+  name: string
+  /** Logo on a transparent background (PNG or WebP), no border needed. */
+  logo: Media
+}
+
+/** Home "Our clients": a looping band of logos separated by dots. */
+export interface ClientsContent {
+  heading: string
+  logos: ClientLogo[]
 }
 
 export type ProcessIcon = 'spark' | 'compass' | 'camera' | 'sliders' | 'rocket' | 'chat' | 'film' | 'check'
@@ -201,7 +205,9 @@ export interface SiteContent {
   home: HomeContent
   about: AboutContent
   services: ServicesContent
-  industries: IndustriesContent
+  work: WorkContent
+  gallery: GalleryContent
+  clients: ClientsContent
   process: ProcessContent
   testimonials: TestimonialsContent
   cta: CtaContent

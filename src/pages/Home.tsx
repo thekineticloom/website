@@ -3,8 +3,9 @@ import { MediaSection } from '../components/backgrounds/MediaSection'
 import { useSeo } from '../lib/seo'
 import { HeroSection } from '../sections/home/HeroSection'
 import { ServicesIntro } from '../sections/home/ServicesIntro'
-import { IndustryStrips } from '../sections/home/IndustryStrips'
-import { ProcessTeaser } from '../sections/home/ProcessTeaser'
+import { WorkIntro } from '../sections/home/WorkIntro'
+import { GalleryReel } from '../sections/home/GalleryReel'
+import { ClientLogos } from '../sections/home/ClientLogos'
 import { Testimonials } from '../sections/shared/Testimonials'
 import { CtaBand } from '../sections/shared/CtaBand'
 
@@ -14,11 +15,12 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      {/* What we do + Who we move share one pinned video background */}
-      <MediaSection media={home.background} scrim="deep" sticky className="pt-28 pb-16 md:pt-36 md:pb-24" label="What we do and who we move">
+      {/* What we do, What we've done, Gallery and Our clients share one pinned video background */}
+      <MediaSection media={home.background} scrim="deep" sticky className="pt-28 pb-16 md:pt-36 md:pb-24" label="What we do and what we've done">
         <ServicesIntro />
-        <IndustryStrips />
-        <ProcessTeaser />
+        <WorkIntro />
+        <GalleryReel />
+        <ClientLogos />
       </MediaSection>
       <Testimonials />
       <CtaBand />

@@ -28,6 +28,53 @@ const img = (name: string, alt: string, focus?: string): Media => ({
   focus,
 })
 
+/** Gallery snippet: desktop 720×1280 MP4 (+ WebM where smaller), phone 540×960 MP4, matching posters. No audio. */
+const clip = (n: number, alt: string, webm = false): Media => ({
+  type: 'video',
+  src: `${MEDIA_BASE}/media/gallery/clip-${n}.mp4`,
+  ...(webm ? { srcWebm: `${MEDIA_BASE}/media/gallery/clip-${n}.webm` } : {}),
+  srcMobile: `${MEDIA_BASE}/media/gallery/clip-${n}-mobile.mp4`,
+  poster: `${MEDIA_BASE}/media/gallery/clip-${n}.jpg`,
+  posterMobile: `${MEDIA_BASE}/media/gallery/clip-${n}-mobile.jpg`,
+  alt,
+})
+
+/** "Ready to work with us?" photo: 1600 px wide for desktop, 900 px for phones. */
+const ctaPhoto = (n: number, alt: string, focus?: string): Media => ({
+  type: 'image',
+  src: `${MEDIA_BASE}/media/cta/wwu-${n}.jpg`,
+  srcMobile: `${MEDIA_BASE}/media/cta/wwu-${n}-mobile.jpg`,
+  alt,
+  focus,
+})
+
+const logo = (name: string, alt: string): Media => ({ type: 'image', src: `${MEDIA_BASE}/media/clients/${name}.webp`, alt })
+
+/** Gallery clips (placeholders until real snippets are uploaded in /admin). */
+export const galleryClips: Media[] = [
+  clip(1, 'Footballer resting a foot on the ball before a drill'),
+  clip(2, 'Hands smoothing a sticker onto a scooter', true),
+  clip(3, 'Football training session on a floodlit pitch'),
+  clip(4, 'Coach speaking to camera inside a gym', true),
+]
+
+/** Client logos for the home "Our clients" band. */
+export const clientLogos = [
+  { name: 'Power Shift', logo: logo('power-shift', 'Power Shift logo') },
+  { name: 'Fuse', logo: logo('fuse', 'Fuse logo') },
+  { name: 'Voila', logo: logo('voila', 'Voila, the art of gifting, logo') },
+]
+
+/** "Ready to work with us?" carousel photos, in order. */
+export const ctaPhotos: Media[] = [
+  ctaPhoto(1, 'Footballer balancing a ball on his head', '50% 30%'),
+  ctaPhoto(2, 'Athlete training with a dumbbell in a gym', '50% 35%'),
+  ctaPhoto(3, 'Diwali gift box lit by diyas'),
+  ctaPhoto(4, 'Footballer with the ball on a sunlit pitch', '50% 45%'),
+  ctaPhoto(5, 'Trainer smiling between sets in a gym', '50% 30%'),
+  ctaPhoto(6, 'Pendant necklace on a gift card'),
+]
+
 export const media = {
   // Background videos (looping, muted)
   heroVideo: {

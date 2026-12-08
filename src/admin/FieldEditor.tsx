@@ -9,7 +9,7 @@ import { clone, getAt, type Path } from './path'
 const isMedia = (v: unknown): v is Media => !!v && typeof v === 'object' && 'type' in v && 'src' in v
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 
-const ROUTES = ['/', '/about', '/what-we-do', '/industries', '/industries/fitness', '/industries/small-businesses', '/industries/motorsport', '/process', '/contact']
+const ROUTES = ['/', '/about', '/what-we-do', '/gallery', '/process', '/contact', '/contact#form']
 
 interface Props {
   value: unknown
@@ -20,7 +20,7 @@ interface Props {
 function itemTitle(v: unknown, i: number) {
   if (typeof v === 'string') return v.slice(0, 60) || `#${i + 1}`
   if (isObj(v)) {
-    const t = v.title || v.label || v.name || v.value || (typeof v.quote === 'string' ? v.quote.slice(0, 50) + '…' : '')
+    const t = v.title || v.label || v.name || v.value || (typeof v.quote === 'string' ? v.quote.slice(0, 50) + '…' : '') || (typeof v.alt === 'string' ? v.alt.slice(0, 50) : '')
     if (t) return `${i + 1}. ${String(t)}`
   }
   return `Item ${i + 1}`
@@ -37,7 +37,7 @@ function newItemFor(path: Path, list: unknown[]) {
     if (typeof item.id === 'string') item.id = `${item.id}-${suffix}`
     if (typeof item.slug === 'string') item.slug = `${item.slug}-${suffix}`
     if (typeof item.title === 'string') item.title = `New ${String(item.title)}`
-    if (Array.isArray(item.projects)) item.projects = []
+    if (path[path.length - 1] === 'logos' && typeof item.name === 'string') item.name = 'New client'
   }
   return item
 }
@@ -210,6 +210,7 @@ function ListEditor({ value, path, onChange }: { value: unknown[]; path: Path; o
       <p className="mb-2 text-sm font-semibold text-white/90">
         {labelFor(key ?? '')} <span className="font-normal text-white/40">({value.length})</span>
       </p>
+      {typeof key === 'string' && HINTS[key] && <p className="-mt-1 mb-2 text-[11px] leading-relaxed text-white/45">{HINTS[key]}</p>}
       <div className="space-y-2">
         {value.map((item, i) =>
           simple ? (

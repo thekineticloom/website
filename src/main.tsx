@@ -1,6 +1,6 @@
 import { StrictMode, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import './styles/index.css'
 import { ContentProvider } from './content/ContentProvider'
 import { Layout } from './components/layout/Layout'
@@ -31,8 +31,7 @@ window.setTimeout(() => {
 // Every page is its own URL (shareable, back/forward works). Pages load on demand to keep the first load small.
 const About = lazy(() => import('./pages/About'))
 const WhatWeDo = lazy(() => import('./pages/WhatWeDo'))
-const Industries = lazy(() => import('./pages/Industries'))
-const IndustryDetail = lazy(() => import('./pages/IndustryDetail'))
+const Gallery = lazy(() => import('./pages/Gallery'))
 const Process = lazy(() => import('./pages/Process'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Admin = lazy(() => import('./admin/AdminApp'))
@@ -49,8 +48,10 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: 'about', element: <S><About /></S> },
       { path: 'what-we-do', element: <S><WhatWeDo /></S> },
-      { path: 'industries', element: <S><Industries /></S> },
-      { path: 'industries/:slug', element: <S><IndustryDetail /></S> },
+      { path: 'gallery', element: <S><Gallery /></S> },
+      // Old Industries pages now live on in the Gallery (the server also answers these with a permanent redirect)
+      { path: 'industries', element: <Navigate to="/gallery" replace /> },
+      { path: 'industries/*', element: <Navigate to="/gallery" replace /> },
       { path: 'process', element: <S><Process /></S> },
       { path: 'contact', element: <S><Contact /></S> },
       { path: 'privacy', element: <S><Privacy /></S> },

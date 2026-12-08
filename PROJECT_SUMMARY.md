@@ -6,18 +6,18 @@
 
 ## File map (paths are under `src/` unless noted)
 - `main.tsx`: routes (pages load on demand) · `pages/*.tsx`: one thin file per page that stacks its sections
-- `sections/home/`: `HeroSection` full-screen video hero · `ServicesIntro` "What we do" + buttons · `IndustryStrips` work grid · `ProcessTeaser` dot line
+- `sections/home/`: `HeroSection` full-screen video hero · `ServicesIntro` "What we do" + buttons · `WorkIntro` "What we've done" + View work button · `GalleryReel` looping clips block + View gallery button · `ClientLogos` "Our clients" logo band (dots between, loops)
 - `sections/shared/`: `CtaBand` "Ready to work with us?" · `Testimonials` reviews · `Footer` reach us, TKL monogram, copyright
 - `sections/about/AboutHero` · `sections/what-we-do/`: `ServicesShowcase`, `ServiceText`, `ServiceSlides`, `useServiceCarousel` (slide state, auto-advance, swipe)
-- `sections/industries/`: `IndustryCards`, `FeaturedWork` · `sections/industry-detail/`: `IndustryHero`, `IndustryOverview`, `ProjectCaseStudy`, `NextIndustry`
+- `sections/gallery/`: `GalleryGrid` portrait clip tiles (2/3/4 across) · `GalleryMore` "Want to see more?" Instagram + form buttons · page `pages/Gallery.tsx` at `/gallery` (Industries pages removed Dec 2026; `/industries*` 301-redirects to `/gallery` in `functions/_middleware.ts`)
 - `sections/process/`: `ProcessStageBar` sticky icons · `ProcessSteps` · `sections/contact/`: `ContactHero`, `ContactFormSection`, `ContactForm`, `FormField`, `ReachUsLinks`, `contactForm.ts` (checks + sending)
 - `components/backgrounds/`: `MediaView` photo/video player (autoplay rules, posters, pause offscreen) · `MediaSection` · `PageBackdrop` · `PhotoCarousel` · `scrims.ts`
 - `components/motion/`: `Reveal` fade-up on scroll · `useHeroParallax` hero scroll fade · `ease.ts` the one easing curve
-- `components/layout/`: `Layout` · `Header` · `MenuButton` · `SiteMenu` · `DesktopNav` · `menuLinks.ts` · `LoadingCurtain`
+- `components/layout/`: `Layout` · `Header` · `MenuButton` · `SiteMenu` (one list, Michroma labels) · `DesktopNav` · `menuLinks.ts` (menu order: Home, About Us, What We Do, Gallery, Our Process, Contact) · `LoadingCurtain`
 - `components/ui/`: `RunPill` + `RunLine` running-light buttons · `SmartLink` · `PageIntro` · `DisplayTitle` · `Icons` · `Logo` + `logoPaths.ts`
 - `lib/`: `hooks.ts` screen size, reduced motion, data saver · `scroll.ts` hide-bar-on-scroll, scroll spy, #hash jump · `links.ts` safe links · `seo.ts` + `pageMeta.ts` titles/descriptions · `theme.ts` day/night
-- `styles/`: `index.css` imports the rest · `tokens.css` fonts, colours, themes · `base.css` · `components.css` pills, glass · `scrims.css` · `typography.css` · `utilities.css` · `running-light.css` · `effects.css` · `admin.css`
-- `content/`: `types.ts` content shape · `merge.ts` published over defaults · `ContentProvider.tsx` · `config/site.config.ts` default text · `data/media.ts` default media
+- `styles/`: `index.css` imports the rest · `tokens.css` fonts, colours, themes · `base.css` · `components.css` pills, glass · `scrims.css` · `typography.css` · `utilities.css` · `running-light.css` · `effects.css` (also gallery block scrim + client logo band) · `admin.css`
+- `content/`: `types.ts` content shape · `merge.ts` published over defaults · `ContentProvider.tsx` · `config/site.config.ts` default text · `data/media.ts` default media (gallery clips in `public/media/gallery/` as desktop 720×1280 + phone 540×960, no audio; client logos in `public/media/clients/`; CTA photos in `public/media/cta/` 1600 px + 900 px phone). `merge.ts` `upgradeToGallery` drops old published industries content and repoints old links
 - `admin/`: `AdminApp` editor · `FieldEditor` · `MediaField` · `api.ts` · `labels.ts` · `path.ts`
 - `functions/`: `_middleware.ts` security headers, per-page SEO, 404s · `sitemap.xml.ts` · `api/content.ts` · `api/contact.ts` · `api/admin/*` login, content, history, inbox, media, upload · `cdn/[[path]].ts` · `_lib/util.ts`
 - Root: `public/` media, favicon, `boot.js` (theme + reload guard), `_headers`, `_routes.json` · `.github/workflows/zap-scan.yml` · `README.md`, `READ-ME-FIRST.md` setup guides
@@ -26,7 +26,7 @@
 - **Fonts:** Audiowide for big display titles, Michroma for wide uppercase labels, Manrope for body text. All self-hosted.
 - **Colours:** navy `#001C55`, cream `#FFEFD3`, tan `#A89480`, silver `#D9DCE3`, near-black `#05060A`; footer panel `#212121`; giant TKL monogram navy → cream fading to black. White text everywhere.
 - **Theme:** follows the device setting (no toggle). Night and day are both a dark filter over media; day uses cream accents. No flat colour backgrounds, only media plus a gradient scrim or frosted glass.
-- **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`. Sections fade up 28 px over 0.9 s once. Hero words rise one by one. Silver running light circles the current menu item and home/CTA buttons (5 s per lap). CTA photos cross-fade every 2 s. No hero slide on phones. Reduced-motion users get still posters and no animation.
+- **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`. Sections fade up 28 px over 0.9 s once. Hero words rise one by one. Silver running light circles the current menu item and home/CTA buttons (5 s per lap). CTA photos cross-fade every 2 s. Client logo band scrolls on a loop (pauses on hover, still for reduced motion). No hero slide on phones. Reduced-motion users get still posters and no animation.
 - **Phone first:** 44 px tap targets, safe-area padding, top bar hides on scroll down. Phone changes must leave desktop as it is unless asked.
 
 ## Open issues

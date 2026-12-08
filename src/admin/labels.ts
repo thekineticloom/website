@@ -7,7 +7,9 @@ export const LABELS: Record<string, string> = {
   home: 'Home — sections',
   about: 'About Us page',
   services: 'What We Do page (carousel)',
-  industries: 'Industries & portfolio',
+  work: 'Home — “What we’ve done”',
+  gallery: 'Gallery (page + home block)',
+  clients: 'Home — “Our clients” logo band',
   process: 'Our Process page',
   testimonials: 'Client reviews',
   cta: '“Ready to work with us?” band',
@@ -28,22 +30,27 @@ export const LABELS: Record<string, string> = {
   instagramHandle: 'Instagram handle',
   instagramUrl: 'Instagram link',
   slideSeconds: 'Seconds per slide',
-  heroMedia: 'Industry page header media',
   cover: 'Cover (card) media',
-  gallery: 'Gallery (photos & videos)',
+  clips: 'Clips (short silent loops; add as many as you like)',
+  logos: 'Logos (add one to put it in the band)',
+  logo: 'Logo image (transparent PNG or WebP)',
+  homeLabel: 'Home block label',
+  homeButton: 'Home block button',
+  moreHeading: 'Bottom heading',
+  moreBody: 'Bottom text',
+  morePrimary: 'Bottom main button',
+  moreSecondary: 'Bottom second button',
+  button: 'Button',
   paragraphs: 'Paragraphs',
   bullets: 'Bullet points',
   highlights: 'Highlights',
   details: 'Details',
-  workHeading: '“Selected work” heading',
   pathways: 'Explore links (under the hero)',
   pathwaysHeading: 'Explore heading',
-  featured: 'Show on “Selected work”',
   items: 'Items',
   slides: 'Slides',
   photos: 'Background photos (carousel, 2 s each)',
   steps: 'Stages',
-  projects: 'Portfolio projects',
   stats: 'Stats',
   srcWebm: 'WebM version (optional, smaller)',
   srcMobile: 'Phone version (optional)',
@@ -52,18 +59,18 @@ export const LABELS: Record<string, string> = {
 }
 
 export const HINTS: Record<string, string> = {
-  slug: 'Used in the web address, e.g. /industries/fitness. Lowercase letters, numbers and dashes only. Changing it changes the link.',
+  clips: 'Upload a short (2–5 s) silent loop for each clip. For phones, add a lighter “Phone version”. The first 4 also run in the Gallery block on the home page (first 2 on phones).',
+  logos: 'Each logo runs in the band on the home page, separated by dots. Use a transparent PNG or WebP with no border.',
   web3formsKey: 'Free at web3forms.com: enter your email, paste the key here. Messages are always saved in Inbox either way.',
   url: 'Your real domain, e.g. https://thekineticloom.com — used for Google and social previews.',
   clientPortalUrl: 'Leave empty until the client portal exists. When filled in, a “Client login” button shows in the footer.',
   icon: 'Icon shown in the circle for this stage.',
   focus: 'Which part of the picture stays visible when cropped, e.g. "50% 30%" keeps the upper middle.',
   slideSeconds: 'How long each slide shows before moving on (users can also swipe or click).',
-  featured: 'Featured projects appear on the Industries page grid.',
 }
 
 /** Long-form text gets a multi-line box. */
-const LONG = new Set(['body', 'intro', 'summary', 'task', 'solution', 'result', 'quote', 'description', 'subtitle', 'paragraphs', 'message', 'blurb', 'tagline', 'successMessage'])
+const LONG = new Set(['body', 'intro', 'summary', 'task', 'solution', 'result', 'quote', 'description', 'subtitle', 'paragraphs', 'message', 'blurb', 'tagline', 'successMessage', 'moreBody'])
 
 export const isLongText = (path: Path) => {
   const lastKey = [...path].reverse().find((p) => typeof p === 'string')
@@ -78,16 +85,15 @@ export function labelFor(key: string | number) {
 }
 
 /** Preview page to show while editing a section. */
-export function previewPathFor(path: Path, content: { industries: { items: { slug: string }[] } }): string {
-  const [top, , idx] = path
+export function previewPathFor(path: Path): string {
+  const [top] = path
   switch (top) {
     case 'about':
       return '/about'
     case 'services':
       return '/what-we-do'
-    case 'industries':
-      if (path[1] === 'items' && typeof idx === 'number' && content.industries.items[idx]) return `/industries/${content.industries.items[idx].slug}`
-      return '/industries'
+    case 'gallery':
+      return '/gallery'
     case 'process':
       return '/process'
     case 'contact':

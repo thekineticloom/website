@@ -49,7 +49,7 @@ export function Testimonials() {
                   <figcaption className="muted mt-4 text-sm">
                     <span className="font-semibold">{cur.name}</span> · {cur.role}
                   </figcaption>
-                  <Link to="/industries" className="mt-5 inline-flex min-h-11 items-center gap-2 text-lg font-semibold">
+                  <Link to="/gallery" className="mt-5 inline-flex min-h-11 items-center gap-2 text-lg font-semibold">
                     View Our Work <Arrow />
                   </Link>
                 </div>
