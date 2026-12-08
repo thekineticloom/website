@@ -1,0 +1,51 @@
+/* Shared building blocks: page container, pill buttons, glass panels. */
+
+@layer components {
+  .container-x {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 88rem;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-left: max(2.5rem, env(safe-area-inset-left));
+      padding-right: max(2.5rem, env(safe-area-inset-right));
+    }
+  }
+
+  /* Pill / outlined action buttons from the reference designs */
+  .pill {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-5 py-2 text-sm font-medium whitespace-nowrap transition-all duration-300 select-none;
+    border-color: var(--line);
+    color: var(--fg);
+    transition-timing-function: var(--ease-loom);
+  }
+  .pill:hover {
+    background: var(--fg);
+    color: rgb(var(--scrim-rgb));
+  }
+  /* use together with .pill: className="pill pill-solid" */
+  .pill-solid {
+    background: var(--fg);
+    color: rgb(var(--scrim-rgb));
+  }
+  .pill-solid:hover {
+    background: transparent;
+    color: var(--fg);
+  }
+
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .glass-strong {
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+  }
+}

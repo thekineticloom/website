@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Media } from '../content/types'
 import { siteConfig } from '../config/site.config'
-import { PROCESS_ICONS, ProcessGlyph } from '../components/Icons'
+import { PROCESS_ICONS, ProcessGlyph } from '../components/ui/Icons'
 import { MediaField } from './MediaField'
 import { HINTS, isLongText, labelFor } from './labels'
 import { clone, getAt, type Path } from './path'

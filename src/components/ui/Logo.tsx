@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { LOGO_PATHS, LOGO_VIEWBOX } from './logoPaths'
+import { ease } from '../motion/ease'
 
 interface Props {
   className?: string
@@ -10,7 +11,6 @@ interface Props {
   title?: string
 }
 
-const ease = [0.22, 1, 0.36, 1] as const
 
 /**
  * The Kinetic Loom logo as crisp SVG. Colours follow the theme:

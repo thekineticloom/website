@@ -1,0 +1,56 @@
+/* Design tokens: fonts, brand colours, easing, and the night/day theme variables. */
+
+@custom-variant day (&:where([data-theme='day'], [data-theme='day'] *));
+
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-wide: 'Michroma', 'Manrope Variable', sans-serif; /* WHAT WE DO. / Lets Work Together */
+  --font-display: 'Audiowide', 'Michroma', sans-serif; /* MOTORSPORT / CONTACT / FITNESS */
+
+  --color-navy: #001c55;
+  --color-navy-600: #0a2a72;
+  --color-cream: #ffefd3;
+  --color-tan: #a89480;
+  --color-silver: #d9dce3;
+  --color-ink: #05060a;
+
+  --ease-loom: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Theme tokens (night is the signature look; day is the light editorial variant) ---------- */
+:root {
+  color-scheme: dark;
+  --fg: #f5f6f8;
+  --fg-muted: rgb(245 246 248 / 0.78);
+  --line: rgb(255 255 255 / 0.85);
+  --glass: rgb(6 9 20 / 0.55);
+  --glass-strong: rgb(4 7 18 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.14);
+  --scrim-rgb: 3 5 14;
+  --title-gradient: linear-gradient(90deg, #f2f3f6 0%, #c9ccd6 35%, #5d6c9c 60%, #10307e 100%);
+  --email-gradient: linear-gradient(90deg, #ffffff 0%, #e8e2da 40%, #a89480 100%);
+}
+[data-theme='day'] {
+  /* Day = dark filter over the media with solid white text (no light haze), cream accents */
+  color-scheme: dark;
+  --fg: #ffffff;
+  --fg-muted: rgb(255 255 255 / 0.85);
+  --line: rgb(255 255 255 / 0.85);
+  --glass: rgb(6 9 20 / 0.5);
+  --glass-strong: rgb(4 7 18 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.16);
+  --scrim-rgb: 5 5 8;
+  --title-gradient: linear-gradient(90deg, #ffffff 0%, #ffffff 45%, #ffefd3 60%, #ffefd3 100%);
+  --email-gradient: linear-gradient(90deg, #ffffff 0%, #ffefd3 100%);
+}
+[data-theme='day'] .pill-solid,
+[data-theme='day'] .pill:hover {
+  background: var(--color-cream);
+  border-color: var(--color-cream);
+  color: var(--color-navy);
+}
+[data-theme='day'] .pill-solid:hover {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--fg);
+}

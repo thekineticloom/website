@@ -1,4 +1,4 @@
-import type { ProcessIcon } from '../content/types'
+import type { ProcessIcon } from '../../content/types'
 
 type P = { className?: string }
 const base = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }

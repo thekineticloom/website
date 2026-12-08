@@ -1,0 +1,69 @@
+/* ---------- Menu: current page gets a "running lights" border that stays inside the row ---------- */
+.menu-item {
+  position: relative;
+  isolation: isolate;
+}
+.menu-item:focus-visible {
+  outline: none;
+  background: rgb(255 255 255 / 0.07);
+}
+.run-border {
+  background: rgb(255 255 255 / 0.06);
+}
+/* faint static track */
+.run-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  pointer-events: none;
+}
+/* the moving light: one line travelling round the outline at an even pace (SVG stroke) */
+.run-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.run-line rect {
+  fill: none;
+  stroke-linecap: round;
+  animation: run-line 5s linear infinite;
+}
+/* silver tail */
+.run-line .tail {
+  stroke: #c9ced8;
+  stroke-width: 1.5;
+  stroke-dasharray: 22 78;
+  filter: drop-shadow(0 0 3px rgb(220 226 238 / 0.6));
+}
+/* bright shining head at the front of the tail */
+.run-line .head {
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-dasharray: 3 97;
+  stroke-dashoffset: -19;
+  filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 8px rgb(210 220 240 / 0.8));
+  animation-name: run-line-head;
+}
+@keyframes run-line {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes run-line-head {
+  from {
+    stroke-dashoffset: -19;
+  }
+  to {
+    stroke-dashoffset: -119;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .run-line rect {
+    animation: none;
+  }
+}

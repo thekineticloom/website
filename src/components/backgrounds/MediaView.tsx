@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Media } from '../content/types'
-import { useDocumentVisible, useIsMobile, usePrefersReducedMotion, useSaveData } from '../lib/hooks'
+import type { Media } from '../../content/types'
+import { useDocumentVisible, useIsMobile, usePrefersReducedMotion, useSaveData } from '../../lib/hooks'
 
 interface Props {
   media: Media

@@ -1,0 +1,37 @@
+# The Kinetic Loom website: project summary
+
+**What it is.** The portfolio site for The Kinetic Loom (TKL), a video production and photography studio in Bengaluru. Every section sits on a photo or looping video. A password-protected editor at `/admin` changes all text, photos and videos live, keeps version history and holds the contact-form Inbox. Built with React 19, Vite, TypeScript, Tailwind CSS v4, Motion and React Router.
+
+**Where it's hosted.** GitHub repo `thekineticloom/website` → Cloudflare Pages project `tkl-website` (builds `npm run build` into `dist/` on every push to `main`, so **main is live**). Domain `thekineticloom.com` (Cloudflare Registrar + DNS; www redirects to the apex). The backend is Cloudflare Pages Functions (`functions/`), with uploads and inbox stored in R2 bucket `tkl-media`. Secrets `ADMIN_PASSWORD` and `SESSION_SECRET` are set in the Cloudflare dashboard. A weekly OWASP ZAP scan runs from GitHub Actions. Never touch `team.thekineticloom.com` or the Studio app.
+
+## File map (paths are under `src/` unless noted)
+- `main.tsx`: routes (pages load on demand) · `pages/*.tsx`: one thin file per page that stacks its sections
+- `sections/home/`: `HeroSection` full-screen video hero · `ServicesIntro` "What we do" + buttons · `IndustryStrips` work grid · `ProcessTeaser` dot line
+- `sections/shared/`: `CtaBand` "Ready to work with us?" · `Testimonials` reviews · `Footer` reach us, TKL monogram, copyright
+- `sections/about/AboutHero` · `sections/what-we-do/`: `ServicesShowcase`, `ServiceText`, `ServiceSlides`, `useServiceCarousel` (slide state, auto-advance, swipe)
+- `sections/industries/`: `IndustryCards`, `FeaturedWork` · `sections/industry-detail/`: `IndustryHero`, `IndustryOverview`, `ProjectCaseStudy`, `NextIndustry`
+- `sections/process/`: `ProcessStageBar` sticky icons · `ProcessSteps` · `sections/contact/`: `ContactHero`, `ContactFormSection`, `ContactForm`, `FormField`, `ReachUsLinks`, `contactForm.ts` (checks + sending)
+- `components/backgrounds/`: `MediaView` photo/video player (autoplay rules, posters, pause offscreen) · `MediaSection` · `PageBackdrop` · `PhotoCarousel` · `scrims.ts`
+- `components/motion/`: `Reveal` fade-up on scroll · `useHeroParallax` hero scroll fade · `ease.ts` the one easing curve
+- `components/layout/`: `Layout` · `Header` · `MenuButton` · `SiteMenu` · `DesktopNav` · `menuLinks.ts` · `LoadingCurtain`
+- `components/ui/`: `RunPill` + `RunLine` running-light buttons · `SmartLink` · `PageIntro` · `DisplayTitle` · `Icons` · `Logo` + `logoPaths.ts`
+- `lib/`: `hooks.ts` screen size, reduced motion, data saver · `scroll.ts` hide-bar-on-scroll, scroll spy, #hash jump · `links.ts` safe links · `seo.ts` + `pageMeta.ts` titles/descriptions · `theme.ts` day/night
+- `styles/`: `index.css` imports the rest · `tokens.css` fonts, colours, themes · `base.css` · `components.css` pills, glass · `scrims.css` · `typography.css` · `utilities.css` · `running-light.css` · `effects.css` · `admin.css`
+- `content/`: `types.ts` content shape · `merge.ts` published over defaults · `ContentProvider.tsx` · `config/site.config.ts` default text · `data/media.ts` default media
+- `admin/`: `AdminApp` editor · `FieldEditor` · `MediaField` · `api.ts` · `labels.ts` · `path.ts`
+- `functions/`: `_middleware.ts` security headers, per-page SEO, 404s · `sitemap.xml.ts` · `api/content.ts` · `api/contact.ts` · `api/admin/*` login, content, history, inbox, media, upload · `cdn/[[path]].ts` · `_lib/util.ts`
+- Root: `public/` media, favicon, `boot.js` (theme + reload guard), `_headers`, `_routes.json` · `.github/workflows/zap-scan.yml` · `README.md`, `READ-ME-FIRST.md` setup guides
+
+## Design rules
+- **Fonts:** Audiowide for big display titles, Michroma for wide uppercase labels, Manrope for body text. All self-hosted.
+- **Colours:** navy `#001C55`, cream `#FFEFD3`, tan `#A89480`, silver `#D9DCE3`, near-black `#05060A`; footer panel `#212121`; giant TKL monogram navy → cream fading to black. White text everywhere.
+- **Theme:** follows the device setting (no toggle). Night and day are both a dark filter over media; day uses cream accents. No flat colour backgrounds, only media plus a gradient scrim or frosted glass.
+- **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`. Sections fade up 28 px over 0.9 s once. Hero words rise one by one. Silver running light circles the current menu item and home/CTA buttons (5 s per lap). CTA photos cross-fade every 2 s. No hero slide on phones. Reduced-motion users get still posters and no animation.
+- **Phone first:** 44 px tap targets, safe-area padding, top bar hides on scroll down. Phone changes must leave desktop as it is unless asked.
+
+## Open issues
+- Placeholder content: photos cropped from mockups (unknown origin), push-in loop videos, sample case studies and reviews. Replace with real work in `/admin`.
+- Phone number unknown; PIN code unconfirmed (560003?). Google Business Profile verification postponed.
+- Web3Forms key: check it is pasted in `/admin` → Site & contact details, so form messages also arrive by email.
+- Optional hardening: Cloudflare Access email-code gate on `/admin`, 2FA on Cloudflare and GitHub.
+- No trademark registered for the name yet.

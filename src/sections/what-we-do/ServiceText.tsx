@@ -1,0 +1,32 @@
+import { AnimatePresence, motion } from 'motion/react'
+import type { ServiceSlide } from '../../content/types'
+import { ease } from '../../components/motion/ease'
+
+/** Glass text panel that changes with the active service slide. */
+export function ServiceText({ cur }: { cur: ServiceSlide }) {
+  return (
+    <div className="glass order-2 rounded-3xl p-6 md:order-1 md:p-10" aria-live="polite">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={cur.id}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -18 }}
+          transition={{ duration: 0.45, ease }}
+        >
+          <p className="label-wide muted text-xs!">{cur.kicker}</p>
+          <h2 className="h-display mt-3 text-4xl md:text-6xl">{cur.title}</h2>
+          <p className="mt-5 text-lg leading-relaxed font-semibold md:text-xl">{cur.body}</p>
+          <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+            {cur.bullets.map((b) => (
+              <li key={b} className="flex items-center gap-2 text-sm md:text-base">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
+                {b}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  )
+}

@@ -1,0 +1,29 @@
+/* Text styles: gradient titles, wide labels, display headings, muted text. */
+
+@layer components {
+  .text-gradient-title {
+    background: var(--title-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-email {
+    background: var(--email-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .label-wide {
+    @apply font-wide text-sm tracking-[0.14em] uppercase md:text-base;
+  }
+  .h-display {
+    @apply font-display leading-[0.95] tracking-tight uppercase;
+  }
+  .muted {
+    color: var(--fg-muted);
+  }
+  .rule {
+    border-color: var(--line);
+  }
+}

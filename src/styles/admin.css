@@ -1,0 +1,18 @@
+/* ---------- Admin editing suite ---------- */
+@layer components {
+  .adm-input {
+    @apply w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm text-white outline-none placeholder:text-white/30 focus:border-sky-400;
+  }
+  .adm-btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-white/15 px-4 text-sm font-medium text-white transition hover:bg-white/10 disabled:opacity-40;
+  }
+  .adm-btn-primary {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-sky-400 px-4 text-sm font-semibold text-black transition hover:bg-sky-300 disabled:opacity-40;
+  }
+  .adm-btn-sm {
+    @apply inline-flex min-h-8 items-center rounded-md border border-white/15 px-2.5 text-xs text-white/85 transition hover:bg-white/10 disabled:opacity-40;
+  }
+  .adm-icon {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-xs text-white/70 transition hover:bg-white/10 disabled:opacity-25;
+  }
+}
