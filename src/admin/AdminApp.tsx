@@ -8,6 +8,7 @@ import { Logo } from '../components/ui/Logo'
 import { ApiError, api, fmtBytes, type InboxMessage, type MediaItem, type Version } from './api'
 import { FieldEditor } from './FieldEditor'
 import { LABELS, previewPathFor } from './labels'
+import { fillMissingAlts } from './optimise/alt'
 import { setAt, type Path } from './path'
 
 const DRAFT_KEY = 'tkl-admin-draft-v1'
@@ -107,8 +108,21 @@ function Editor({ onLogout }: { onLogout: () => void }) {
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
   const [publishing, setPublishing] = useState(false)
   const [restoreOffer, setRestoreOffer] = useState<SiteContent | null>(null)
-  const [device, setDevice] = useState<'mobile' | 'tablet' | 'desktop'>('desktop')
+  const [device, setDeviceState] = useState<Device>(() => {
+    const d = localStorage.getItem(DEVICE_KEY)
+    return d === 'mobile' || d === 'tablet' || d === 'desktop' ? d : 'desktop'
+  })
+  const setDevice = (d: Device) => {
+    setDeviceState(d)
+    try {
+      localStorage.setItem(DEVICE_KEY, d)
+    } catch {
+      /* ignore */
+    }
+  }
   const [showPreview, setShowPreview] = useState(true)
+  /** On a phone the preview opens full screen over the editor. */
+  const [phonePreview, setPhonePreview] = useState(false)
   const [previewPath, setPreviewPath] = useState('/')
   const [navOpen, setNavOpen] = useState(false)
   const iframeRef = useRef<HTMLIFrameElement>(null)
@@ -198,13 +212,16 @@ function Editor({ onLogout }: { onLogout: () => void }) {
     if (!draft) return
     const errs = validate(draft)
     if (errs.length) return flash('err', errs.join(' '))
+    // Every picture gets a description for Google and screen readers, even if none was typed.
+    const { content: ready, filled } = fillMissingAlts(draft)
     setPublishing(true)
     try {
-      const r = await api.publish(draft)
-      setPublished(draft)
+      const r = await api.publish(ready)
+      setDraft(ready)
+      setPublished(ready)
       setUpdatedAt(r.publishedAt)
       localStorage.removeItem(DRAFT_KEY)
-      flash('ok', 'Published! Your changes are live on the website.')
+      flash('ok', `Published! Your changes are live on the website.${filled ? ` Added a Google description to ${filled} picture${filled > 1 ? 's' : ''} (edit them any time).` : ''}`)
     } catch (e) {
       if ((e as ApiError).status === 401) onLogout()
       flash('err', (e as Error).message)
@@ -245,7 +262,6 @@ function Editor({ onLogout }: { onLogout: () => void }) {
 
   if (!draft) return <div className="flex min-h-screen-safe items-center justify-center bg-[#090c14] text-white/60">Loading content…</div>
 
-  const widths = { mobile: 390, tablet: 820, desktop: 1366 }
   const isSection = (t: Tab): t is keyof SiteContent => (SECTIONS as string[]).includes(t)
 
   return (
@@ -260,6 +276,9 @@ function Editor({ onLogout }: { onLogout: () => void }) {
         <span className="ml-2 hidden text-xs text-white/45 lg:inline">{updatedAt ? `Last published ${new Date(updatedAt).toLocaleString()}` : 'Showing built-in defaults (nothing published yet)'}</span>
         <div className="ml-auto flex items-center gap-2">
           {dirty && <span className="hidden rounded-full bg-amber-400/15 px-2.5 py-1 text-xs text-amber-200 sm:inline">Unpublished changes</span>}
+          <button type="button" className="adm-btn md:hidden" onClick={() => setPhonePreview(true)}>
+            Preview
+          </button>
           <button type="button" className="adm-btn hidden md:inline-flex" onClick={() => setShowPreview((s) => !s)}>
             {showPreview ? 'Hide preview' : 'Show preview'}
           </button>
@@ -350,7 +369,7 @@ function Editor({ onLogout }: { onLogout: () => void }) {
         </nav>
 
         {/* Editor panel */}
-        <main className={`min-h-0 flex-1 overflow-y-auto ${showPreview ? 'md:max-w-[34rem] md:flex-none md:basis-[34rem]' : ''}`}>
+        <main className={`adm-editor min-h-0 flex-1 overflow-y-auto ${showPreview ? 'md:max-w-[34rem] md:flex-none md:basis-[34rem]' : ''}`}>
           <div className="space-y-5 p-4 pb-24 md:p-6">
             {isSection(tab) && (
               <>
@@ -377,27 +396,31 @@ function Editor({ onLogout }: { onLogout: () => void }) {
           </div>
         </main>
 
-        {/* Live preview */}
-        {showPreview && (
-          <section className="hidden min-w-0 flex-1 flex-col border-l border-white/10 bg-black/40 md:flex" aria-label="Live preview">
-            <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
-              <select className="adm-input max-w-56 py-1 text-xs" value={previewPath} onChange={(e) => setPreviewPath(e.target.value)} aria-label="Preview page">
-                {['/', '/about', '/what-we-do', '/gallery', '/process', '/contact'].map((p) => (
+        {/* Live preview: beside the editor on a computer, full screen on a phone */}
+        {(showPreview || phonePreview) && (
+          <section
+            className={`${phonePreview ? 'fixed inset-0 z-40 flex' : 'hidden'} min-w-0 flex-1 flex-col border-l border-white/10 bg-[#090c14] md:bg-black/40 ${showPreview ? 'md:static md:z-auto md:flex' : 'md:hidden'}`}
+            aria-label="Live preview"
+          >
+            <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2" style={phonePreview ? { paddingTop: 'max(0.5rem, env(safe-area-inset-top))' } : undefined}>
+              <select className="adm-input max-w-40 py-1 text-xs" value={previewPath} onChange={(e) => setPreviewPath(e.target.value)} aria-label="Preview page">
+                {PREVIEW_PAGES.map(([p, l]) => (
                   <option key={p} value={p}>
-                    {p}
+                    {l}
                   </option>
                 ))}
               </select>
-              <div className="ml-auto flex overflow-hidden rounded-lg border border-white/15 text-xs">
-                {(['mobile', 'tablet', 'desktop'] as const).map((d) => (
-                  <button key={d} type="button" onClick={() => setDevice(d)} className={`px-2.5 py-1 capitalize ${device === d ? 'bg-white text-black' : 'text-white/70 hover:bg-white/10'}`}>
-                    {d}
-                  </button>
-                ))}
-              </div>
-              <span className="text-[11px] text-white/40">Preview shows unpublished edits</span>
+              <DeviceToggle device={device} onChange={setDevice} />
+              <span className="hidden text-[11px] text-white/40 xl:inline">
+                {DEVICES[device].width} px wide · shows unpublished edits
+              </span>
+              {phonePreview && (
+                <button type="button" className="adm-btn-sm ml-auto md:hidden" onClick={() => setPhonePreview(false)}>
+                  Done
+                </button>
+              )}
             </div>
-            <ScaledFrame width={widths[device]}>
+            <ScaledFrame width={DEVICES[device].width} device={device}>
               <iframe ref={iframeRef} key={previewPath} title="Live preview" src={`${previewPath}?preview=1`} className="h-full w-full border-0 bg-black" />
             </ScaledFrame>
           </section>
@@ -416,8 +439,69 @@ function Editor({ onLogout }: { onLogout: () => void }) {
   )
 }
 
-/** Shows the iframe at a real device width, scaled down to fit the panel. */
-function ScaledFrame({ width, children }: { width: number; children: React.ReactNode }) {
+type Device = 'mobile' | 'tablet' | 'desktop'
+const DEVICE_KEY = 'tkl-admin-preview-device'
+/** Real screen sizes (CSS pixels): iPhone 14/15, iPad Air, a common laptop. */
+const DEVICES: Record<Device, { label: string; width: number; height?: number }> = {
+  mobile: { label: 'Phone', width: 390, height: 844 },
+  tablet: { label: 'Tablet', width: 820, height: 1180 },
+  desktop: { label: 'Desktop', width: 1366 },
+}
+const PREVIEW_PAGES: Array<[string, string]> = [
+  ['/', 'Home'],
+  ['/about', 'About Us'],
+  ['/what-we-do', 'What We Do'],
+  ['/gallery', 'Gallery'],
+  ['/process', 'Our Process'],
+  ['/contact', 'Contact'],
+]
+
+function DeviceIcon({ device }: { device: Device }) {
+  const common = { width: 14, height: 14, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, 'aria-hidden': true }
+  if (device === 'mobile')
+    return (
+      <svg {...common}>
+        <rect x="7" y="2" width="10" height="20" rx="2" />
+        <path d="M11 18h2" />
+      </svg>
+    )
+  if (device === 'tablet')
+    return (
+      <svg {...common}>
+        <rect x="4" y="2" width="16" height="20" rx="2" />
+        <path d="M11 18h2" />
+      </svg>
+    )
+  return (
+    <svg {...common}>
+      <rect x="2" y="4" width="20" height="13" rx="2" />
+      <path d="M8 21h8M12 17v4" />
+    </svg>
+  )
+}
+
+/** Phone / Tablet / Desktop switch for the live preview. */
+function DeviceToggle({ device, onChange }: { device: Device; onChange: (d: Device) => void }) {
+  return (
+    <div className="flex overflow-hidden rounded-lg border border-white/15 text-xs" role="group" aria-label="Preview size">
+      {(Object.keys(DEVICES) as Device[]).map((d) => (
+        <button
+          key={d}
+          type="button"
+          onClick={() => onChange(d)}
+          aria-pressed={device === d}
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 ${device === d ? 'bg-white text-black' : 'text-white/70 hover:bg-white/10'}`}
+        >
+          <DeviceIcon device={d} />
+          {DEVICES[d].label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Shows the iframe at a real device size, scaled down to fit the panel. Phone and tablet get a device outline. */
+function ScaledFrame({ width, device, children }: { width: number; device: Device; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState({ w: 800, h: 600 })
   useEffect(() => {
@@ -427,14 +511,28 @@ function ScaledFrame({ width, children }: { width: number; children: React.React
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const scale = Math.min(1, (box.w - 24) / width)
+  const fixedH = DEVICES[device].height
+  const bezel = device === 'desktop' ? 0 : 12
+  const outerW = width + bezel * 2
+  const pad = 24
+  // Fit the width; for phone/tablet also fit the real screen height so the whole device is visible.
+  const scale = Math.min(1, (box.w - pad) / outerW, fixedH ? (box.h - pad) / (fixedH + bezel * 2) : 1)
+  const innerH = fixedH ?? (box.h - pad) / scale
   return (
     <div ref={ref} className="relative min-h-0 flex-1 overflow-hidden">
       <div
-        className="absolute top-3 left-1/2 origin-top overflow-hidden rounded-lg border border-white/10 shadow-2xl"
-        style={{ width, height: (box.h - 24) / scale, transform: `translateX(-50%) scale(${scale})` }}
+        className={`absolute top-3 left-1/2 origin-top overflow-hidden border border-white/10 shadow-2xl ${device === 'desktop' ? 'rounded-lg' : 'bg-[#1b1d24]'}`}
+        style={{
+          width: outerW,
+          height: innerH + bezel * 2,
+          padding: bezel,
+          borderRadius: device === 'mobile' ? 48 : device === 'tablet' ? 28 : undefined,
+          transform: `translateX(-50%) scale(${scale})`,
+        }}
       >
-        {children}
+        <div className="h-full w-full overflow-hidden" style={{ borderRadius: device === 'mobile' ? 38 : device === 'tablet' ? 18 : undefined }}>
+          {children}
+        </div>
       </div>
     </div>
   )

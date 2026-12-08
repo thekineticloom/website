@@ -1,38 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Media } from '../content/types'
-import { api, fmtBytes, uploadFile, type MediaItem } from './api'
+import { api, type MediaItem } from './api'
+import { autoAlt } from './optimise/alt'
+import { prepareAndUpload, type Prepared } from './optimise/pipeline'
+import type { Path } from './path'
 
-const VIDEO_ACCEPT = 'video/mp4,video/webm,video/quicktime'
-const IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,image/avif,image/gif'
-
-/** Grab a frame from a local video file → JPG, so every uploaded video gets a poster automatically. */
-async function posterFromVideo(file: File): Promise<File | null> {
-  return new Promise((resolve) => {
-    const url = URL.createObjectURL(file)
-    const v = document.createElement('video')
-    v.muted = true
-    v.playsInline = true
-    v.preload = 'auto'
-    v.src = url
-    const done = (f: File | null) => {
-      URL.revokeObjectURL(url)
-      resolve(f)
-    }
-    v.onerror = () => done(null)
-    v.onloadeddata = () => {
-      v.currentTime = Math.min(0.1, (v.duration || 1) / 10)
-    }
-    v.onseeked = () => {
-      const scale = Math.min(1, 1920 / (v.videoWidth || 1920))
-      const c = document.createElement('canvas')
-      c.width = Math.round(v.videoWidth * scale)
-      c.height = Math.round(v.videoHeight * scale)
-      c.getContext('2d')?.drawImage(v, 0, 0, c.width, c.height)
-      c.toBlob((b) => done(b ? new File([b], file.name.replace(/\.[^.]+$/, '') + '-poster.jpg', { type: 'image/jpeg' }) : null), 'image/jpeg', 0.82)
-    }
-    window.setTimeout(() => done(null), 15000)
-  })
-}
+const VIDEO_ACCEPT = 'video/mp4,video/webm,video/quicktime,.mov,.m4v'
+const IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,image/avif,image/gif,image/heic,image/heif,.heic,.heif'
+const ALT_MAX = 125
 
 function Preview({ media }: { media: Media }) {
   if (!media.src) return <div className="flex h-full items-center justify-center text-xs text-white/40">No media</div>
@@ -47,35 +22,42 @@ interface UploadSlotProps {
   label: string
   value: string | undefined
   accept: string
-  onChange: (url: string) => void
-  onUploadedFile?: (file: File, url: string) => void
   kind: 'image' | 'video'
+  path: Path
+  /** Typed URL, Library pick or Clear. */
+  onChange: (url: string) => void
+  /** After a dropped/picked file has been optimised and uploaded. */
+  onPrepared?: (p: Prepared, file: File) => void
+  /** The field's main photo/video: also makes a phone copy (and a poster for videos). */
+  main?: boolean
   optional?: boolean
 }
 
-function UploadSlot({ label, value, accept, onChange, onUploadedFile, kind, optional }: UploadSlotProps) {
+function UploadSlot({ label, value, accept, kind, path, onChange, onPrepared, main, optional }: UploadSlotProps) {
   const inputRef = useRef<HTMLInputElement>(null)
-  const [pct, setPct] = useState<number | null>(null)
+  const [status, setStatus] = useState<{ text: string; pct: number | null } | null>(null)
   const [err, setErr] = useState('')
   const [warn, setWarn] = useState('')
+  const [note, setNote] = useState('')
   const [picking, setPicking] = useState(false)
+  const [over, setOver] = useState(false)
 
   const onFile = async (file?: File) => {
-    if (!file) return
+    if (!file || status) return
     setErr('')
     setWarn('')
-    if (file.type === 'video/quicktime') setWarn('MOV files may not play in Chrome/Firefox. Converting to MP4 (H.264) is strongly recommended.')
-    else if (kind === 'video' && file.size > 25 * 1048576) setWarn(`This video is ${fmtBytes(file.size)}. Background loops load best under ~8 MB — see the compression guide.`)
-    else if (kind === 'image' && file.size > 3 * 1048576) setWarn(`This photo is ${fmtBytes(file.size)}. Resize to ~2000px wide JPG/WebP for faster loading.`)
-    setPct(0)
+    setNote('')
+    setStatus({ text: 'Starting', pct: null })
     try {
-      const res = await uploadFile(file, setPct)
-      onChange(res.url)
-      onUploadedFile?.(file, res.url)
+      const res = await prepareAndUpload(file, { kind, path, main: !!main }, (text, pct) => setStatus({ text, pct }))
+      if (onPrepared) onPrepared(res, file)
+      else onChange(res.src)
+      setNote(res.note)
+      if (res.warning) setWarn(res.warning)
     } catch (e) {
       setErr((e as Error).message)
     } finally {
-      setPct(null)
+      setStatus(null)
       if (inputRef.current) inputRef.current.value = ''
     }
   }
@@ -88,10 +70,10 @@ function UploadSlot({ label, value, accept, onChange, onUploadedFile, kind, opti
           {optional && <span className="text-white/40"> · optional</span>}
         </span>
         <div className="flex gap-1.5">
-          <button type="button" className="adm-btn-sm" onClick={() => inputRef.current?.click()} disabled={pct !== null}>
-            {pct !== null ? `Uploading ${pct}%` : 'Upload'}
+          <button type="button" className="adm-btn-sm" onClick={() => inputRef.current?.click()} disabled={!!status}>
+            Upload
           </button>
-          <button type="button" className="adm-btn-sm" onClick={() => setPicking(true)}>
+          <button type="button" className="adm-btn-sm" onClick={() => setPicking(true)} disabled={!!status}>
             Library
           </button>
           {optional && value && (
@@ -103,16 +85,29 @@ function UploadSlot({ label, value, accept, onChange, onUploadedFile, kind, opti
       </div>
       <input ref={inputRef} type="file" accept={accept} className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
       <div
-        className="relative"
-        onDragOver={(e) => e.preventDefault()}
+        className={`relative rounded-lg ${over ? 'ring-2 ring-sky-400' : ''}`}
+        onDragOver={(e) => {
+          e.preventDefault()
+          setOver(true)
+        }}
+        onDragLeave={() => setOver(false)}
         onDrop={(e) => {
           e.preventDefault()
+          setOver(false)
           onFile(e.dataTransfer.files?.[0])
         }}
       >
-        <input className="adm-input pr-2 font-mono text-xs" value={value || ''} placeholder="Drop a file here, upload, or paste a URL" onChange={(e) => onChange(e.target.value)} />
-        {pct !== null && <div className="absolute bottom-0 left-0 h-0.5 bg-sky-400 transition-all" style={{ width: `${pct}%` }} />}
+        <input
+          className="adm-input pr-2 font-mono text-xs"
+          value={status ? `${status.text}${status.pct !== null ? ` ${status.pct}%` : '…'}` : value || ''}
+          readOnly={!!status}
+          placeholder="Drop a file here, upload, or paste a URL"
+          onChange={(e) => onChange(e.target.value)}
+        />
+        {status && <div className={`absolute bottom-0 left-0 h-0.5 bg-sky-400 transition-all ${status.pct === null ? 'w-full animate-pulse' : ''}`} style={status.pct !== null ? { width: `${status.pct}%` } : undefined} />}
       </div>
+      {status && <p className="text-[11px] text-white/50">Keep this tab open: big videos take a minute to compress.</p>}
+      {note && <p className="text-xs text-emerald-300">{note}</p>}
       {warn && <p className="text-xs text-amber-300">{warn}</p>}
       {err && <p className="text-xs text-red-300">{err}</p>}
       {picking && (
@@ -129,9 +124,23 @@ function UploadSlot({ label, value, accept, onChange, onUploadedFile, kind, opti
   )
 }
 
-export function MediaField({ value, onChange, label }: { value: Media; onChange: (m: Media) => void; label: string }) {
+export function MediaField({ value, onChange, label, path }: { value: Media; onChange: (m: Media) => void; label: string; path: Path }) {
   const [open, setOpen] = useState(false)
-  const set = (patch: Partial<Media>) => onChange({ ...value, ...patch })
+  const [autoFilled, setAutoFilled] = useState(false)
+  // Uploads finish after a wait: always build on the newest value, not the one from when the drop started.
+  const latest = useRef(value)
+  latest.current = value
+  const set = (patch: Partial<Media>) => onChange({ ...latest.current, ...patch })
+
+  /** New main file: replace everything that belonged to the old one, and give it a description if it has none. */
+  const onMainPrepared = (p: Prepared, file: File) => {
+    const alt = (latest.current.alt || '').trim() ? latest.current.alt : autoAlt(path, file.name) || latest.current.alt
+    if (alt !== latest.current.alt) setAutoFilled(true)
+    set({ src: p.src, srcMobile: p.srcMobile || '', srcWebm: '', poster: p.poster ?? (latest.current.type === 'video' ? '' : latest.current.poster), posterMobile: '', alt })
+  }
+
+  const altLen = (value.alt || '').length
+  const isLogo = path[0] === 'clients'
 
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
@@ -156,6 +165,7 @@ export function MediaField({ value, onChange, label }: { value: Media; onChange:
             </div>
           </div>
           <p className="mt-1 truncate font-mono text-[11px] text-white/45">{value.src || 'empty'}</p>
+          {value.src && !(value.alt || '').trim() && <p className="mt-0.5 text-[11px] text-amber-300">No description yet (one is added for you when you publish)</p>}
           <button type="button" className="mt-1 text-xs text-sky-300 hover:underline" onClick={() => setOpen((o) => !o)}>
             {open ? 'Close' : 'Change'}
           </button>
@@ -164,40 +174,44 @@ export function MediaField({ value, onChange, label }: { value: Media; onChange:
 
       {open && (
         <div className="mt-3 space-y-3 border-t border-white/10 pt-3">
+          <p className="text-[11px] leading-relaxed text-white/50">
+            Drop any photo or video: it is shrunk and converted in your browser before upload (photos → WebP, videos → MP4 1080p without sound), and a lighter phone copy is made for you.
+          </p>
           {value.type === 'video' ? (
             <>
-              <UploadSlot
-                kind="video"
-                label="Video (MP4)"
-                accept={VIDEO_ACCEPT}
-                value={value.src}
-                onChange={(src) => set({ src })}
-                onUploadedFile={async (file, src) => {
-                  onChange({ ...value, src, srcWebm: '' })
-                  // Auto-make a poster so there's never a blank frame
-                  const poster = await posterFromVideo(file)
-                  if (!poster) return
-                  try {
-                    const res = await uploadFile(poster, () => {})
-                    onChange({ ...value, src, srcWebm: '', poster: res.url })
-                  } catch {
-                    /* keep going without */
-                  }
-                }}
-              />
-              <UploadSlot kind="image" label="Poster image (shows instantly)" accept={IMAGE_ACCEPT} value={value.poster} onChange={(poster) => set({ poster })} />
-              <UploadSlot kind="video" label="WebM version" optional accept="video/webm" value={value.srcWebm} onChange={(srcWebm) => set({ srcWebm })} />
-              <UploadSlot kind="video" label="Phone version (portrait / lighter)" optional accept={VIDEO_ACCEPT} value={value.srcMobile} onChange={(srcMobile) => set({ srcMobile })} />
-              <p className="text-[11px] leading-relaxed text-white/45">
-                Uploading a new MP4 clears the old WebM so they never mismatch. Videos always play muted and looped.
-              </p>
+              <UploadSlot main kind="video" path={path} label="Video" accept={VIDEO_ACCEPT} value={value.src} onChange={(src) => set({ src })} onPrepared={onMainPrepared} />
+              <UploadSlot kind="image" path={path} label="Poster image (made for you, shows instantly)" accept={IMAGE_ACCEPT} value={value.poster} onChange={(poster) => set({ poster })} />
+              <UploadSlot kind="video" path={path} label="Phone version (made for you; or drop a portrait cut)" optional accept={VIDEO_ACCEPT} value={value.srcMobile} onChange={(srcMobile) => set({ srcMobile })} />
+              <UploadSlot kind="video" path={path} label="WebM version" optional accept="video/webm" value={value.srcWebm} onChange={(srcWebm) => set({ srcWebm })} />
+              <p className="text-[11px] leading-relaxed text-white/45">A new video replaces its old phone copy and WebM so they never mismatch. Videos always play muted and looped.</p>
             </>
           ) : (
-            <UploadSlot kind="image" label="Photo" accept={IMAGE_ACCEPT} value={value.src} onChange={(src) => set({ src })} />
+            <>
+              <UploadSlot main={!isLogo} kind="image" path={path} label="Photo" accept={IMAGE_ACCEPT} value={value.src} onChange={(src) => set({ src })} onPrepared={onMainPrepared} />
+              {!isLogo && <UploadSlot kind="image" path={path} label="Phone version (made for you)" optional accept={IMAGE_ACCEPT} value={value.srcMobile} onChange={(srcMobile) => set({ srcMobile })} />}
+            </>
           )}
           <label className="block">
-            <span className="text-xs font-medium text-white/70">Description (for accessibility & Google)</span>
-            <input className="adm-input mt-1" value={value.alt || ''} onChange={(e) => set({ alt: e.target.value })} placeholder="e.g. Athlete lifting in a dark gym" />
+            <span className="flex items-baseline justify-between text-xs font-medium text-white/70">
+              <span>Description for Google & screen readers</span>
+              <span className={altLen > ALT_MAX ? 'text-amber-300' : 'text-white/40'}>
+                {altLen}/{ALT_MAX}
+              </span>
+            </span>
+            <input
+              className="adm-input mt-1"
+              value={value.alt || ''}
+              onChange={(e) => {
+                setAutoFilled(false)
+                set({ alt: e.target.value })
+              }}
+              placeholder={isLogo ? 'e.g. Fuse logo' : 'e.g. Athlete lifting weights in a dark gym, shot by The Kinetic Loom'}
+            />
+            <span className="mt-1 block text-[11px] text-white/45">
+              {autoFilled
+                ? 'Filled in for you from the file name. Better: say what is in the shot in a few words.'
+                : 'Say what is in the shot, like you would to someone on the phone. Mention the brand or place when it fits; no keyword lists.'}
+            </span>
           </label>
           <label className="block">
             <span className="text-xs font-medium text-white/70">Crop focus</span>

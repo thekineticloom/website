@@ -75,7 +75,8 @@ export function MediaView({ media, className = '', priority = false, pauseOffscr
   }, [showVideo, inView, visible, pauseOffscreen, videoSrc])
 
   const poster = isMobile && media.srcMobile && media.posterMobile ? media.posterMobile : media.poster
-  const posterSrc = poster || (media.type === 'image' ? media.src : '')
+  // Photos: phones get the lighter copy the editor makes automatically (srcMobile), when there is one.
+  const posterSrc = poster || (media.type === 'image' ? (isMobile && media.srcMobile ? media.srcMobile : media.src) : '')
 
   return (
     <div ref={wrapRef} className={`${cover ? 'absolute inset-0' : 'relative'} overflow-hidden ${className}`} aria-hidden={media.alt ? undefined : true}>
