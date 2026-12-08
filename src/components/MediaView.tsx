@@ -53,8 +53,22 @@ export function MediaView({ media, className = '', priority = false, pauseOffscr
     v.defaultMuted = true
     const shouldPlay = visible && (inView || !pauseOffscreen)
     if (shouldPlay) {
-      const p = v.play()
-      if (p) p.catch(() => {/* autoplay blocked (e.g. Low Power Mode): poster stays visible */})
+      const kick = () => {
+        v.muted = true
+        const p = v.play()
+        if (p) p.catch(() => {/* still blocked: poster stays visible */})
+      }
+      // Some phone browsers (iPhone Chrome, Low Power Mode) refuse the first autoplay.
+      // Try again once the video can play, and again on the visitor's first touch or scroll.
+      const events = ['touchstart', 'pointerdown', 'scroll', 'keydown'] as const
+      const onGesture = () => { if (v.paused) kick() }
+      kick()
+      v.addEventListener('canplay', onGesture)
+      events.forEach((e) => window.addEventListener(e, onGesture, { passive: true }))
+      return () => {
+        v.removeEventListener('canplay', onGesture)
+        events.forEach((e) => window.removeEventListener(e, onGesture))
+      }
     } else {
       v.pause()
     }
