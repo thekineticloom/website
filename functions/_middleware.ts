@@ -5,6 +5,7 @@
  *     plus a hidden text copy of the page for crawlers that don't run JavaScript.
  *     (The app replaces that copy the moment it starts, so visitors see no difference.)
  *  3. Unknown addresses answer "404 Not Found" so Google doesn't index them.
+ *  4. Test copies on *.pages.dev are marked noindex.
  * Any error here falls back to the normal page, so it can never take the site down.
  */
 import { siteConfig } from '../src/config/site.config'
@@ -103,8 +104,10 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
       .on('#root', { element: (el) => void el.setInnerContent(snapshot(meta, c), { html: true }) })
       .transform(res)
 
-    if (meta.found) return rewritten
-    return new Response(rewritten.body, { status: 404, headers: rewritten.headers })
+    const out = new Response(rewritten.body, { status: meta.found ? res.status : 404, headers: rewritten.headers })
+    // Test copies on *.pages.dev stay out of Google; only thekineticloom.com is indexed.
+    if (url.hostname.endsWith('.pages.dev')) out.headers.set('X-Robots-Tag', 'noindex')
+    return out
   } catch {
     return res
   }
