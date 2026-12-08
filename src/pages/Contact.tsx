@@ -3,11 +3,10 @@ import { useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useContent } from '../content/ContentProvider'
 import { DisplayTitle, MediaSection, Reveal } from '../components/Section'
-import { CopyButton } from '../components/EmailCopy'
-import { Mail } from '../components/Icons'
+import { Instagram, Mail } from '../components/Icons'
 import { useSeo } from '../lib/seo'
 
-type Fields = { firstName: string; lastName: string; email: string; message: string }
+type Fields = { firstName: string; lastName: string; email: string; phone: string; message: string }
 type Errors = Partial<Record<keyof Fields, string>>
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -30,7 +29,7 @@ export default function Contact() {
     const t = window.setTimeout(() => document.getElementById('form')?.scrollIntoView({ behavior: 'smooth' }), 450)
     return () => window.clearTimeout(t)
   }, [hash])
-  const [fields, setFields] = useState<Fields>({ firstName: '', lastName: '', email: '', message: '' })
+  const [fields, setFields] = useState<Fields>({ firstName: '', lastName: '', email: '', phone: '', message: '' })
   const [errors, setErrors] = useState<Errors>({})
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -77,6 +76,7 @@ export default function Contact() {
             name: `${fields.firstName} ${fields.lastName}`,
             email: fields.email,
             replyto: fields.email,
+            phone: fields.phone || '—',
             message: fields.message,
           }),
         }).then((r) => r.ok)
@@ -85,10 +85,10 @@ export default function Contact() {
     const results = await Promise.allSettled([inbox, emailed])
     const ok = results.some((r) => r.status === 'fulfilled' && r.value)
     setStatus(ok ? 'sent' : 'error')
-    if (ok) setFields({ firstName: '', lastName: '', email: '', message: '' })
+    if (ok) setFields({ firstName: '', lastName: '', email: '', phone: '', message: '' })
   }
 
-  const field = (k: keyof Fields, label: string, opts: { type?: string; textarea?: boolean; auto?: string } = {}) => {
+  const field = (k: keyof Fields, label: string, opts: { type?: string; textarea?: boolean; auto?: string; optional?: boolean } = {}) => {
     const err = touched[k] && errors[k]
     const common = {
       id: `f-${k}`,
@@ -98,7 +98,7 @@ export default function Contact() {
       onBlur: blur(k),
       'aria-invalid': !!err,
       'aria-describedby': err ? `e-${k}` : undefined,
-      required: true,
+      required: !opts.optional,
       className:
         'peer mt-2 w-full border-0 border-b bg-transparent px-0 py-3 text-lg text-white outline-none placeholder:text-white/40 focus:border-white focus:ring-0 transition-colors ' +
         (err ? 'border-red-300' : 'border-white/60'),
@@ -106,12 +106,13 @@ export default function Contact() {
     return (
       <div className={opts.textarea ? 'md:col-span-2' : ''}>
         <label htmlFor={`f-${k}`} className="text-base font-medium text-white">
-          {label}*
+          {label}
+          {opts.optional ? <span className="ml-2 text-sm text-white/60">(optional)</span> : '*'}
         </label>
         {opts.textarea ? (
           <textarea {...common} rows={5} className={common.className + ' resize-y'} />
         ) : (
-          <input {...common} type={opts.type || 'text'} autoComplete={opts.auto} inputMode={opts.type === 'email' ? 'email' : undefined} />
+          <input {...common} type={opts.type || 'text'} autoComplete={opts.auto} inputMode={opts.type === 'email' ? 'email' : opts.type === 'tel' ? 'tel' : undefined} />
         )}
         <AnimatePresence>
           {err && (
@@ -143,36 +144,15 @@ export default function Contact() {
 
       {/* Navy block from the design — rendered as a navy-tinted scrim over the media, not a flat colour */}
       <MediaSection id="form" media={contact.background} scrim="navy" className="scroll-mt-4 py-20 text-white md:py-28" label="Get in touch">
-        <div className="container-x grid gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
-          <div>
-            <Reveal>
-              <h2 className="font-wide text-3xl md:text-5xl">{contact.heading}</h2>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <p className="mt-6 max-w-md text-white/85">{contact.body}</p>
-            </Reveal>
-            <Reveal delay={0.1} className="mt-10 space-y-3 text-lg font-semibold">
-              <a href={`mailto:${site.email}`} className="flex min-h-11 items-center gap-3 break-all hover:underline">
-                <Mail /> {site.email}
-              </a>
-              <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="flex min-h-11 items-center hover:underline">
-                {site.instagramHandle}
-              </a>
-              {site.phone && (
-                <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} className="flex min-h-11 items-center hover:underline">
-                  {site.phone}
-                </a>
-              )}
-            </Reveal>
-            <Reveal delay={0.15} className="mt-8 flex flex-wrap gap-3">
-              <a href={`mailto:${site.email}?subject=${encodeURIComponent('Project enquiry')}`} className="pill border-white/90 text-white hover:bg-white hover:text-navy">
-                Email us
-              </a>
-              <CopyButton text={site.email} className="border-white/90 text-white hover:bg-white hover:text-navy" />
-            </Reveal>
-          </div>
+        <div className="container-x max-w-4xl">
+          <Reveal>
+            <h2 className="font-wide text-3xl md:text-5xl">{contact.heading}</h2>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <p className="mt-6 max-w-xl text-lg text-white/85">{contact.body}</p>
+          </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="mt-12 block">
             <AnimatePresence mode="wait">
               {status === 'sent' ? (
                 <motion.div
@@ -192,7 +172,8 @@ export default function Contact() {
                 <motion.form key="form" noValidate onSubmit={onSubmit} className="grid gap-8 md:grid-cols-2" aria-label="Contact form">
                   {field('firstName', 'First Name', { auto: 'given-name' })}
                   {field('lastName', 'Last Name', { auto: 'family-name' })}
-                  <div className="md:col-span-2">{field('email', 'Email', { type: 'email', auto: 'email' })}</div>
+                  {field('email', 'Email', { type: 'email', auto: 'email' })}
+                  {field('phone', 'Phone number', { type: 'tel', auto: 'tel', optional: true })}
                   {field('message', 'Message', { textarea: true })}
                   <input
                     type="text"
@@ -225,6 +206,31 @@ export default function Contact() {
                 </motion.form>
               )}
             </AnimatePresence>
+          </Reveal>
+
+          {/* Other ways to reach us, after the form */}
+          <Reveal delay={0.05} className="mt-16 block">
+            <p className="max-w-xl text-lg text-white/85">{contact.afterForm}</p>
+            <div className="mt-6 flex gap-3">
+              <a
+                href={`mailto:${site.email}?subject=${encodeURIComponent('Project enquiry')}`}
+                className="inline-flex size-14 items-center justify-center rounded-full border border-white/70 transition-colors hover:bg-white hover:text-navy"
+                aria-label={`Email us at ${site.email}`}
+                title={site.email}
+              >
+                <Mail className="h-6 w-6" />
+              </a>
+              <a
+                href={site.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex size-14 items-center justify-center rounded-full border border-white/70 transition-colors hover:bg-white hover:text-navy"
+                aria-label={`Instagram ${site.instagramHandle}`}
+                title={site.instagramHandle}
+              >
+                <Instagram className="h-6 w-6" />
+              </a>
+            </div>
           </Reveal>
         </div>
       </MediaSection>

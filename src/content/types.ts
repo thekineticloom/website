@@ -179,6 +179,7 @@ export interface ContactContent {
   title: string
   heading: string
   body: string
+  afterForm: string
   background: Media
   submitLabel: string
   successMessage: string

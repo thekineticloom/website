@@ -18,6 +18,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     firstName: clip(body.firstName, 100),
     lastName: clip(body.lastName, 100),
     email: clip(body.email, 200),
+    phone: clip(body.phone, 40),
     message: clip(body.message, 5000),
     page: clip(body.page, 300),
     receivedAt: new Date().toISOString(),

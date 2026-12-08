@@ -261,7 +261,8 @@ export const siteConfig: SiteContent = {
   contact: {
     title: 'Contact',
     heading: 'Get in touch',
-    body: 'Share a few details and we will reply within two working days. Prefer email? Tap the address to write to us or copy it.',
+    body: 'Share a few details and we will reply within two working days.',
+    afterForm: 'Prefer email? Tap an icon below to send us an email or reach us on Instagram.',
     background: media.contactVideo,
     submitLabel: 'Submit',
     successMessage: 'Thank you! Your message is on its way — we will be in touch soon.',

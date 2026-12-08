@@ -17,6 +17,7 @@ export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 
 /** Old default wording that was published before we changed it: swap in the new default. */
 const RETIRED: Array<[string[], string]> = [
   [['industries', 'intro'], 'We go deep in three worlds where motion matters most. Tap an industry to see the work.'],
+  [['contact', 'body'], 'Share a few details and we will reply within two working days. Prefer email? Tap the address to write to us or copy it.'],
 ]
 export function upgradeContent<T>(content: T, defaults: T): T {
   for (const [path, oldText] of RETIRED) {

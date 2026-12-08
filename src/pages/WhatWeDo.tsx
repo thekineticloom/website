@@ -56,7 +56,7 @@ export default function WhatWeDo() {
 
           <div
             ref={regionRef}
-            className="mt-12 grid items-start gap-8 md:mt-16 md:grid-cols-[0.9fr_1.1fr] md:gap-14"
+            className="mt-12 grid grid-cols-[minmax(0,1fr)] items-start gap-8 md:mt-16 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-14"
             role="region"
             aria-roledescription="carousel"
             aria-label="Our services"
@@ -96,16 +96,20 @@ export default function WhatWeDo() {
 
             {/* Moving image carousel */}
             <div className="order-1 md:order-2">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl sm:aspect-[16/11]" style={{ touchAction: 'pan-y' }}>
+              <div
+                className="relative isolate aspect-[4/5] overflow-hidden rounded-3xl sm:aspect-[16/11]"
+                // Keeps the rounded frame fixed and clipping on iPhone Safari while slides move inside it
+                style={{ touchAction: 'pan-y', transform: 'translateZ(0)', WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}
+              >
                 <AnimatePresence initial={false} custom={dir}>
                   <motion.div
                     key={cur.id}
                     className="absolute inset-0 cursor-grab active:cursor-grabbing"
                     custom={dir}
                     variants={{
-                      enter: (d: number) => ({ x: `${d * 100}%`, scale: 1.05 }),
-                      center: { x: '0%', scale: 1 },
-                      exit: (d: number) => ({ x: `${d * -35}%`, scale: 0.95, opacity: 0.2 }),
+                      enter: (d: number) => ({ x: `${d * 100}%` }),
+                      center: { x: '0%' },
+                      exit: (d: number) => ({ x: `${d * -100}%` }),
                     }}
                     initial="enter"
                     animate="center"
@@ -136,20 +140,20 @@ export default function WhatWeDo() {
               </div>
 
               <div className="mt-5 flex items-center justify-between gap-4">
-                <div className="flex flex-wrap gap-1" role="tablist" aria-label="Choose service">
+                <div className="grid flex-1 grid-cols-3 gap-2 md:flex md:flex-none md:flex-wrap md:gap-1" role="tablist" aria-label="Choose service">
                   {slides.map((s, i) => (
                     <button
                       key={s.id}
                       role="tab"
                       aria-selected={s.id === cur.id}
                       onClick={() => goTo(i)}
-                      className={`pill min-h-11 px-4 text-xs md:text-sm ${s.id === cur.id ? 'pill-solid' : ''}`}
+                      className={`pill min-h-11 px-2 text-xs md:px-4 md:text-sm ${s.id === cur.id ? 'pill-solid' : ''}`}
                     >
                       {s.title}
                     </button>
                   ))}
                 </div>
-                <div className="flex gap-2">
+                <div className="hidden gap-2 md:flex">
                   <button type="button" className="pill h-11 w-11 px-0" onClick={() => go(-1)} aria-label="Previous service">
                     <ArrowLeft />
                   </button>

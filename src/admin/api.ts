@@ -37,6 +37,7 @@ export interface InboxMessage {
   firstName: string
   lastName: string
   email: string
+  phone?: string
   message: string
   page: string
   receivedAt: string

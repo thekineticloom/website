@@ -531,6 +531,11 @@ function Inbox() {
             <a href={`mailto:${m.email}`} className="text-sm text-sky-300 hover:underline">
               {m.email}
             </a>
+            {m.phone && (
+              <a href={`tel:${String(m.phone).replace(/[^+\d]/g, '')}`} className="ml-3 text-sm text-sky-300 hover:underline">
+                {m.phone}
+              </a>
+            )}
             <p className="mt-3 text-sm whitespace-pre-wrap text-white/85">{m.message}</p>
             <div className="mt-3 flex gap-2">
               <a className="adm-btn-sm" href={`mailto:${m.email}?subject=${encodeURIComponent('Re: your enquiry to The Kinetic Loom')}`}>
