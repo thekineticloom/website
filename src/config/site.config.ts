@@ -36,7 +36,7 @@ export const siteConfig: SiteContent = {
 
   home: {
     pathwaysHeading: 'Explore the loom.',
-    background: media.fitnessBack,
+    background: media.playVideo,
     pathways: [
       { title: 'About Us', blurb: 'Who we are and why we shoot.', href: '/about', media: media.fitnessBack },
       { title: 'What We Do', blurb: 'Videography, photography, carousels.', href: '/what-we-do', media: media.tripod },

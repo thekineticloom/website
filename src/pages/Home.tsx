@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { Link } from 'react-router'
 import { useRef } from 'react'
+import type React from 'react'
 import { useContent } from '../content/ContentProvider'
 import { MediaSection, Reveal } from '../components/Section'
 import { MediaView } from '../components/MediaView'
@@ -8,6 +9,19 @@ import { CtaBand, Testimonials } from '../components/Blocks'
 import { Arrow } from '../components/Icons'
 import { useSeo } from '../lib/seo'
 import { useIsMobile } from '../lib/hooks'
+
+/** Outline button with the same silver running light as the current page in the menu. */
+function RunPill({ to, delay = 0, children }: { to: string; delay?: number; children: React.ReactNode }) {
+  return (
+    <Link to={to} className="pill run-pill relative h-11" style={{ ['--run-delay' as string]: `${delay}s` }}>
+      {children}
+      <svg className="run-line" aria-hidden="true">
+        <rect className="tail" x="0" y="0" width="100%" height="100%" rx="22" pathLength={100} />
+        <rect className="head" x="0" y="0" width="100%" height="100%" rx="22" pathLength={100} />
+      </svg>
+    </Link>
+  )
+}
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -67,8 +81,8 @@ export default function Home() {
         </div>
       </MediaSection>
 
-      {/* ---------------- ABOUT + WHAT WE DO teaser ---------------- */}
-      <MediaSection media={about.background} scrim="page" className="pt-28 pb-20 md:py-36" label="About">
+      {/* ---------------- WHAT WE DO + WHO WE MOVE: one shared, pinned video background ---------------- */}
+      <MediaSection media={home.background} scrim="deep" sticky className="pt-28 pb-16 md:pt-36 md:pb-24" label="What we do and who we move">
         <div className="container-x grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
           <div>
             <Reveal>
@@ -78,23 +92,21 @@ export default function Home() {
               <p className="mt-10 text-xl leading-snug font-semibold md:text-3xl">{about.paragraphs[0]}</p>
             </Reveal>
             <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-3">
-              <Link to="/about" className="pill">
+              <RunPill to="/about">
                 About Us <Arrow />
-              </Link>
-              <Link to="/what-we-do" className="pill">
+              </RunPill>
+              <RunPill to="/what-we-do" delay={-2.5}>
                 What We Do <Arrow />
-              </Link>
+              </RunPill>
             </Reveal>
           </div>
           <Reveal delay={0.15} className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl md:block">
             <MediaView media={services.slides[1]?.media ?? services.background} />
           </Reveal>
         </div>
-      </MediaSection>
 
-      {/* ---------------- INDUSTRY STRIPS (Motorsport / Sample / Fitness from the design) ---------------- */}
-      <MediaSection media={home.background} scrim="deep" className="pt-28 pb-16 md:py-24" label="Industries">
-        <div className="container-x">
+        {/* ---------------- INDUSTRY STRIPS (Motorsport / Sample / Fitness from the design) ---------------- */}
+        <div className="container-x mt-28 md:mt-36">
           <Reveal className="mb-8 max-w-2xl md:mb-10">
             <h2 className="label-wide">{industries.heading}</h2>
             <p className="mt-5 text-lg leading-snug font-semibold md:text-2xl">{industries.intro}</p>

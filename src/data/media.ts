@@ -36,6 +36,12 @@ export const media = {
     srcMobile: `${MEDIA_BASE}/media/videos/hero-mobile.mp4`,
     posterMobile: `${MEDIA_BASE}/media/posters/hero-mobile.jpg`,
   },
+  // Home: shared background behind What we do + Who we move (desktop 1280×720 crop, phone 720×1280)
+  playVideo: {
+    ...v('play', 'Footballers mid-play on a sunlit pitch', '50% 50%'),
+    srcMobile: `${MEDIA_BASE}/media/videos/play-mobile.mp4`,
+    posterMobile: `${MEDIA_BASE}/media/posters/play-mobile.jpg`,
+  },
   aboutVideo: v('about', 'Athlete silhouetted against a dark gym wall', '50% 30%'),
   servicesVideo: v('services', 'Stylised gym footage'),
   processVideo: v('process', 'Macro coffee foam texture'),

@@ -309,3 +309,11 @@
     0 1px 2px rgb(0 0 0 / 0.35),
     0 6px 24px rgb(0 0 0 / 0.35);
 }
+
+/* Home buttons with the running light: faint track, light starts at different points */
+.run-pill {
+  border-color: rgb(255 255 255 / 0.18);
+}
+.run-pill .run-line rect {
+  animation-delay: var(--run-delay, 0s);
+}

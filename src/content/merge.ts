@@ -31,5 +31,9 @@ export function upgradeContent<T>(content: T, defaults: T): T {
     const last = path[path.length - 1]
     if (node && def && typeof node[last] === 'string' && (node[last] as string).trim() === oldText) node[last] = def[last]
   }
+  // Old default home background (a photo) that was published before the shared video: swap in the new default.
+  const c = content as unknown as { home?: { background?: { src?: string } } }
+  const d = defaults as unknown as { home?: { background?: unknown } }
+  if (c.home?.background?.src === '/media/images/fitness-back.jpg' && d.home?.background) (c.home as Record<string, unknown>).background = d.home.background
   return content
 }
