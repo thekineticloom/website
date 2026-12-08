@@ -47,7 +47,7 @@ export function FieldEditor({ value, path, onChange }: Props) {
   const label = labelFor(key ?? '')
   const hint = typeof key === 'string' ? HINTS[key] : undefined
 
-  if (isMedia(value)) return <MediaField label={label} value={value} onChange={(m) => onChange(path, m)} />
+  if (isMedia(value)) return <MediaField label={label} value={value} path={path} onChange={(m) => onChange(path, m)} />
 
   if (Array.isArray(value)) return <ListEditor value={value} path={path} onChange={onChange} />
 

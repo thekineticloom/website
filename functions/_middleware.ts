@@ -16,18 +16,26 @@ import { CONTENT_KEY, type Env } from './_lib/util'
 
 const SKIP = /^\/(api|cdn|admin|assets|media)(\/|$)|\.[a-z0-9]+$/i
 
-let cache: { at: number; content: SiteContent } | null = null
+let cache: { at: number; content: SiteContent; updatedAt?: Date } | null = null
 export async function liveContent(env: Env): Promise<SiteContent> {
-  if (cache && Date.now() - cache.at < 60_000) return cache.content
+  return (await liveContentInfo(env)).content
+}
+/** Live content plus when it was last published (for the sitemap's "last changed" dates). */
+export async function liveContentInfo(env: Env): Promise<{ content: SiteContent; updatedAt?: Date }> {
+  if (cache && Date.now() - cache.at < 60_000) return cache
   let content = siteConfig
+  let updatedAt: Date | undefined
   try {
     const obj = await env.MEDIA.get(CONTENT_KEY)
-    if (obj) content = upgradeContent(mergeContent(siteConfig, await obj.json()), siteConfig)
+    if (obj) {
+      content = upgradeContent(mergeContent(siteConfig, await obj.json()), siteConfig)
+      updatedAt = obj.uploaded
+    }
   } catch {
     /* use defaults */
   }
-  cache = { at: Date.now(), content }
-  return content
+  cache = { at: Date.now(), content, updatedAt }
+  return cache
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!)

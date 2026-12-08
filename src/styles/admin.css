@@ -16,3 +16,8 @@
     @apply inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-xs text-white/70 transition hover:bg-white/10 disabled:opacity-25;
   }
 }
+
+/* Long file addresses must never push editor fields past the panel edge */
+.adm-editor fieldset {
+  min-inline-size: 0;
+}

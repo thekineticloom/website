@@ -118,6 +118,39 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
   return { ...base, title: t('Page not found'), description: clip(c.site.description), heading: 'Page not found', text: [], found: false, index: false }
 }
 
+/** Which parts of the content show on each page (for the image sitemap). */
+const PAGE_SECTIONS: Record<string, Array<keyof SiteContent>> = {
+  '/': ['hero', 'home', 'work', 'gallery', 'testimonials', 'cta'],
+  '/about': ['about', 'cta'],
+  '/what-we-do': ['services', 'cta'],
+  '/gallery': ['gallery'],
+  '/process': ['process', 'cta'],
+  '/contact': ['contact'],
+}
+
+/**
+ * Every picture on a page (photos, and video posters), as absolute addresses, so Google Images finds them.
+ * Works from the live content, so anything uploaded in /admin is included automatically.
+ */
+export function pageImages(path: string, c: SiteContent, base: string): string[] {
+  const out = new Set<string>()
+  const abs = (u: string) => (/^https?:\/\//.test(u) ? u : u.startsWith('/') ? base + u : '')
+  const walk = (v: unknown) => {
+    if (!v || typeof v !== 'object') return
+    if (Array.isArray(v)) return v.forEach(walk)
+    const o = v as Record<string, unknown>
+    if (typeof o.type === 'string' && typeof o.src === 'string') {
+      const still = o.type === 'image' ? o.src : typeof o.poster === 'string' ? o.poster : ''
+      const u = still && abs(still)
+      if (u && !/\.gif$/i.test(u)) out.add(u)
+      return
+    }
+    Object.values(o).forEach(walk)
+  }
+  for (const k of PAGE_SECTIONS[normalizePath(path)] || []) walk(c[k])
+  return [...out].slice(0, 1000)
+}
+
 /** Addresses listed in the sitemap. */
 export function sitemapPaths(_c?: SiteContent) {
   return ['/', '/about', '/what-we-do', '/gallery', '/process', '/contact', '/privacy', '/terms']
