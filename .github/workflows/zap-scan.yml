@@ -1,0 +1,26 @@
+# Weekly OWASP ZAP security check of the live website (free, runs on GitHub).
+# It only looks at the site the way a visitor's browser would (a "baseline" scan): it does not attack it.
+# Findings are posted as one GitHub issue titled "Security scan report", updated each week.
+name: Security scan (OWASP ZAP)
+
+on:
+  schedule:
+    - cron: '30 3 * * 1' # Mondays 09:00 India time
+  workflow_dispatch: # lets you run it any time from the Actions tab
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  zap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan thekineticloom.com
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: 'https://thekineticloom.com'
+          rules_file_name: '.zap/rules.tsv'
+          issue_title: 'Security scan report'
+          cmd_options: '-a -j'
