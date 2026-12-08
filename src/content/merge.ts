@@ -16,8 +16,8 @@ export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 
 
 /** Old default wording that was published before we changed it: swap in the new default. */
 const RETIRED: Array<[string[], string]> = [
-  [['industries', 'intro'], 'We go deep in three worlds where motion matters most. Tap an industry to see the work.'],
   [['cta', 'body'], 'Tell us what you are building. We will come back within 48 hours with ideas, a plan and an honest quote.'],
+  [['site', 'description'], 'The Kinetic Loom is a video production agency crafting cinematic videography, photography and scroll-stopping carousels for fitness brands, small businesses and motorsport.'],
   [['contact', 'body'], 'Share a few details and we will reply within two working days. Prefer email? Tap the address to write to us or copy it.'],
 ]
 export function upgradeContent<T>(content: T, defaults: T): T {
@@ -35,5 +35,35 @@ export function upgradeContent<T>(content: T, defaults: T): T {
   const c = content as unknown as { home?: { background?: { src?: string } } }
   const d = defaults as unknown as { home?: { background?: unknown } }
   if (c.home?.background?.src === '/media/images/fitness-back.jpg' && d.home?.background) (c.home as Record<string, unknown>).background = d.home.background
+  upgradeToGallery(content as unknown as Record<string, unknown>, defaults as unknown as Record<string, unknown>)
   return content
+}
+
+/** Placeholder photos the "Ready to work with us?" band used before the WWU photos. */
+const OLD_CTA_PHOTOS = new Set(['/media/images/tripod.jpg', '/media/images/fitness-pose.jpg', '/media/images/gym-frame.jpg', '/media/images/motorsport.jpg', '/media/images/fitness-back.jpg', '/media/posters/play.jpg'])
+
+/**
+ * Dec 2026: Industries pages were replaced by the Gallery.
+ * Drops the old industries section from published content, points old /industries links at /gallery,
+ * swaps the old "3 Core industries" stat and the old placeholder band photos for the new defaults.
+ */
+function upgradeToGallery(c: Record<string, unknown>, d: Record<string, unknown>) {
+  delete c.industries
+  const fixLinks = (node: unknown) => {
+    if (Array.isArray(node)) return node.forEach(fixLinks)
+    if (!isObj(node)) return
+    for (const [k, v] of Object.entries(node)) {
+      if (k === 'href' && typeof v === 'string' && /^\/industries(\/|$)/.test(v.trim())) node[k] = '/gallery'
+      else fixLinks(v)
+    }
+  }
+  fixLinks(c)
+  const about = c.about as { stats?: Array<{ value: string; label: string }> } | undefined
+  const defStats = (d.about as { stats?: Array<{ value: string; label: string }> } | undefined)?.stats
+  about?.stats?.forEach((st, i) => {
+    if (st?.label?.trim() === 'Core industries' && defStats?.[i]) about.stats![i] = { ...defStats[i] }
+  })
+  const cta = c.cta as { photos?: Array<{ src?: string }> } | undefined
+  const defPhotos = (d.cta as { photos?: unknown[] } | undefined)?.photos
+  if (cta?.photos?.length && defPhotos && cta.photos.every((p) => OLD_CTA_PHOTOS.has(p?.src ?? ''))) cta.photos = defPhotos.map((p) => ({ ...(p as object) }))
 }

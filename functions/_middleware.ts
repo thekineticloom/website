@@ -70,8 +70,7 @@ function snapshot(meta: PageMeta, c: SiteContent) {
     ['/', 'Home'],
     ['/about', 'About us'],
     ['/what-we-do', 'What we do'],
-    ['/industries', 'Industries'],
-    ...c.industries.items.map((i): [string, string] => [`/industries/${i.slug}`, i.title]),
+    ['/gallery', 'Gallery'],
     ['/process', 'Our process'],
     ['/contact', 'Contact'],
   ]
@@ -91,6 +90,11 @@ const seo: PagesFunction<Env> = async ({ request, env, next }) => {
   if (url.hostname.startsWith('www.')) {
     url.hostname = url.hostname.slice(4)
     return Response.redirect(url.toString(), 301)
+  }
+
+  // The Industries pages were replaced by the Gallery: send old links (and Google) there for good.
+  if (/^\/industries(\/|$)/i.test(url.pathname)) {
+    return Response.redirect(`${url.origin}/gallery`, 301)
   }
 
   if ((request.method !== 'GET' && request.method !== 'HEAD') || SKIP.test(url.pathname)) return next()

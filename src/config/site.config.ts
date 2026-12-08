@@ -1,5 +1,5 @@
 import type { SiteContent } from '../content/types'
-import { media } from '../data/media'
+import { clientLogos, ctaPhotos, galleryClips, media } from '../data/media'
 
 /**
  * DEFAULT SITE CONTENT — all text, links, email and media references in one place.
@@ -13,7 +13,7 @@ export const siteConfig: SiteContent = {
     name: 'The Kinetic Loom',
     tagline: 'Video Production Agency',
     description:
-      'The Kinetic Loom is a video production agency crafting cinematic videography, photography and scroll-stopping carousels for fitness brands, small businesses and motorsport.',
+      'The Kinetic Loom is a Bengaluru video production agency crafting cinematic videography, photography and scroll-stopping carousels for brands of every size, from first launch to established names.',
     url: 'https://thekineticloom.com',
     ogImage: '/media/posters/hero.jpg',
     email: 'thekineticloom@gmail.com',
@@ -30,7 +30,7 @@ export const siteConfig: SiteContent = {
     titleMain: 'Kinetic Loom',
     subtitle: 'We weave motion, light and story into content that moves people — and moves your numbers.',
     primaryCta: { label: 'Contact Us', href: '/contact' },
-    secondaryCta: { label: 'Our Work', href: '/industries' },
+    secondaryCta: { label: 'Our Work', href: '/gallery' },
     background: media.heroVideo,
   },
 
@@ -40,7 +40,7 @@ export const siteConfig: SiteContent = {
     pathways: [
       { title: 'About Us', blurb: 'Who we are and why we shoot.', href: '/about', media: media.fitnessBack },
       { title: 'What We Do', blurb: 'Videography, photography, carousels.', href: '/what-we-do', media: media.tripod },
-      { title: 'Industries', blurb: 'Fitness, small business, motorsport.', href: '/industries', media: media.motorsport },
+      { title: 'Gallery', blurb: 'Snippets from our recent shoots.', href: '/gallery', media: media.motorsport },
       { title: 'Our Process', blurb: 'From first idea to final cut.', href: '/process', media: media.foam },
       { title: 'Contact', blurb: "Let's make something that moves.", href: '/contact', media: media.fitnessPose },
     ],
@@ -55,7 +55,7 @@ export const siteConfig: SiteContent = {
       'Every project is built with you, not just for you: clear plans, honest timelines and edits you are proud to post.',
     ],
     stats: [
-      { value: '3', label: 'Core industries' },
+      { value: '3', label: 'Crafts under one roof' },
       { value: '4K', label: 'Cinema-grade capture' },
       { value: '48h', label: 'Fast-turn social edits' },
     ],
@@ -96,95 +96,30 @@ export const siteConfig: SiteContent = {
     ],
   },
 
-  industries: {
-    kicker: 'Industries',
-    heading: 'Who we move.',
-    intro: 'Brands, athletes and teams with momentum. Here are a few of the worlds we move in, and we are always ready for the next one.',
-    background: media.motorsport,
-    workHeading: 'Selected work',
-    items: [
-      {
-        slug: 'fitness',
-        title: 'Fitness',
-        tagline: 'Sweat, discipline and transformation — on camera.',
-        intro: 'Gyms, coaches and athletes trust us to capture the grind honestly and make it look legendary. We shoot fast, low-light and in the middle of the action without slowing a session down.',
-        highlights: ['Athlete & coach brand films', 'Gym launch campaigns', 'Transformation stories', 'Educational carousels'],
-        cover: media.fitnessBack,
-        heroMedia: media.fitnessPose,
-        projects: [
-          {
-            id: 'rock',
-            title: 'Rock',
-            client: 'Athlete brand',
-            year: '2026',
-            featured: true,
-            cover: media.fitnessBack,
-            task: 'Build a personal brand for a competitive bodybuilder heading into show season — content that feels raw and earned, not staged.',
-            solution: 'A two-day shoot across training and posing sessions: moody back-lit stills, slow-motion lifts and a 60-second reel cut to the rhythm of his prep.',
-            result: 'A full season of posts from one shoot, and a hero reel pinned to the top of his profile.',
-            gallery: [media.fitnessPose, media.fitnessBack, media.gymFrame],
-          },
-          {
-            id: 'power-shift',
-            title: 'Power Shift',
-            client: 'Gym campaign',
-            year: '2026',
-            featured: true,
-            cover: media.gymFrame,
-            task: 'Launch a new strength programme with energy that cuts through a crowded feed.',
-            solution: 'Stylised high-contrast edits, bold type and a carousel series breaking down the programme week by week.',
-            result: 'Launch content set for Reels, Stories and paid ads — all in one shoot day.',
-            gallery: [media.gymFrame, media.fitnessPose],
-          },
-        ],
-      },
-      {
-        slug: 'small-businesses',
-        title: 'Small Businesses',
-        tagline: 'Big-brand polish for the places you love.',
-        intro: 'Cafés, restaurants, studios and makers — we help local businesses look as good online as they are in person, with content packages sized for real budgets.',
-        highlights: ['Menu & product photography', 'Reels that show the craft', 'Launch & offer campaigns', 'Monthly content packages'],
-        cover: media.foam,
-        heroMedia: media.foam,
-        projects: [
-          {
-            id: 'fuse',
-            title: 'Fuse',
-            client: 'Specialty café',
-            year: '2026',
-            featured: true,
-            cover: media.foam,
-            task: 'Give a new specialty café a signature look before opening week.',
-            solution: 'Macro coffee textures, slow pours and a cosy-but-premium grade — delivered as a launch reel, menu photos and a set of story templates.',
-            result: 'A complete visual identity for socials, ready on day one.',
-            gallery: [media.foam, media.tripod],
-          },
-        ],
-      },
-      {
-        slug: 'motorsport',
-        title: 'Motorsport',
-        tagline: 'Chrome, torque and the moments in between.',
-        intro: 'Bikes, cars, riders and race days. We capture machines in loving detail and the people who ride them at full throttle.',
-        highlights: ['Machine detail films', 'Rider profiles', 'Race-day coverage', 'Dealer & garage content'],
-        cover: media.motorsport,
-        heroMedia: media.motorsport,
-        projects: [
-          {
-            id: 'yezdi-heritage',
-            title: 'Heritage Red',
-            client: 'Classic bike owner',
-            year: '2026',
-            featured: true,
-            cover: media.motorsport,
-            task: 'Celebrate a restored classic Yezdi with content worthy of the hours poured into it.',
-            solution: 'Low, warm light on every curve of the tank and chrome, intercut with the first cold start — finished as a detail film and still series.',
-            result: 'A short film and print-ready stills the owner now uses for his restoration business.',
-            gallery: [media.motorsport, media.tripod],
-          },
-        ],
-      },
-    ],
+  work: {
+    heading: 'What we’ve done.',
+    intro:
+      'We have grown alongside small brands from their very first post, and helped established names sharpen the voice they are known for. Whatever the size, the job is the same: learn how you speak, then turn it into films, photos and carousels that feel unmistakably yours and keep people watching.',
+    button: { label: 'View work', href: '/gallery' },
+  },
+
+  gallery: {
+    kicker: 'Gallery',
+    heading: 'Moments in motion.',
+    intro: 'A few short snippets from recent shoots. Every brand gets its own look, so expect a little of everything.',
+    background: media.playVideo,
+    homeLabel: 'Gallery',
+    homeButton: { label: 'View gallery', href: '/gallery' },
+    clips: galleryClips,
+    moreHeading: 'Want to see more?',
+    moreBody: 'Our latest work goes up on Instagram first. Follow along, or tell us about your project and we will plan something together.',
+    morePrimary: { label: 'See more on Instagram', href: 'https://www.instagram.com/thekineticloom/' },
+    moreSecondary: { label: 'Fill our form', href: '/contact#form' },
+  },
+
+  clients: {
+    heading: 'Our clients',
+    logos: clientLogos,
   },
 
   process: {
@@ -254,10 +189,10 @@ export const siteConfig: SiteContent = {
     heading: 'Ready to work with us?',
     body: 'Tell us what you are building. We usually reply within 48 hours with ideas, a plan and an honest quote.',
     primary: { label: 'Fill our form', href: '/contact#form' },
-    secondary: { label: 'See Our Work', href: '/industries' },
+    secondary: { label: 'See Our Work', href: '/gallery' },
     background: media.tripod,
-    // Placeholder photos: swap them for your own in /admin (Ready to work with us band → Background photos)
-    photos: [media.tripod, media.fitnessPose, media.gymFrame, media.motorsport, media.fitnessBack, media.playStill],
+    // Swap or add photos in /admin (Ready to work with us band → Background photos)
+    photos: ctaPhotos,
   },
 
   contact: {

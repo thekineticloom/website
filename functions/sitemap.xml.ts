@@ -2,7 +2,7 @@ import { sitemapPaths } from '../src/lib/pageMeta'
 import { liveContent } from './_middleware'
 import type { Env } from './_lib/util'
 
-/** Always-current sitemap: new industries added in /admin appear here automatically. */
+/** Always-current sitemap of the public pages (old /industries addresses redirect to /gallery, so they are not listed). */
 export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
   const c = await liveContent(env)
   const base = c.site.url.replace(/\/$/, '')

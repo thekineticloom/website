@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { siteConfig } from '../config/site.config'
 import type { SiteContent } from '../content/types'
-import { mergeContent } from '../content/merge'
+import { mergeContent, upgradeContent } from '../content/merge'
 import { PREVIEW_MESSAGE } from '../content/ContentProvider'
 import { MediaView } from '../components/backgrounds/MediaView'
 import { Logo } from '../components/ui/Logo'
@@ -12,7 +12,7 @@ import { setAt, type Path } from './path'
 
 const DRAFT_KEY = 'tkl-admin-draft-v1'
 type Tab = keyof SiteContent | 'media' | 'inbox' | 'history'
-const SECTIONS: (keyof SiteContent)[] = ['site', 'hero', 'home', 'about', 'services', 'industries', 'process', 'testimonials', 'cta', 'contact', 'footer']
+const SECTIONS: (keyof SiteContent)[] = ['site', 'hero', 'home', 'about', 'services', 'work', 'gallery', 'clients', 'process', 'testimonials', 'cta', 'contact', 'footer']
 
 export default function AdminApp() {
   const [auth, setAuth] = useState<'checking' | 'in' | 'out' | 'offline'>('checking')
@@ -87,15 +87,12 @@ function Login({ onDone, offline, message }: { onDone: () => void; offline: bool
 
 function validate(c: SiteContent): string[] {
   const errs: string[] = []
-  const slugs = c.industries.items.map((i) => i.slug)
-  slugs.forEach((s, i) => {
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)) errs.push(`Industry "${c.industries.items[i].title}" has an invalid web address (slug): "${s}"`)
-  })
-  if (new Set(slugs).size !== slugs.length) errs.push('Two industries share the same web address (slug).')
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.site.email)) errs.push('The contact email address does not look valid.')
-  c.industries.items.forEach((ind) => {
-    const ids = ind.projects.map((p) => p.id)
-    if (new Set(ids).size !== ids.length) errs.push(`Two projects in ${ind.title} share the same ID.`)
+  c.gallery.clips.forEach((m, i) => {
+    if (!m?.src) errs.push(`Gallery clip #${i + 1} has no video or photo yet: upload one or remove it.`)
+  })
+  c.clients.logos.forEach((l, i) => {
+    if (!l?.logo?.src) errs.push(`Client logo #${i + 1}${l?.name ? ` (${l.name})` : ''} has no image yet: upload one or remove it.`)
   })
   if (!c.services.slides.length) errs.push('What We Do needs at least one slide.')
   return errs
@@ -126,14 +123,14 @@ function Editor({ onLogout }: { onLogout: () => void }) {
     api
       .getContent()
       .then(({ content, updatedAt }) => {
-        const live = mergeContent(siteConfig, content)
+        const live = upgradeContent(mergeContent(siteConfig, content), siteConfig)
         setPublished(live)
         setDraft(live)
         setUpdatedAt(updatedAt)
         try {
           const saved = localStorage.getItem(DRAFT_KEY)
           if (saved) {
-            const parsed = mergeContent(siteConfig, JSON.parse(saved))
+            const parsed = upgradeContent(mergeContent(siteConfig, JSON.parse(saved)), siteConfig)
             if (JSON.stringify(parsed) !== JSON.stringify(live)) setRestoreOffer(parsed)
           }
         } catch {
@@ -188,7 +185,7 @@ function Editor({ onLogout }: { onLogout: () => void }) {
 
   // Follow the section being edited in the preview
   useEffect(() => {
-    if (draft) setPreviewPath(previewPathFor(focusPath, draft))
+    if (draft) setPreviewPath(previewPathFor(focusPath))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusPath.join('/')])
 
@@ -238,7 +235,7 @@ function Editor({ onLogout }: { onLogout: () => void }) {
     if (!file) return
     file.text().then((t) => {
       try {
-        setDraft(mergeContent(siteConfig, JSON.parse(t)))
+        setDraft(upgradeContent(mergeContent(siteConfig, JSON.parse(t)), siteConfig))
         flash('ok', 'Imported into the editor. Review, then Publish.')
       } catch {
         flash('err', 'That file is not valid content JSON.')
@@ -366,7 +363,7 @@ function Editor({ onLogout }: { onLogout: () => void }) {
             {tab === 'history' && (
               <History
                 onLoad={(c) => {
-                  setDraft(mergeContent(siteConfig, c))
+                  setDraft(upgradeContent(mergeContent(siteConfig, c), siteConfig))
                   setTab('hero')
                   flash('ok', 'Version loaded into the editor. Press Publish to make it live again.')
                 }}
@@ -385,7 +382,7 @@ function Editor({ onLogout }: { onLogout: () => void }) {
           <section className="hidden min-w-0 flex-1 flex-col border-l border-white/10 bg-black/40 md:flex" aria-label="Live preview">
             <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
               <select className="adm-input max-w-56 py-1 text-xs" value={previewPath} onChange={(e) => setPreviewPath(e.target.value)} aria-label="Preview page">
-                {['/', '/about', '/what-we-do', '/industries', ...draft.industries.items.map((i) => `/industries/${i.slug}`), '/process', '/contact'].map((p) => (
+                {['/', '/about', '/what-we-do', '/gallery', '/process', '/contact'].map((p) => (
                   <option key={p} value={p}>
                     {p}
                   </option>

@@ -50,9 +50,15 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return {
         ...base,
         title: `${brand} | Video Production & Photography in Bengaluru`,
-        description: `${brand} is a Bengaluru video production and photography studio: reels, brand films, photos and carousels for fitness, small businesses and motorsport, across India.`,
+        description: `${brand} is a Bengaluru video production and photography studio: reels, brand films, photos and carousels for brands of every size, across India.`,
         heading: `${c.hero.titleTop} ${c.hero.titleMain}`,
-        text: [c.hero.eyebrow, c.hero.subtitle, ...c.services.slides.map((s) => `${s.title}: ${s.body}`), ...c.industries.items.map((i) => `${i.title}: ${i.tagline}`)],
+        text: [
+          c.hero.eyebrow,
+          c.hero.subtitle,
+          ...c.services.slides.map((s) => `${s.title}: ${s.body}`),
+          `${c.work.heading} ${c.work.intro}`,
+          ...(c.clients.logos.length ? [`${c.clients.heading}: ${c.clients.logos.map((l) => l.name).join(', ')}`] : []),
+        ],
       }
     case '/about':
       return {
@@ -74,14 +80,15 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
         text: [c.services.intro, ...c.services.slides.flatMap((s) => [`${s.title}: ${s.body}`, s.bullets.join(', ')])],
         image: posterOf(c.services.background),
       }
-    case '/industries':
+    case '/gallery':
       return {
         ...base,
-        title: t(`Industries: ${c.industries.items.map((i) => i.title).join(', ')}`),
-        description: clip(c.industries.intro),
-        crumbs: [{ name: c.industries.kicker, path }],
-        heading: c.industries.heading,
-        text: [c.industries.intro, ...c.industries.items.map((i) => `${i.title}: ${i.tagline} ${i.intro}`)],
+        title: t('Gallery: Video & Photo Work from Bengaluru'),
+        description: clip(`${c.gallery.intro} Short clips of reels, brand films and shoots by ${brand}.`),
+        crumbs: [{ name: c.gallery.kicker, path }],
+        heading: c.gallery.heading,
+        text: [c.gallery.intro, ...c.gallery.clips.map((m) => m.alt || '').filter(Boolean), `${c.gallery.moreHeading} ${c.gallery.moreBody}`],
+        image: posterOf(c.gallery.clips[0]),
       }
     case '/process':
       return {
@@ -108,27 +115,10 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return { ...base, title: t('Terms of Use'), description: `The terms for using the ${brand} website.`, crumbs: [{ name: 'Terms of Use', path }], heading: 'Terms of Use', text: [] }
   }
 
-  const m = path.match(/^\/industries\/([^/]+)$/)
-  const ind = m && c.industries.items.find((i) => i.slug === decodeURIComponent(m[1]))
-  if (ind) {
-    return {
-      ...base,
-      title: t(`${ind.title} Videography & Photography in Bengaluru`),
-      description: clip(`${ind.tagline} ${ind.intro}`),
-      crumbs: [
-        { name: c.industries.kicker, path: '/industries' },
-        { name: ind.title, path },
-      ],
-      heading: ind.title,
-      text: [ind.tagline, ind.intro, ind.highlights.join(', ')],
-      image: posterOf(ind.cover),
-    }
-  }
-
   return { ...base, title: t('Page not found'), description: clip(c.site.description), heading: 'Page not found', text: [], found: false, index: false }
 }
 
 /** Addresses listed in the sitemap. */
-export function sitemapPaths(c: SiteContent) {
-  return ['/', '/about', '/what-we-do', '/industries', ...c.industries.items.map((i) => `/industries/${i.slug}`), '/process', '/contact', '/privacy', '/terms']
+export function sitemapPaths(_c?: SiteContent) {
+  return ['/', '/about', '/what-we-do', '/gallery', '/process', '/contact', '/privacy', '/terms']
 }
