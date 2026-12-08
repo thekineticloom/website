@@ -1,7 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { useLocation } from 'react-router'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Link, useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useContent } from '../content/ContentProvider'
+import { safeHref } from '../components/Blocks'
 import { DisplayTitle, MediaSection, Reveal } from '../components/Section'
 import { Instagram, Mail } from '../components/Icons'
 import { useSeo } from '../lib/seo'
@@ -34,6 +35,8 @@ export default function Contact() {
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [honey, setHoney] = useState('') // spam trap
+  const [limitMsg, setLimitMsg] = useState('')
+  const openedAt = useRef(Date.now()) // bots submit instantly; people take a few seconds
 
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const next = { ...fields, [k]: e.target.value }
@@ -57,16 +60,31 @@ export default function Contact() {
     if (honey) return setStatus('sent')
     setStatus('sending')
 
-    const payload = { ...fields, page: window.location.href }
+    const payload = { ...fields, page: window.location.href, website: honey, elapsed: Date.now() - openedAt.current }
     // 1) Save to your own inbox (Cloudflare R2, visible in /admin → Inbox)
-    const inbox = fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }).then((r) => r.ok)
+    let saved = false
+    try {
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (r.status === 429) {
+        // Too many messages from this visitor: show the server's message and don't email either
+        const data = (await r.json().catch(() => null)) as { error?: string } | null
+        setLimitMsg(data?.error || 'Please try again later.')
+        setStatus('error')
+        return
+      }
+      saved = r.ok
+    } catch {
+      saved = false
+    }
     // 2) Optionally email it to you through Web3Forms (free) if a key is set in /admin
-    const emailed = site.web3formsKey
-      ? fetch('https://api.web3forms.com/submit', {
+    let emailed = false
+    if (site.web3formsKey) {
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
@@ -79,11 +97,15 @@ export default function Contact() {
             phone: fields.phone || '—',
             message: fields.message,
           }),
-        }).then((r) => r.ok)
-      : Promise.resolve(false)
+        })
+        emailed = r.ok
+      } catch {
+        emailed = false
+      }
+    }
 
-    const results = await Promise.allSettled([inbox, emailed])
-    const ok = results.some((r) => r.status === 'fulfilled' && r.value)
+    const ok = saved || emailed
+    setLimitMsg('')
     setStatus(ok ? 'sent' : 'error')
     if (ok) setFields({ firstName: '', lastName: '', email: '', phone: '', message: '' })
   }
@@ -193,9 +215,17 @@ export default function Contact() {
                     >
                       {status === 'sending' ? 'Sending…' : contact.submitLabel}
                     </button>
+                    <p className="mt-4 max-w-xl text-sm text-white/70">
+                      We use your details only to reply to your enquiry. See our{' '}
+                      <Link to="/privacy" className="underline underline-offset-2 hover:text-white">
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
                     {status === 'error' && (
                       <p className="mt-4 text-sm text-red-200" role="alert">
-                        Sorry, that didn&apos;t go through. Please email us directly at{' '}
+                        {limitMsg ? `${limitMsg} ` : <>Sorry, that didn&apos;t go through. </>}
+                        Please email us directly at{' '}
                         <a className="underline" href={`mailto:${site.email}`}>
                           {site.email}
                         </a>
@@ -221,7 +251,7 @@ export default function Contact() {
                 <Mail className="h-6 w-6" />
               </a>
               <a
-                href={site.instagramUrl}
+                href={safeHref(site.instagramUrl)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex size-14 items-center justify-center rounded-full border border-white/70 transition-colors hover:bg-white hover:text-navy"

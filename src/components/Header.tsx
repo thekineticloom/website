@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useContent } from '../content/ContentProvider'
+import { safeHref } from './Blocks'
 import { Chevron, Instagram, Mail } from './Icons'
 import { Logo } from './Logo'
 import { useIsMobile } from '../lib/hooks'
@@ -235,7 +236,7 @@ export function Header() {
                   </a>
                   <a
                     className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-white/10"
-                    href={site.instagramUrl}
+                    href={safeHref(site.instagramUrl)}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Instagram ${site.instagramHandle}`}

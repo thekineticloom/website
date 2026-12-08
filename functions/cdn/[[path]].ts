@@ -7,7 +7,7 @@ import type { Env } from '../_lib/util'
  */
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params, waitUntil }) => {
   const key = (Array.isArray(params.path) ? params.path : [params.path]).join('/')
-  if (!key.startsWith('uploads/')) return new Response('Not found', { status: 404 })
+  if (!key.startsWith('uploads/') || key.includes('..')) return new Response('Not found', { status: 404 })
 
   const cache = caches.default
   const rangeHeader = request.headers.get('Range')
@@ -24,6 +24,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params, w
   headers.set('ETag', obj.httpEtag)
   headers.set('Accept-Ranges', 'bytes')
   headers.set('Cache-Control', 'public, max-age=31536000, immutable')
+  // Uploaded files are only ever shown as pictures/videos: never let one run code.
+  headers.set('X-Content-Type-Options', 'nosniff')
+  headers.set('Content-Security-Policy', "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox")
 
   if (!('body' in obj)) return new Response(null, { status: 304, headers })
 

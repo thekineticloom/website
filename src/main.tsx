@@ -36,6 +36,8 @@ const IndustryDetail = lazy(() => import('./pages/IndustryDetail'))
 const Process = lazy(() => import('./pages/Process'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Admin = lazy(() => import('./admin/AdminApp'))
+const Privacy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Privacy })))
+const Terms = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Terms })))
 
 const S = ({ children }: { children: React.ReactNode }) => <Suspense fallback={<div className="min-h-screen-safe" />}>{children}</Suspense>
 
@@ -51,6 +53,8 @@ const router = createBrowserRouter([
       { path: 'industries/:slug', element: <S><IndustryDetail /></S> },
       { path: 'process', element: <S><Process /></S> },
       { path: 'contact', element: <S><Contact /></S> },
+      { path: 'privacy', element: <S><Privacy /></S> },
+      { path: 'terms', element: <S><Terms /></S> },
       { path: '*', element: <NotFound /> },
     ],
   },

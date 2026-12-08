@@ -6,8 +6,15 @@ import { MediaSection, Reveal } from './Section'
 import { MediaView } from './MediaView'
 import { Arrow, Instagram, Mail } from './Icons'
 
+/** Only web, email and phone links are allowed (blocks script links pasted into the editor). */
+export const safeHref = (href: string | undefined) => {
+  const h = (href || '').trim()
+  return /^(https?:|mailto:|tel:|\/(?!\/)|#)/i.test(h) ? h : '#'
+}
+
 /** Internal paths use the client-side router; anything else is a normal link. */
-export function SmartLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+export function SmartLink({ href: rawHref, className, children }: { href: string; className?: string; children: ReactNode }) {
+  const href = safeHref(rawHref)
   if (href.startsWith('/') && !href.startsWith('//')) {
     return (
       <Link to={href} className={className}>
@@ -51,7 +58,8 @@ export function CtaBand() {
 
 export function Testimonials() {
   const { testimonials } = useContent()
-  const items = testimonials.items
+  // Sample reviews (name left as "Client name") are never shown: only real reviews added in /admin appear.
+  const items = testimonials.items.filter((t) => t.quote.trim() && t.name.trim() && t.name.trim().toLowerCase() !== 'client name')
   const [i, setI] = useState(0)
   useEffect(() => {
     if (items.length < 2) return
@@ -153,7 +161,7 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-3 hover:opacity-80">
+              <a href={safeHref(site.instagramUrl)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-3 hover:opacity-80">
                 <Instagram className="h-6 w-6 shrink-0 md:h-7 md:w-7" />
                 <span aria-hidden="true">-</span>
                 <span>{site.instagramHandle}</span>
@@ -166,9 +174,17 @@ export function Footer() {
             <p className="footer-mirage text-sm font-semibold md:text-base">
               © {new Date().getFullYear()} {footer.copyright}
             </p>
+            <p className="mt-3 flex gap-5 text-sm text-white/60">
+              <Link to="/privacy" className="inline-flex min-h-11 items-center hover:text-white">
+                Privacy Policy
+              </Link>
+              <Link to="/terms" className="inline-flex min-h-11 items-center hover:text-white">
+                Terms of Use
+              </Link>
+            </p>
           </div>
           {site.clientPortalUrl && (
-            <a href={site.clientPortalUrl} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:opacity-80">
+            <a href={safeHref(site.clientPortalUrl)} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:opacity-80">
               Client login
             </a>
           )}
