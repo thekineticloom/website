@@ -36,6 +36,9 @@ export function upgradeContent<T>(content: T, defaults: T): T {
   const d = defaults as unknown as { home?: { background?: unknown } }
   if (c.home?.background?.src === '/media/images/fitness-back.jpg' && d.home?.background) (c.home as Record<string, unknown>).background = d.home.background
   upgradeToGallery(content as unknown as Record<string, unknown>, defaults as unknown as Record<string, unknown>)
+  // Dec 2026: Our Process uses the home hero video. Swap out the old coffee-foam loop if it was published.
+  const cp = content as unknown as { process?: { background?: { src?: string } }; hero?: { background?: unknown } }
+  if (cp.process?.background?.src === '/media/videos/process.mp4') cp.process.background = { ...((cp.hero?.background ?? (defaults as unknown as { hero: { background: object } }).hero.background) as object) } as { src?: string }
   return content
 }
 

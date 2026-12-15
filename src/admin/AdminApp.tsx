@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { siteConfig } from '../config/site.config'
-import type { SiteContent } from '../content/types'
+import type { Media, SiteContent } from '../content/types'
 import { mergeContent, upgradeContent } from '../content/merge'
 import { PREVIEW_MESSAGE } from '../content/ContentProvider'
 import { MediaView } from '../components/backgrounds/MediaView'
@@ -10,6 +10,9 @@ import { FieldEditor } from './FieldEditor'
 import { LABELS, previewPathFor } from './labels'
 import { fillMissingAlts } from './optimise/alt'
 import { setAt, type Path } from './path'
+import { BUILT_IN_MEDIA } from './builtInMedia'
+import { MediaPicker } from './MediaField'
+import { SiteMediaContext, collectSiteMedia, fileName, libraryEntries, type SiteMediaEntry } from './siteMedia'
 
 const DRAFT_KEY = 'tkl-admin-draft-v1'
 type Tab = keyof SiteContent | 'media' | 'inbox' | 'history'
@@ -208,6 +211,9 @@ function Editor({ onLogout }: { onLogout: () => void }) {
     setFocusPath(path)
   }, [])
 
+  /** Every photo/video the draft uses, shared with the Library picker and the Media library tab. */
+  const siteMedia = useMemo(() => (draft ? collectSiteMedia(draft) : []), [draft])
+
   const publish = async () => {
     if (!draft) return
     const errs = validate(draft)
@@ -265,6 +271,7 @@ function Editor({ onLogout }: { onLogout: () => void }) {
   const isSection = (t: Tab): t is keyof SiteContent => (SECTIONS as string[]).includes(t)
 
   return (
+    <SiteMediaContext.Provider value={siteMedia}>
     <div className="flex h-screen-safe flex-col overflow-hidden bg-[#090c14] text-white">
       {/* Top bar */}
       <header className="flex shrink-0 items-center gap-2 border-b border-white/10 px-3 py-2 md:px-4" style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))' }}>
@@ -377,7 +384,16 @@ function Editor({ onLogout }: { onLogout: () => void }) {
                 <FieldEditor value={draft[tab]} path={[tab]} onChange={onChange} />
               </>
             )}
-            {tab === 'media' && <MediaLibrary />}
+            {tab === 'media' && (
+              <MediaLibrary
+                onEdit={(path) => {
+                  const top = path[0] as keyof SiteContent
+                  setTab(top)
+                  setFocusPath(path)
+                }}
+                onReplace={(path, m) => onChange(path, m)}
+              />
+            )}
             {tab === 'inbox' && <Inbox />}
             {tab === 'history' && (
               <History
@@ -436,6 +452,7 @@ function Editor({ onLogout }: { onLogout: () => void }) {
         </div>
       )}
     </div>
+    </SiteMediaContext.Provider>
   )
 }
 
@@ -538,9 +555,12 @@ function ScaledFrame({ width, device, children }: { width: number; device: Devic
   )
 }
 
-function MediaLibrary() {
+function MediaLibrary({ onEdit, onReplace }: { onEdit: (path: Path) => void; onReplace: (path: Path, m: Media) => void }) {
   const [data, setData] = useState<{ items: MediaItem[]; totalBytes: number } | null>(null)
   const [err, setErr] = useState('')
+  const [replacing, setReplacing] = useState<SiteMediaEntry | null>(null)
+  const onSite = useContext(SiteMediaContext)
+  const spare = libraryEntries(onSite, BUILT_IN_MEDIA).filter((e) => !e.usedIn.length)
   const load = () =>
     api
       .media()
@@ -549,18 +569,73 @@ function MediaLibrary() {
   useEffect(() => {
     load()
   }, [])
-  const del = async (key: string) => {
-    if (!window.confirm('Delete this file permanently? Any section still using it will show a broken image.')) return
-    await api.deleteMedia(key).catch((e) => setErr(e.message))
+  const inUse = new Set(onSite.flatMap((e) => [e.media.src, e.media.srcMobile, e.media.srcWebm, e.media.poster, e.media.posterMobile]).filter(Boolean) as string[])
+  const del = async (i: MediaItem) => {
+    const warn = inUse.has(i.url) ? 'This file is ON THE SITE right now: deleting it leaves a broken picture there. Delete anyway?' : 'Delete this file permanently?'
+    if (!window.confirm(warn)) return
+    await api.deleteMedia(i.key).catch((e) => setErr(e.message))
     load()
   }
   const used = data ? data.totalBytes / (10 * 1024 ** 3) : 0
+  const tile = (m: Media, controls = false) =>
+    m.type === 'video' ? (
+      <video src={m.src} poster={m.poster} muted preload="metadata" controls={controls} playsInline className="h-full w-full object-cover" style={{ objectPosition: m.focus }} />
+    ) : (
+      <img src={m.src} alt="" loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: m.focus }} />
+    )
   return (
     <div>
       <h2 className="text-lg font-semibold">Media library</h2>
-      <p className="mt-1 text-sm text-white/60">Everything you&apos;ve uploaded. To use a file, open a section, click Change on any photo/video and pick Library.</p>
+      <p className="mt-1 text-sm text-white/60">
+        Every photo and video on the site, then your uploads. Replace one here, or open its section to change the description and crop. Changes go live when you press Publish.
+      </p>
+
+      <h3 className="mt-6 text-sm font-semibold">
+        On the site now <span className="font-normal text-white/45">· {onSite.length} photos & videos</span>
+      </h3>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        {onSite.map((e) => (
+          <div key={e.path.join('/')} className="overflow-hidden rounded-lg border border-white/10">
+            <div className="relative aspect-video bg-black">
+              {tile(e.media, true)}
+              <span className="absolute top-1.5 left-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-white/80">{e.media.type === 'video' ? 'Video' : 'Photo'}</span>
+            </div>
+            <div className="space-y-1 p-2">
+              <p className="line-clamp-2 text-[11px] leading-snug text-white/85">{e.where}</p>
+              <p className="truncate font-mono text-[10px] text-white/40">{fileName(e.media.src)}</p>
+              <div className="flex gap-1.5 pt-0.5">
+                <button type="button" className="adm-btn-sm" onClick={() => setReplacing(e)}>
+                  Replace
+                </button>
+                <button type="button" className="adm-btn-sm" onClick={() => onEdit(e.path)}>
+                  Open section
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {spare.length > 0 && (
+        <details className="mt-6">
+          <summary className="cursor-pointer text-sm font-semibold">
+            Built-in files not used right now <span className="font-normal text-white/45">· {spare.length}</span>
+          </summary>
+          <p className="mt-1 text-xs text-white/50">They ship with the website. Pick one with Replace (above) or Library (in any section) to use it again.</p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {spare.map((e) => (
+              <div key={e.media.src} className="overflow-hidden rounded-lg border border-white/10">
+                <div className="aspect-video bg-black">{tile(e.media)}</div>
+                <p className="truncate px-2 py-1 font-mono text-[10px] text-white/45">{fileName(e.media.src)}</p>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+
+      <h3 className="mt-8 text-sm font-semibold">Your uploads</h3>
       {data && (
-        <div className="mt-4">
+        <div className="mt-3">
           <div className="flex justify-between text-xs text-white/60">
             <span>{fmtBytes(data.totalBytes)} used</span>
             <span>10 GB free tier</span>
@@ -571,24 +646,40 @@ function MediaLibrary() {
         </div>
       )}
       {err && <p className="mt-3 text-sm text-red-300">{err}</p>}
-      <div className="mt-5 grid grid-cols-2 gap-3">
+      <div className="mt-4 grid grid-cols-2 gap-3">
         {data?.items.map((i) => (
           <div key={i.key} className="overflow-hidden rounded-lg border border-white/10">
-            <div className="aspect-video bg-black">
+            <div className="relative aspect-video bg-black">
               {i.contentType.startsWith('video') ? <video src={i.url} muted preload="metadata" controls className="h-full w-full object-cover" /> : <img src={i.url} alt="" loading="lazy" className="h-full w-full object-cover" />}
+              {inUse.has(i.url) && <span className="absolute top-1.5 left-1.5 rounded bg-emerald-400 px-1.5 py-0.5 text-[10px] font-semibold text-black">On the site</span>}
             </div>
             <div className="flex items-center justify-between gap-2 p-2">
               <span className="truncate text-[11px] text-white/60">
                 {i.key.split('/').pop()} · {fmtBytes(i.size)}
               </span>
-              <button type="button" className="adm-btn-sm shrink-0" onClick={() => del(i.key)}>
+              <button type="button" className="adm-btn-sm shrink-0" onClick={() => del(i)}>
                 Delete
               </button>
             </div>
           </div>
         ))}
       </div>
-      {data && data.items.length === 0 && <p className="mt-4 text-sm text-white/50">No uploads yet.</p>}
+      {data && data.items.length === 0 && <p className="mt-4 text-sm text-white/50">No uploads yet. Upload from any section with its Upload button or by dropping a file.</p>}
+
+      {replacing && (
+        <MediaPicker
+          kind={replacing.media.type}
+          onClose={() => setReplacing(null)}
+          onPick={(url, m) => {
+            const cur = replacing.media
+            const next: Media = m
+              ? { ...m, alt: m.alt || cur.alt, focus: m.focus || cur.focus }
+              : { ...cur, src: url, srcMobile: '', srcWebm: '', poster: cur.type === 'video' ? '' : cur.poster, posterMobile: '' }
+            onReplace(replacing.path, next)
+            setReplacing(null)
+          }}
+        />
+      )}
     </div>
   )
 }

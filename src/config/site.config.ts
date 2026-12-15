@@ -126,7 +126,8 @@ export const siteConfig: SiteContent = {
     kicker: 'Our process',
     heading: 'From concept to final cut.',
     intro: 'A clear, five-stage path so you always know what is happening, what is next and when it lands.',
-    background: media.processVideo,
+    // Same video as the home hero (desktop + phone versions)
+    background: media.heroVideo,
     steps: [
       {
         id: 'discovery',

@@ -91,7 +91,6 @@ export const media = {
   },
   aboutVideo: v('about', 'Athlete silhouetted against a dark gym wall', '50% 30%'),
   servicesVideo: v('services', 'Stylised gym footage'),
-  processVideo: v('process', 'Macro coffee foam texture'),
   contactVideo: v('contact', 'Close-up of a red Yezdi motorcycle tank', '60% 50%'),
 
   // Photos
