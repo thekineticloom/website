@@ -4,6 +4,8 @@ import { api, type MediaItem } from './api'
 import { autoAlt } from './optimise/alt'
 import { prepareAndUpload, type Prepared } from './optimise/pipeline'
 import type { Path } from './path'
+import { BUILT_IN_MEDIA } from './builtInMedia'
+import { fileName, libraryEntries, useSiteMedia } from './siteMedia'
 
 const VIDEO_ACCEPT = 'video/mp4,video/webm,video/quicktime,.mov,.m4v'
 const IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,image/avif,image/gif,image/heic,image/heif,.heic,.heif'
@@ -28,12 +30,14 @@ interface UploadSlotProps {
   onChange: (url: string) => void
   /** After a dropped/picked file has been optimised and uploaded. */
   onPrepared?: (p: Prepared, file: File) => void
+  /** Picked a photo/video already on the site: take all its versions (phone copy, poster) too. */
+  onPickMedia?: (m: Media) => void
   /** The field's main photo/video: also makes a phone copy (and a poster for videos). */
   main?: boolean
   optional?: boolean
 }
 
-function UploadSlot({ label, value, accept, kind, path, onChange, onPrepared, main, optional }: UploadSlotProps) {
+function UploadSlot({ label, value, accept, kind, path, onChange, onPrepared, onPickMedia, main, optional }: UploadSlotProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [status, setStatus] = useState<{ text: string; pct: number | null } | null>(null)
   const [err, setErr] = useState('')
@@ -114,8 +118,9 @@ function UploadSlot({ label, value, accept, kind, path, onChange, onPrepared, ma
         <MediaPicker
           kind={kind}
           onClose={() => setPicking(false)}
-          onPick={(url) => {
-            onChange(url)
+          onPick={(url, m) => {
+            if (m && onPickMedia) onPickMedia(m)
+            else onChange(url)
             setPicking(false)
           }}
         />
@@ -137,6 +142,20 @@ export function MediaField({ value, onChange, label, path }: { value: Media; onC
     const alt = (latest.current.alt || '').trim() ? latest.current.alt : autoAlt(path, file.name) || latest.current.alt
     if (alt !== latest.current.alt) setAutoFilled(true)
     set({ src: p.src, srcMobile: p.srcMobile || '', srcWebm: '', poster: p.poster ?? (latest.current.type === 'video' ? '' : latest.current.poster), posterMobile: '', alt })
+  }
+
+  /** Reusing a site photo/video: bring its phone copy, WebM and posters along so nothing mismatches. */
+  const onMainPicked = (m: Media) => {
+    const cur = latest.current
+    set({
+      src: m.src,
+      srcMobile: m.srcMobile || '',
+      srcWebm: m.srcWebm || '',
+      poster: m.type === 'video' ? m.poster || '' : cur.poster,
+      posterMobile: m.posterMobile || '',
+      alt: (cur.alt || '').trim() ? cur.alt : m.alt,
+      focus: cur.focus || m.focus,
+    })
   }
 
   const altLen = (value.alt || '').length
@@ -179,7 +198,7 @@ export function MediaField({ value, onChange, label, path }: { value: Media; onC
           </p>
           {value.type === 'video' ? (
             <>
-              <UploadSlot main kind="video" path={path} label="Video" accept={VIDEO_ACCEPT} value={value.src} onChange={(src) => set({ src })} onPrepared={onMainPrepared} />
+              <UploadSlot main kind="video" path={path} label="Video" accept={VIDEO_ACCEPT} value={value.src} onChange={(src) => set({ src })} onPrepared={onMainPrepared} onPickMedia={onMainPicked} />
               <UploadSlot kind="image" path={path} label="Poster image (made for you, shows instantly)" accept={IMAGE_ACCEPT} value={value.poster} onChange={(poster) => set({ poster })} />
               <UploadSlot kind="video" path={path} label="Phone version (made for you; or drop a portrait cut)" optional accept={VIDEO_ACCEPT} value={value.srcMobile} onChange={(srcMobile) => set({ srcMobile })} />
               <UploadSlot kind="video" path={path} label="WebM version" optional accept="video/webm" value={value.srcWebm} onChange={(srcWebm) => set({ srcWebm })} />
@@ -187,7 +206,7 @@ export function MediaField({ value, onChange, label, path }: { value: Media; onC
             </>
           ) : (
             <>
-              <UploadSlot main={!isLogo} kind="image" path={path} label="Photo" accept={IMAGE_ACCEPT} value={value.src} onChange={(src) => set({ src })} onPrepared={onMainPrepared} />
+              <UploadSlot main={!isLogo} kind="image" path={path} label="Photo" accept={IMAGE_ACCEPT} value={value.src} onChange={(src) => set({ src })} onPrepared={onMainPrepared} onPickMedia={isLogo ? undefined : onMainPicked} />
               {!isLogo && <UploadSlot kind="image" path={path} label="Phone version (made for you)" optional accept={IMAGE_ACCEPT} value={value.srcMobile} onChange={(srcMobile) => set({ srcMobile })} />}
             </>
           )}
@@ -237,9 +256,11 @@ export function MediaField({ value, onChange, label, path }: { value: Media; onC
   )
 }
 
-export function MediaPicker({ kind, onPick, onClose }: { kind?: 'image' | 'video'; onPick: (url: string) => void; onClose: () => void }) {
+export function MediaPicker({ kind, onPick, onClose }: { kind?: 'image' | 'video'; onPick: (url: string, media?: Media) => void; onClose: () => void }) {
   const [items, setItems] = useState<MediaItem[] | null>(null)
   const [err, setErr] = useState('')
+  const [source, setSource] = useState<'site' | 'uploads'>('site')
+  const siteMedia = useSiteMedia()
   useEffect(() => {
     api
       .media()
@@ -249,33 +270,61 @@ export function MediaPicker({ kind, onPick, onClose }: { kind?: 'image' | 'video
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
-  const list = (items || []).filter((i) => !kind || i.contentType.startsWith(kind))
+  const uploads = (items || []).filter((i) => !kind || i.contentType.startsWith(kind))
+  const onSite = libraryEntries(siteMedia, BUILT_IN_MEDIA).filter((e) => !kind || e.media.type === kind)
+  const thumb = (url: string, video: boolean, poster?: string) =>
+    video ? <video src={url} poster={poster} muted preload="metadata" className="h-full w-full object-cover" /> : <img src={url} alt="" loading="lazy" className="h-full w-full object-cover" />
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
       <div className="max-h-[85vh] w-full max-w-4xl overflow-auto rounded-2xl border border-white/10 bg-[#0d111c] p-5" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Media library">
-        <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-semibold">Choose from your uploads</h3>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex overflow-hidden rounded-lg border border-white/15 text-xs">
+            {(
+              [
+                ['site', `On the site now (${onSite.length})`],
+                ['uploads', `Your uploads${items ? ` (${uploads.length})` : ''}`],
+              ] as const
+            ).map(([k, l]) => (
+              <button key={k} type="button" onClick={() => setSource(k)} className={`px-3 py-1.5 ${source === k ? 'bg-white text-black' : 'text-white/70 hover:bg-white/10'}`}>
+                {l}
+              </button>
+            ))}
+          </div>
           <button type="button" className="adm-btn-sm" onClick={onClose}>
             Close
           </button>
         </div>
-        {err && <p className="text-sm text-red-300">{err}</p>}
-        {!items && !err && <p className="text-sm text-white/60">Loading…</p>}
-        {items && list.length === 0 && <p className="text-sm text-white/60">No {kind ? `${kind}s` : 'files'} uploaded yet.</p>}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-          {list.map((i) => (
-            <button key={i.key} type="button" onClick={() => onPick(i.url)} className="group overflow-hidden rounded-lg border border-white/10 text-left hover:border-sky-400">
-              <div className="aspect-video bg-black">
-                {i.contentType.startsWith('video') ? (
-                  <video src={i.url} muted preload="metadata" className="h-full w-full object-cover" />
-                ) : (
-                  <img src={i.url} alt="" loading="lazy" className="h-full w-full object-cover" />
-                )}
-              </div>
-              <p className="truncate px-2 py-1 text-[11px] text-white/60">{i.key.split('/').pop()}</p>
-            </button>
-          ))}
-        </div>
+        {source === 'site' ? (
+          <>
+            {onSite.length === 0 && <p className="text-sm text-white/60">No {kind ? `${kind}s` : 'files'} on the site yet.</p>}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+              {onSite.map((e) => (
+                <button key={e.media.src} type="button" onClick={() => onPick(e.media.src, e.media)} className="group overflow-hidden rounded-lg border border-white/10 text-left hover:border-sky-400">
+                  <div className="aspect-video bg-black">{thumb(e.media.src, e.media.type === 'video', e.media.poster)}</div>
+                  <p className="truncate px-2 pt-1 text-[11px] text-white/80">{fileName(e.media.src)}</p>
+                  <p className="truncate px-2 pb-1 text-[10px] text-white/45" title={e.usedIn.join('\n') || e.where}>
+                    {e.usedIn[0] ?? e.where}
+                    {e.usedIn.length > 1 ? ` +${e.usedIn.length - 1}` : ''}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            {err && <p className="text-sm text-red-300">{err}</p>}
+            {!items && !err && <p className="text-sm text-white/60">Loading…</p>}
+            {items && uploads.length === 0 && <p className="text-sm text-white/60">No {kind ? `${kind}s` : 'files'} uploaded yet.</p>}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+              {uploads.map((i) => (
+                <button key={i.key} type="button" onClick={() => onPick(i.url)} className="group overflow-hidden rounded-lg border border-white/10 text-left hover:border-sky-400">
+                  <div className="aspect-video bg-black">{thumb(i.url, i.contentType.startsWith('video'))}</div>
+                  <p className="truncate px-2 py-1 text-[11px] text-white/60">{i.key.split('/').pop()}</p>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </div>
   )
