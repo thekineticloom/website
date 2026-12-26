@@ -4,7 +4,7 @@ import { AnimatePresence } from 'motion/react'
 import { useContent } from '../../content/ContentProvider'
 import { Logo } from '../ui/Logo'
 import { useHideOnScroll } from '../../lib/scroll'
-import { MENU_LINKS } from './menuLinks'
+import { menuLinks } from './menuLinks'
 import { MenuButton } from './MenuButton'
 import { SiteMenu } from './SiteMenu'
 import { DesktopNav } from './DesktopNav'
@@ -14,7 +14,8 @@ import { DesktopNav } from './DesktopNav'
  * Hides while scrolling down and comes back on scroll up, so page text never runs under the logo.
  */
 export function Header() {
-  const { site } = useContent()
+  const content = useContent()
+  const { site } = content
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const menuId = useId()
@@ -24,7 +25,7 @@ export function Header() {
   const tucked = useHideOnScroll()
 
   // Close on route change
-  useEffect(() => setOpen(false), [location.pathname])
+  useEffect(() => setOpen(false), [location.pathname, location.hash])
 
   // Esc to close, click/tap outside to close, focus first link on open
   useEffect(() => {
@@ -70,7 +71,7 @@ export function Header() {
               <SiteMenu
                 ref={panelRef}
                 menuId={menuId}
-                links={MENU_LINKS}
+                links={menuLinks(content)}
                 site={site}
               />
             )}
@@ -79,7 +80,7 @@ export function Header() {
 
         <Link to="/" className="flex min-h-11 items-center gap-3 drop-shadow-[0_1px_6px_rgb(0_0_0/0.6)]" aria-label={`${site.name} home`}>
           <Logo className="h-8 w-auto md:h-10 [--logo-accent:currentColor] day:[--logo-accent:var(--color-cream)]" />
-          <span className="hidden text-sm font-semibold lg:inline">{site.tagline}</span>
+          <span className="hidden text-sm font-semibold whitespace-nowrap xl:inline">{site.tagline}</span>
         </Link>
 
         <DesktopNav />

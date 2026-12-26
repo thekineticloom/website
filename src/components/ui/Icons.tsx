@@ -55,6 +55,13 @@ export const Instagram = ({ className = 'h-5 w-5' }: P) => (
   </svg>
 )
 
+export const WhatsApp = ({ className = 'h-5 w-5' }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true">
+    <path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z" />
+    <path d="M9 8.2c-.9.9-.5 2.7 1.3 4.5s3.7 2.3 4.6 1.3l.4-.7-1.9-1.2-.9.7c-.8-.3-1.7-1.2-2-2l.7-.9-1.2-1.9z" />
+  </svg>
+)
+
 const processPaths: Record<ProcessIcon, React.ReactNode> = {
   spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18" />,
   compass: (

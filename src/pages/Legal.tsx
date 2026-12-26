@@ -5,7 +5,7 @@ import { MediaSection } from '../components/backgrounds/MediaSection'
 import { DisplayTitle } from '../components/ui/DisplayTitle'
 import { useSeo } from '../lib/seo'
 
-const UPDATED = '8 December 2026'
+const UPDATED = '27 December 2026'
 
 function Shell({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   const { contact } = useContent()
@@ -39,12 +39,12 @@ export function Privacy() {
       <H>What we collect</H>
       <p>When you fill in our contact form we receive:</p>
       <Ul>
-        <li>your first and last name, email address and, if you add it, your phone number</li>
+        <li>your first name, email address and, if you add them, your last name and phone number</li>
         <li>your message</li>
         <li>the page you sent it from and the country your connection came from</li>
       </Ul>
       <p>
-        We don&apos;t use advertising or tracking cookies, and we don&apos;t run analytics that follow you around the web. To protect the form from spam,
+        We don&apos;t use advertising or tracking cookies, and we don&apos;t run analytics that follow you around the web. Cloudflare Web Analytics counts page visits and loading speed for us without cookies. To protect the form from spam,
         our server briefly keeps a scrambled (one-way coded) version of your internet address. It can&apos;t be turned back into your address and is deleted automatically after a short time.
       </p>
 

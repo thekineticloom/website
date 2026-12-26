@@ -39,6 +39,8 @@ export interface SiteSettings {
   ogImage: string
   email: string
   phone: string
+  /** WhatsApp number with country code, e.g. +91 98765 43210. Empty = WhatsApp buttons become "Contact us". */
+  whatsapp: string
   instagramHandle: string
   instagramUrl: string
   /** Optional: free Web3Forms access key so contact-form messages are also emailed to you. */
@@ -51,6 +53,7 @@ export interface HeroContent {
   eyebrow: string
   titleTop: string
   titleMain: string
+  /** The headline: who the studio helps. This is the page's h1. */
   subtitle: string
   primaryCta: Link
   secondaryCta: Link
@@ -90,6 +93,8 @@ export interface ServiceSlide {
   kicker: string
   body: string
   bullets: string[]
+  /** Optional small line under the bullet points. */
+  note?: string
   media: Media
 }
 
@@ -110,7 +115,20 @@ export interface WorkContent {
   button: Link
 }
 
-/** The gallery: looping snippets shown on /gallery, and the first few on the home Gallery block. */
+/** One piece in the gallery: a silent preview loop on the tile, and (optionally) the full film with sound. */
+export interface GalleryPiece {
+  title: string
+  category: '' | 'Fitness' | 'Sports' | 'Automotive' | 'Other'
+  /** Concept work always carries a visible label. */
+  kind: '' | 'Client work' | 'Concept work'
+  /** One line on what was made. */
+  summary: string
+  /** Full film with sound (MP4). Empty = the tile is a preview and does not open. */
+  film: string
+  preview: Media
+}
+
+/** The gallery: pieces shown on /gallery; the first looping ones also run in the home Gallery block. */
 export interface GalleryContent {
   kicker: string
   heading: string
@@ -121,8 +139,8 @@ export interface GalleryContent {
   homeLabel: string
   /** Button on the home Gallery block. */
   homeButton: Link
-  /** Short silent looping clips (portrait 9:16 works best). Add as many as you like. */
-  clips: Media[]
+  /** Portrait 9:16 works best. Add as many as you like. */
+  clips: GalleryPiece[]
   /** Bottom of the gallery page: line + buttons. */
   moreHeading: string
   moreBody: string
@@ -130,16 +148,39 @@ export interface GalleryContent {
   moreSecondary: Link
 }
 
-export interface ClientLogo {
-  name: string
-  /** Logo on a transparent background (PNG or WebP), no border needed. */
-  logo: Media
+export interface CaseStudy {
+  /** The type of business, never its name, e.g. "A gym in Bengaluru". */
+  business: string
+  problem: string
+  made: string
+  /** Needs a number, e.g. "3x more profile visits". */
+  result: string
+  /** The time the result covers, e.g. "in 60 days". */
+  period: string
+  /** Full film with sound (MP4). Optional. */
+  film: string
+  photo: Media
 }
 
-/** Home "Our clients": a looping band of logos separated by dots. */
-export interface ClientsContent {
+/** Hidden, with its heading and menu link, until one case study is complete. */
+export interface CaseStudiesContent {
   heading: string
-  logos: ClientLogo[]
+  items: CaseStudy[]
+}
+
+export interface Package {
+  name: string
+  /** Who it suits. */
+  suits: string
+  includes: string[]
+  button: Link
+}
+
+/** Hidden, with its heading and menu link, until one package is complete. Prices are never published. */
+export interface PackagesContent {
+  heading: string
+  intro: string
+  items: Package[]
 }
 
 export type ProcessIcon = 'spark' | 'compass' | 'camera' | 'sliders' | 'rocket' | 'chat' | 'film' | 'check'
@@ -162,7 +203,7 @@ export interface ProcessContent {
 
 export interface Testimonial {
   quote: string
-  name: string
+  /** Role only, e.g. "Gym owner, Bengaluru". Names are never shown. */
   role: string
   photo: Media
 }
@@ -207,7 +248,8 @@ export interface SiteContent {
   services: ServicesContent
   work: WorkContent
   gallery: GalleryContent
-  clients: ClientsContent
+  caseStudies: CaseStudiesContent
+  packages: PackagesContent
   process: ProcessContent
   testimonials: TestimonialsContent
   cta: CtaContent

@@ -18,7 +18,6 @@ const PLACES: Record<string, string> = {
   services: 'Video and photo production',
   work: 'Recent work',
   gallery: 'Gallery clip',
-  clients: 'Client logo',
   process: 'Video production process',
   testimonials: 'Client',
   cta: 'On set',
@@ -48,7 +47,6 @@ export function placeName(path: Path) {
 
 /** Default description for a picture at this place on the site, using the file name when it means something. */
 export function autoAlt(path: Path, fileName?: string) {
-  if (path[0] === 'clients') return '' // logo descriptions come from the client name (see fillMissingAlts)
   const fromName = fileName ? wordsFromFileName(fileName) : ''
   const what = fromName || placeName(path)
   return `${what} by ${BRAND}, ${PLACE}`
@@ -69,11 +67,11 @@ const isMedia = (v: unknown): v is Media => !!v && typeof v === 'object' && 'typ
 /** Walks all content and gives every picture/video that has none a sensible description. Returns the new content and how many were filled. */
 export function fillMissingAlts(c: SiteContent): { content: SiteContent; filled: number } {
   let filled = 0
-  const walk = (v: unknown, path: Path, parent?: Record<string, unknown>): unknown => {
+  const walk = (v: unknown, path: Path): unknown => {
     if (isMedia(v)) {
       if (v.src && !(v.alt || '').trim()) {
         filled++
-        const name = path[0] === 'clients' && typeof parent?.name === 'string' ? `${parent.name} logo, a client of ${BRAND}` : autoAlt(path, v.src.split('/').pop())
+        const name = autoAlt(path, v.src.split('/').pop())
         return { ...v, alt: name }
       }
       return v
@@ -81,7 +79,7 @@ export function fillMissingAlts(c: SiteContent): { content: SiteContent; filled:
     if (Array.isArray(v)) return v.map((x, i) => walk(x, [...path, i]))
     if (v && typeof v === 'object') {
       const o = v as Record<string, unknown>
-      return Object.fromEntries(Object.entries(o).map(([k, x]) => [k, walk(x, [...path, k], o)]))
+      return Object.fromEntries(Object.entries(o).map(([k, x]) => [k, walk(x, [...path, k])]))
     }
     return v
   }

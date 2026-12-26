@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Media } from '../content/types'
 import { siteConfig } from '../config/site.config'
 import { PROCESS_ICONS, ProcessGlyph } from '../components/ui/Icons'
+import { FilmField } from './FilmField'
 import { MediaField } from './MediaField'
 import { HINTS, isLongText, labelFor } from './labels'
 import { clone, getAt, type Path } from './path'
@@ -9,7 +10,7 @@ import { clone, getAt, type Path } from './path'
 const isMedia = (v: unknown): v is Media => !!v && typeof v === 'object' && 'type' in v && 'src' in v
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 
-const ROUTES = ['/', '/about', '/what-we-do', '/gallery', '/process', '/contact', '/contact#form']
+const ROUTES = ['/', '/about', '/what-we-do', '/gallery', '/process', '/contact', '/contact#form', 'whatsapp']
 
 interface Props {
   value: unknown
@@ -20,15 +21,30 @@ interface Props {
 function itemTitle(v: unknown, i: number) {
   if (typeof v === 'string') return v.slice(0, 60) || `#${i + 1}`
   if (isObj(v)) {
-    const t = v.title || v.label || v.name || v.value || (typeof v.quote === 'string' ? v.quote.slice(0, 50) + '…' : '') || (typeof v.alt === 'string' ? v.alt.slice(0, 50) : '')
+    const t = v.title || v.business || v.label || v.name || v.value || (typeof v.quote === 'string' ? v.quote.slice(0, 50) + '…' : '') || (typeof v.alt === 'string' ? v.alt.slice(0, 50) : '')
     if (t) return `${i + 1}. ${String(t)}`
   }
   return `Item ${i + 1}`
 }
 
-/** Template for a new list item: the first default item at the same place, else a copy of the last one. */
+const NO_PHOTO: Media = { type: 'image', src: '', alt: '' }
+/** Blank new items for lists that have no default items to copy (or whose defaults should not be copied). */
+const NEW_ITEMS: Record<string, unknown> = {
+  'gallery.clips': { title: '', category: '', kind: '', summary: '', film: '', preview: { type: 'video', src: '', alt: '' } },
+  'caseStudies.items': { business: '', problem: '', made: '', result: '', period: '', film: '', photo: NO_PHOTO },
+  'packages.items': { name: '', suits: '', includes: [''], button: { label: 'WhatsApp us', href: 'whatsapp' } },
+  'testimonials.items': { quote: '', role: '', photo: NO_PHOTO },
+}
+const CHOICES: Record<string, string[]> = {
+  category: ['', 'Fitness', 'Sports', 'Automotive', 'Other'],
+  kind: ['', 'Client work', 'Concept work'],
+}
+
+/** Template for a new list item: a blank one if listed above, else the first default item at the same place, else a copy of the last one. */
 function newItemFor(path: Path, list: unknown[]) {
   const generic = path.map((p) => (typeof p === 'number' ? 0 : p))
+  const blank = NEW_ITEMS[path.join('.')]
+  if (blank) return clone(blank)
   const fromDefaults = getAt(siteConfig, [...generic, 0])
   const base = fromDefaults !== undefined ? fromDefaults : list[list.length - 1]
   const item = clone(base ?? '')
@@ -37,7 +53,6 @@ function newItemFor(path: Path, list: unknown[]) {
     if (typeof item.id === 'string') item.id = `${item.id}-${suffix}`
     if (typeof item.slug === 'string') item.slug = `${item.slug}-${suffix}`
     if (typeof item.title === 'string') item.title = `New ${String(item.title)}`
-    if (path[path.length - 1] === 'logos' && typeof item.name === 'string') item.name = 'New client'
   }
   return item
 }
@@ -104,6 +119,22 @@ export function FieldEditor({ value, path, onChange }: Props) {
   }
 
   const str = String(value ?? '')
+  if (key === 'film') return <FilmField label={label} value={str} onChange={(v) => onChange(path, v)} />
+
+  if (typeof key === 'string' && CHOICES[key]) {
+    return (
+      <Field id={id} label={label} hint={hint}>
+        <select id={id} className="adm-input" value={str} onChange={(e) => onChange(path, e.target.value)}>
+          {CHOICES[key].map((c) => (
+            <option key={c} value={c}>
+              {c || 'Not set'}
+            </option>
+          ))}
+        </select>
+      </Field>
+    )
+  }
+
   if (isLongText(path)) {
     return (
       <Field id={id} label={label} hint={hint}>

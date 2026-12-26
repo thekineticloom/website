@@ -9,12 +9,13 @@ export const LABELS: Record<string, string> = {
   services: 'What We Do page (carousel)',
   work: 'Home — “What we’ve done”',
   gallery: 'Gallery (page + home block)',
-  clients: 'Home — “Our clients” logo band',
+  caseStudies: 'Case studies (hidden until one is complete)',
+  packages: 'Packages (hidden until one is complete)',
   process: 'Our Process page',
   testimonials: 'Client reviews',
   cta: '“Ready to work with us?” band',
   contact: 'Contact page',
-  footer: 'Footer (“Lets Work Together”)',
+  footer: 'Footer (“Let’s Work Together”)',
 
   titleTop: 'Small title line',
   titleMain: 'Big title',
@@ -31,9 +32,20 @@ export const LABELS: Record<string, string> = {
   instagramUrl: 'Instagram link',
   slideSeconds: 'Seconds per slide',
   cover: 'Cover (card) media',
-  clips: 'Clips (short silent loops; add as many as you like)',
-  logos: 'Logos (add one to put it in the band)',
-  logo: 'Logo image (transparent PNG or WebP)',
+  subtitle: 'Headline (who you help)',
+  whatsapp: 'WhatsApp number (with country code)',
+  clips: 'Pieces (add as many as you like)',
+  preview: 'Preview (silent loop or photo)',
+  film: 'Full film, with sound',
+  kind: 'Type',
+  summary: 'Short description',
+  note: 'Small note (optional)',
+  business: 'Type of business (no name)',
+  made: 'What we made',
+  result: 'Result (needs a number)',
+  period: 'Over what time',
+  suits: 'Who it suits',
+  includes: 'What is included',
   homeLabel: 'Home block label',
   homeButton: 'Home block button',
   moreHeading: 'Bottom heading',
@@ -59,8 +71,16 @@ export const LABELS: Record<string, string> = {
 }
 
 export const HINTS: Record<string, string> = {
-  clips: 'Upload a short (2–5 s) silent loop for each clip. For phones, add a lighter “Phone version”. The first 4 also run in the Gallery block on the home page (first 2 on phones).',
-  logos: 'Each logo runs in the band on the home page, separated by dots. Use a transparent PNG or WebP with no border.',
+  clips: 'Each piece needs a preview: a short (2–5 s) silent loop or a photo. Add the full film and the tile opens a player. The first 4 loops also run on the home page (first 2 on phones). Do not use client names.',
+  whatsapp: 'For example +91 98765 43210. While this is empty, WhatsApp buttons say “Contact us” and open the contact page.',
+  href: 'Type whatsapp to make this a WhatsApp button.',
+  primaryCta: 'Clear the label to hide this button.',
+  secondaryCta: 'Clear the label to hide this button.',
+  business: 'For example “A gym in Bengaluru”. Never the client’s name.',
+  result: 'For example “3x more profile visits”. Only real numbers.',
+  period: 'For example “in 60 days”.',
+  role: 'For example “Gym owner, Bengaluru”. Names are not shown.',
+  suits: 'Do not add prices anywhere in packages.',
   web3formsKey: 'Free at web3forms.com: enter your email, paste the key here. Messages are always saved in Inbox either way.',
   url: 'Your real domain, e.g. https://thekineticloom.com — used for Google and social previews.',
   clientPortalUrl: 'Leave empty until the client portal exists. When filled in, a “Client login” button shows in the footer.',
@@ -70,7 +90,7 @@ export const HINTS: Record<string, string> = {
 }
 
 /** Long-form text gets a multi-line box. */
-const LONG = new Set(['body', 'intro', 'summary', 'task', 'solution', 'result', 'quote', 'description', 'subtitle', 'paragraphs', 'message', 'blurb', 'tagline', 'successMessage', 'moreBody'])
+const LONG = new Set(['body', 'intro', 'summary', 'task', 'solution', 'result', 'quote', 'description', 'subtitle', 'paragraphs', 'message', 'blurb', 'tagline', 'successMessage', 'moreBody', 'problem', 'made'])
 
 export const isLongText = (path: Path) => {
   const lastKey = [...path].reverse().find((p) => typeof p === 'string')
@@ -91,6 +111,7 @@ export function previewPathFor(path: Path): string {
     case 'about':
       return '/about'
     case 'services':
+    case 'packages':
       return '/what-we-do'
     case 'gallery':
       return '/gallery'

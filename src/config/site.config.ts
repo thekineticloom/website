@@ -1,5 +1,5 @@
 import type { SiteContent } from '../content/types'
-import { clientLogos, ctaPhotos, galleryClips, media } from '../data/media'
+import { ctaPhotos, galleryClips, media } from '../data/media'
 
 /**
  * DEFAULT SITE CONTENT — all text, links, email and media references in one place.
@@ -13,11 +13,12 @@ export const siteConfig: SiteContent = {
     name: 'The Kinetic Loom',
     tagline: 'Video Production Agency',
     description:
-      'The Kinetic Loom is a Bengaluru video production agency crafting cinematic videography, photography and scroll-stopping carousels for brands of every size, from first launch to established names.',
+      'The Kinetic Loom is a Bengaluru video production studio making films, reels, photos and carousels for fitness, sports and automotive brands, with posting and marketing support.',
     url: 'https://thekineticloom.com',
-    ogImage: '/media/posters/hero.jpg',
+    ogImage: '/media/posters/share.jpg',
     email: 'thekineticloom@gmail.com',
-    phone: '+91 12345 67890',
+    phone: '',
+    whatsapp: '',
     instagramHandle: '@thekineticloom',
     instagramUrl: 'https://www.instagram.com/thekineticloom/',
     web3formsKey: '',
@@ -28,21 +29,21 @@ export const siteConfig: SiteContent = {
     eyebrow: 'Video Production Agency',
     titleTop: 'The',
     titleMain: 'Kinetic Loom',
-    subtitle: 'We weave motion, light and story into content that moves people — and moves your numbers.',
-    primaryCta: { label: 'Contact Us', href: '/contact' },
-    secondaryCta: { label: 'Our Work', href: '/gallery' },
+    subtitle: 'Films and reels for fitness, sports and automotive brands.',
+    primaryCta: { label: 'See our work', href: '/gallery' },
+    secondaryCta: { label: 'WhatsApp us', href: 'whatsapp' },
     background: media.heroVideo,
   },
 
   home: {
     pathwaysHeading: 'Explore the loom.',
-    background: media.playVideo,
+    background: media.pitchVideo,
     pathways: [
-      { title: 'About Us', blurb: 'Who we are and why we shoot.', href: '/about', media: media.fitnessBack },
-      { title: 'What We Do', blurb: 'Videography, photography, carousels.', href: '/what-we-do', media: media.tripod },
+      { title: 'About Us', blurb: 'Who we are and why we shoot.', href: '/about', media: media.pitchHeader },
+      { title: 'What We Do', blurb: 'Film, photos, carousels, posting and marketing.', href: '/what-we-do', media: media.tripod },
       { title: 'Gallery', blurb: 'Snippets from our recent shoots.', href: '/gallery', media: media.motorsport },
       { title: 'Our Process', blurb: 'From first idea to final cut.', href: '/process', media: media.foam },
-      { title: 'Contact', blurb: "Let's make something that moves.", href: '/contact', media: media.fitnessPose },
+      { title: 'Contact', blurb: "Let's make something that moves.", href: '/contact', media: media.motorsport },
     ],
   },
 
@@ -54,18 +55,14 @@ export const siteConfig: SiteContent = {
       'From sweat-soaked gym floors to idling engines and the quiet craft of local businesses, we show up with cinema-grade kit and a social-first mindset — so the content looks premium and performs where your audience actually scrolls.',
       'Every project is built with you, not just for you: clear plans, honest timelines and edits you are proud to post.',
     ],
-    stats: [
-      { value: '3', label: 'Crafts under one roof' },
-      { value: '4K', label: 'Cinema-grade capture' },
-      { value: '48h', label: 'Fast-turn social edits' },
-    ],
-    background: media.aboutVideo,
+    stats: [],
+    background: media.pitchVideo,
   },
 
   services: {
     kicker: 'Our services',
     heading: 'What we do.',
-    intro: 'Three crafts, one loom. Pick one or weave them together into a full content system.',
+    intro: 'Film, photos, carousels, posting and marketing. Choose one, or let us handle it all.',
     background: media.servicesVideo,
     slideSeconds: 6,
     slides: [
@@ -75,7 +72,7 @@ export const siteConfig: SiteContent = {
         kicker: '01 — Motion',
         body: 'Brand films, reels, ads and event coverage shot with cinematic intent and cut for the platform they live on. Sound design, colour grade and captions included.',
         bullets: ['Brand & promo films', 'Instagram Reels & YouTube Shorts', 'Event & race-day coverage', 'Colour grading & sound design'],
-        media: media.gymFrame,
+        media: media.coachClip,
       },
       {
         id: 'photography',
@@ -90,8 +87,25 @@ export const siteConfig: SiteContent = {
         title: 'Carousels',
         kicker: '03 — Content systems',
         body: 'Swipe-worthy carousels and post templates that teach, sell and build trust — designed around your voice so you can keep posting consistently.',
-        bullets: ['Educational carousels', 'Brand templates', 'Monthly content calendars', 'Copywriting & hooks'],
+        bullets: ['Educational carousels', 'Brand templates', 'Copywriting & hooks'],
         media: media.foam,
+      },
+      {
+        id: 'content-management',
+        title: 'Content management and posting',
+        kicker: '04 — Management',
+        body: 'We plan your month, write the captions and post for you, so your page stays active while you run the business.',
+        bullets: ['Monthly content plan', 'Captions and hooks', 'Scheduling and posting'],
+        media: media.scooterClip,
+      },
+      {
+        id: 'marketing-strategy',
+        title: 'Marketing strategy',
+        kicker: '05 — Strategy',
+        body: 'Get clear on who you want to reach and what to say to them, with a marketing consultant who has 10+ years of experience.',
+        bullets: ['Audience and positioning', 'Campaign planning', 'Content direction'],
+        note: 'Available on request, quoted separately.',
+        media: media.pitchHeader,
       },
     ],
   },
@@ -107,19 +121,14 @@ export const siteConfig: SiteContent = {
     kicker: 'Gallery',
     heading: 'Moments in motion.',
     intro: 'A few short snippets from recent shoots. Every brand gets its own look, so expect a little of everything.',
-    background: media.playVideo,
+    background: media.pitchVideo,
     homeLabel: 'Gallery',
     homeButton: { label: 'View gallery', href: '/gallery' },
     clips: galleryClips,
-    moreHeading: 'Want to see more?',
-    moreBody: 'Our latest work goes up on Instagram first. Follow along, or tell us about your project and we will plan something together.',
-    morePrimary: { label: 'See more on Instagram', href: 'https://www.instagram.com/thekineticloom/' },
+    moreHeading: 'Have a project in mind?',
+    moreBody: 'Tell us about your brand and what you want to film.',
+    morePrimary: { label: 'WhatsApp us', href: 'whatsapp' },
     moreSecondary: { label: 'Fill our form', href: '/contact#form' },
-  },
-
-  clients: {
-    heading: 'Our clients',
-    logos: clientLogos,
   },
 
   process: {
@@ -167,28 +176,26 @@ export const siteConfig: SiteContent = {
     ],
   },
 
+  caseStudies: {
+    heading: 'Case studies',
+    items: [],
+  },
+
+  packages: {
+    heading: 'Packages',
+    intro: 'Pick a starting point. We will shape it around your brand.',
+    items: [],
+  },
+
   testimonials: {
     heading: 'Client reviews',
-    background: media.fitnessPose,
-    items: [
-      {
-        quote: 'They understood the vibe instantly. The reel got more reach in a week than our page did in a month.',
-        name: 'Client name',
-        role: 'Gym owner',
-        photo: media.fitnessBack,
-      },
-      {
-        quote: 'Professional, fast and genuinely creative. Our menu photos finally look like the food tastes.',
-        name: 'Client name',
-        role: 'Café founder',
-        photo: media.foam,
-      },
-    ],
+    background: media.motorsport,
+    items: [],
   },
 
   cta: {
     heading: 'Ready to work with us?',
-    body: 'Tell us what you are building. We usually reply within 48 hours with ideas, a plan and an honest quote.',
+    body: 'Tell us what you are building. We reply within two working days with ideas, a plan and an honest quote.',
     primary: { label: 'Fill our form', href: '/contact#form' },
     secondary: { label: 'See Our Work', href: '/gallery' },
     background: media.tripod,
@@ -202,13 +209,13 @@ export const siteConfig: SiteContent = {
     body: 'Share a few details and we will reply within two working days.',
     afterForm: 'Prefer email? Tap an icon below to send us an email or reach us on Instagram.',
     background: media.contactVideo,
-    submitLabel: 'Submit',
+    submitLabel: 'Send enquiry',
     successMessage: 'Thank you! Your message is on its way — we will be in touch soon.',
   },
 
   footer: {
-    heading: 'Lets Work Together',
+    heading: 'Let’s Work Together',
     copyright: 'The Kinetic Loom. All rights reserved.',
-    background: media.fitnessBack,
+    background: media.motorsport,
   },
 }

@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
 import { useContent } from '../../content/ContentProvider'
 import { Reveal } from '../../components/motion/Reveal'
-import { Instagram, Mail } from '../../components/ui/Icons'
-import { safeHref } from '../../lib/links'
+import { Instagram, Mail, WhatsApp } from '../../components/ui/Icons'
+import { safeHref, whatsappUrl } from '../../lib/links'
 
-/** Site footer on every page: "Reach us at" email + Instagram, giant TKL monogram, copyright + Privacy Policy. */
+/** Site footer on every page: "Reach us at" WhatsApp (once set) + email + Instagram, giant TKL monogram, copyright + Privacy Policy. */
 export function Footer() {
   const { footer, site } = useContent()
   return (
@@ -32,6 +32,15 @@ export function Footer() {
         <Reveal delay={0.1} className="mt-10 md:mt-16">
           <p className="label-wide text-white/80">Reach us at</p>
           <ul className="mt-6 grid gap-4 text-lg md:text-2xl">
+            {whatsappUrl(site.whatsapp) && (
+              <li>
+                <a href={whatsappUrl(site.whatsapp)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-3 hover:opacity-80">
+                  <WhatsApp className="h-6 w-6 shrink-0 md:h-7 md:w-7" />
+                  <span aria-hidden="true">-</span>
+                  <span>WhatsApp us</span>
+                </a>
+              </li>
+            )}
             <li>
               <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center gap-3 break-all hover:opacity-80">
                 <Mail className="h-6 w-6 shrink-0 md:h-7 md:w-7" />

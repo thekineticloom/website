@@ -41,59 +41,12 @@
     linear-gradient(to right, rgb(var(--scrim-rgb) / 0.35), transparent 60%);
 }
 
-/* Home "Our clients": logos separated by dots, running on a loop. No borders, frames or lines. */
-.logo-band {
-  position: relative;
+/* Film player (native <dialog>): dark backdrop, and no page scroll behind it */
+.film-dialog::backdrop {
+  background: rgb(3 5 14 / 0.92);
+}
+html:has(.film-dialog[open]) {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-.logo-track {
-  display: flex;
-  width: max-content;
-  animation: logo-run 30s linear infinite;
-}
-.logo-band:hover .logo-track {
-  animation-play-state: paused;
-}
-.logo-run {
-  display: flex;
-  align-items: center;
-}
-.logo-img {
-  /* tall enough for round/square logos; wide wordmarks are capped by max-width so all look balanced */
-  height: 3.25rem;
-  width: auto;
-  max-width: 8.5rem;
-  object-fit: contain;
-  user-select: none;
-}
-.logo-dot {
-  width: 0.375rem;
-  height: 0.375rem;
-  margin-inline: 2rem;
-  border-radius: 9999px;
-  background: currentColor;
-  opacity: 0.7;
-}
-@media (min-width: 768px) {
-  .logo-img {
-    height: 4.5rem;
-    max-width: 11.5rem;
-  }
-  .logo-dot {
-    margin-inline: 3.5rem;
-  }
-}
-@keyframes logo-run {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .logo-track {
-    animation: none;
-  }
 }
 
 /* Media guard (see src/lib/mediaGuard.ts): a clear layer over photos and videos so right-click and

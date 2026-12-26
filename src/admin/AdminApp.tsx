@@ -16,7 +16,7 @@ import { SiteMediaContext, collectSiteMedia, fileName, libraryEntries, type Site
 
 const DRAFT_KEY = 'tkl-admin-draft-v1'
 type Tab = keyof SiteContent | 'media' | 'inbox' | 'history'
-const SECTIONS: (keyof SiteContent)[] = ['site', 'hero', 'home', 'about', 'services', 'work', 'gallery', 'clients', 'process', 'testimonials', 'cta', 'contact', 'footer']
+const SECTIONS: (keyof SiteContent)[] = ['site', 'hero', 'home', 'about', 'services', 'work', 'gallery', 'caseStudies', 'packages', 'process', 'testimonials', 'cta', 'contact', 'footer']
 
 export default function AdminApp() {
   const [auth, setAuth] = useState<'checking' | 'in' | 'out' | 'offline'>('checking')
@@ -93,10 +93,7 @@ function validate(c: SiteContent): string[] {
   const errs: string[] = []
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.site.email)) errs.push('The contact email address does not look valid.')
   c.gallery.clips.forEach((m, i) => {
-    if (!m?.src) errs.push(`Gallery clip #${i + 1} has no video or photo yet: upload one or remove it.`)
-  })
-  c.clients.logos.forEach((l, i) => {
-    if (!l?.logo?.src) errs.push(`Client logo #${i + 1}${l?.name ? ` (${l.name})` : ''} has no image yet: upload one or remove it.`)
+    if (!m?.preview?.src) errs.push(`Gallery piece #${i + 1} has no preview yet: upload one or remove it.`)
   })
   if (!c.services.slides.length) errs.push('What We Do needs at least one slide.')
   return errs

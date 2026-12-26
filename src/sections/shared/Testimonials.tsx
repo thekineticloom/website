@@ -10,8 +10,8 @@ import { Arrow } from '../../components/ui/Icons'
 /** Client reviews, rotating every 7 s. Hidden until a real review is added in /admin. */
 export function Testimonials() {
   const { testimonials } = useContent()
-  // Sample reviews (name left as "Client name") are never shown: only real reviews added in /admin appear.
-  const items = testimonials.items.filter((t) => t.quote.trim() && t.name.trim() && t.name.trim().toLowerCase() !== 'client name')
+  // Signed with a role only ("Gym owner, Bengaluru"): client names are never shown.
+  const items = testimonials.items.filter((t) => t.quote?.trim() && t.role?.trim())
   const [i, setI] = useState(0)
   useEffect(() => {
     if (items.length < 2) return
@@ -39,15 +39,17 @@ export function Testimonials() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
                 transition={{ duration: 0.5 }}
-                className="grid items-center gap-6 md:grid-cols-[14rem_1fr] md:gap-10"
+                className={`grid items-center gap-6 md:gap-10 ${cur.photo?.src ? 'md:grid-cols-[14rem_1fr]' : ''}`}
               >
-                <div className="relative aspect-[4/3] w-40 overflow-hidden rounded-xl md:w-56">
-                  <MediaView media={cur.photo} />
-                </div>
+                {cur.photo?.src && (
+                  <div className="relative aspect-[4/3] w-40 overflow-hidden rounded-xl md:w-56">
+                    <MediaView media={cur.photo} />
+                  </div>
+                )}
                 <div>
                   <blockquote className="text-xl leading-snug font-semibold md:text-2xl">“{cur.quote}”</blockquote>
                   <figcaption className="muted mt-4 text-sm">
-                    <span className="font-semibold">{cur.name}</span> · {cur.role}
+                    <span className="font-semibold">{cur.role}</span>
                   </figcaption>
                   <Link to="/gallery" className="mt-5 inline-flex min-h-11 items-center gap-2 text-lg font-semibold">
                     View Our Work <Arrow />

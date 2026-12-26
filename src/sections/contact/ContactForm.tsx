@@ -30,7 +30,7 @@ export function ContactForm() {
     e.preventDefault()
     const errs = validate(fields)
     setErrors(errs)
-    setTouched({ firstName: true, lastName: true, email: true, message: true })
+    setTouched({ firstName: true, email: true, message: true })
     if (Object.keys(errs).length) {
       document.getElementById(`f-${Object.keys(errs)[0]}`)?.focus()
       return
@@ -66,7 +66,7 @@ export function ContactForm() {
       ) : (
         <motion.form key="form" noValidate onSubmit={onSubmit} className="grid gap-8 md:grid-cols-2" aria-label="Contact form">
           {field('firstName', 'First Name', { auto: 'given-name' })}
-          {field('lastName', 'Last Name', { auto: 'family-name' })}
+          {field('lastName', 'Last Name', { auto: 'family-name', optional: true })}
           {field('email', 'Email', { type: 'email', auto: 'email' })}
           {field('phone', 'Phone number', { type: 'tel', auto: 'tel', optional: true })}
           {field('message', 'Message', { textarea: true })}

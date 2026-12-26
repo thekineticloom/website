@@ -1,8 +1,8 @@
 import { useContent } from '../../content/ContentProvider'
-import { Instagram, Mail } from '../../components/ui/Icons'
-import { safeHref } from '../../lib/links'
+import { Instagram, Mail, WhatsApp } from '../../components/ui/Icons'
+import { safeHref, whatsappUrl } from '../../lib/links'
 
-/** Round email + Instagram buttons shown after the form. */
+/** Round email, Instagram and (once a number is set) WhatsApp buttons shown after the form. */
 export function ReachUsLinks() {
   const { site } = useContent()
   return (
@@ -25,6 +25,18 @@ export function ReachUsLinks() {
       >
         <Instagram className="h-6 w-6" />
       </a>
+      {whatsappUrl(site.whatsapp) && (
+        <a
+          href={whatsappUrl(site.whatsapp)}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex size-14 items-center justify-center rounded-full border border-white/70 transition-colors hover:bg-white hover:text-navy"
+          aria-label="WhatsApp us"
+          title="WhatsApp us"
+        >
+          <WhatsApp className="h-6 w-6" />
+        </a>
+      )}
     </div>
   )
 }

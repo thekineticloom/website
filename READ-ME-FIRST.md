@@ -65,9 +65,9 @@ This makes videos stream straight from Cloudflare's network. They stay free and 
 2. **Left:** pick a section. **Middle:** edit. **Right:** live preview (Mobile / Tablet / Desktop).
 3. **Photos and videos:** click **Change**, then **Upload** (or drag a file in). For videos, a still "poster" image is made automatically.
 4. Press **Publish**, then reload the website. Your change is live.
-5. **Lists** (slides, gallery clips, client logos, steps, reviews): **+ Add item**, ↑ ↓ to reorder, ⧉ to copy, ✕ to remove.
-   - **New gallery clip:** Gallery → Clips → + Add item → upload a short silent loop (and a lighter Phone version). The first 4 also run on the home page.
-   - **New client logo:** Home — "Our clients" logo band → Logos → + Add item → type the name and upload a transparent PNG or WebP.
+5. **Lists** (slides, gallery pieces, packages, case studies, steps, reviews): **+ Add item**, ↑ ↓ to reorder, ⧉ to copy, ✕ to remove.
+   - **New gallery piece:** Gallery → Pieces → + Add item → upload a short silent loop as the Preview. Add the full film (MP4, up to 95 MB, keeps its sound) and the tile opens a player.
+   - **WhatsApp:** Site & contact details → WhatsApp number. The WhatsApp buttons appear by themselves.
 6. **Inbox:** contact-form messages. **Versions & backup:** undo a publish (Load an old version, then Publish).
 
 ## Step 9. Optional extras

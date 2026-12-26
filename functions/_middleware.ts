@@ -59,7 +59,7 @@ function structuredData(meta: PageMeta, c: SiteContent, base: string) {
       email: c.site.email,
       address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
       areaServed: [{ '@type': 'City', name: 'Bengaluru' }, { '@type': 'Country', name: 'India' }],
-      knowsAbout: ['Video production', 'Videography', 'Photography', 'Instagram Reels', 'Social media content', 'Video editing'],
+      knowsAbout: ['Video production', 'Videography', 'Photography', 'Instagram Reels', 'Social media content', 'Video editing', 'Content management', 'Marketing strategy', 'Fitness video production', 'Sports video production', 'Automotive video production'],
       sameAs: [c.site.instagramUrl],
     })
   }

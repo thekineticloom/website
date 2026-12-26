@@ -159,7 +159,6 @@ export function MediaField({ value, onChange, label, path }: { value: Media; onC
   }
 
   const altLen = (value.alt || '').length
-  const isLogo = path[0] === 'clients'
 
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
@@ -206,8 +205,8 @@ export function MediaField({ value, onChange, label, path }: { value: Media; onC
             </>
           ) : (
             <>
-              <UploadSlot main={!isLogo} kind="image" path={path} label="Photo" accept={IMAGE_ACCEPT} value={value.src} onChange={(src) => set({ src })} onPrepared={onMainPrepared} onPickMedia={isLogo ? undefined : onMainPicked} />
-              {!isLogo && <UploadSlot kind="image" path={path} label="Phone version (made for you)" optional accept={IMAGE_ACCEPT} value={value.srcMobile} onChange={(srcMobile) => set({ srcMobile })} />}
+              <UploadSlot main kind="image" path={path} label="Photo" accept={IMAGE_ACCEPT} value={value.src} onChange={(src) => set({ src })} onPrepared={onMainPrepared} onPickMedia={onMainPicked} />
+              <UploadSlot kind="image" path={path} label="Phone version (made for you)" optional accept={IMAGE_ACCEPT} value={value.srcMobile} onChange={(srcMobile) => set({ srcMobile })} />
             </>
           )}
           <label className="block">
@@ -224,7 +223,7 @@ export function MediaField({ value, onChange, label, path }: { value: Media; onC
                 setAutoFilled(false)
                 set({ alt: e.target.value })
               }}
-              placeholder={isLogo ? 'e.g. Fuse logo' : 'e.g. Athlete lifting weights in a dark gym, shot by The Kinetic Loom'}
+              placeholder="e.g. Athlete lifting weights in a dark gym, shot by The Kinetic Loom"
             />
             <span className="mt-1 block text-[11px] text-white/45">
               {autoFilled

@@ -34,10 +34,10 @@ npm run dev:full                 # site http://localhost:5173 · editor http://l
 ## Pages
 | URL | What's there |
 |---|---|
-| `/` | Hero video, What we do, What we've done, Gallery block (looping clips), Our clients logo band, reviews, CTA |
+| `/` | Hero video, What we do, What we've done, Gallery block (looping clips), case studies and reviews once added, CTA |
 | `/about` | Looping video + editorial text box + stats |
 | `/what-we-do` | Video background + swipeable auto-advancing carousel with synced text |
-| `/gallery` | Grid of short looping clips + "Want to see more?" (Instagram / form). Old `/industries` links redirect here (301) |
+| `/gallery` | Grid of pieces (preview loops; full films open in a player) + "Have a project in mind?". Old `/industries` links redirect here (301) |
 | `/process` | Five stages with circular icons, sticky progress row, scroll-driven states |
 | `/contact` | CONTACT hero, validated form (saved to Inbox, optional email), email + Instagram buttons |
 | `/admin` | The editing suite |
