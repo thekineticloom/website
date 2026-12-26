@@ -54,7 +54,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-ink/85 to-transparent transition-transform duration-500 ease-[var(--ease-loom)] ${tucked && !open ? '-translate-y-full' : ''}`}
+      className={`fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-black/70 to-transparent transition-transform duration-500 ease-[var(--ease-loom)] ${tucked && !open ? '-translate-y-full' : ''}`}
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
       <div className="container-x flex h-18 items-center gap-3 md:h-20 md:gap-5">

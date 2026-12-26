@@ -20,8 +20,8 @@ export function HeroSection() {
 
   return (
     <MediaSection media={hero.background} scrim="hero" priority full label="Intro" className="flex flex-col">
-      {/* Phones: a little extra shade, because the text sits over the middle of bright footage */}
-      <div className="absolute inset-0 -z-10 bg-black/35 md:hidden" aria-hidden="true" />
+      {/* Extra shade behind the text: all over on phones, from the left on desktop, so bright footage can pass behind it */}
+      <div className="absolute inset-0 -z-10 bg-black/35 md:bg-transparent md:bg-gradient-to-r md:from-black/50 md:via-black/40 md:to-black/20" aria-hidden="true" />
       {ready && (
         <div className="threads pointer-events-none absolute inset-0 -z-10 flex" aria-hidden="true">
           {Array.from({ length: THREADS }, (_, i) => (

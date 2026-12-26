@@ -4,7 +4,7 @@
   /* Readability scrims layered over photos/videos — gradients, never a flat wall */
   .scrim-hero {
     background:
-      radial-gradient(120% 80% at 20% 60%, rgb(var(--scrim-rgb) / 0.15), rgb(var(--scrim-rgb) / 0.55)),
+      radial-gradient(120% 80% at 20% 60%, rgb(var(--scrim-rgb) / 0.2), rgb(var(--scrim-rgb) / 0.3)),
       linear-gradient(180deg, rgb(var(--scrim-rgb) / 0.55) 0%, rgb(var(--scrim-rgb) / 0.05) 30%, rgb(var(--scrim-rgb) / 0.15) 65%, rgb(var(--scrim-rgb) / 0.85) 100%);
   }
   .scrim-page {
