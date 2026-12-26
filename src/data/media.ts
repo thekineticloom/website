@@ -65,6 +65,13 @@ export const ctaPhotos: Media[] = [
     alt: 'Footballer lifting the ball with one foot on a sunlit pitch',
     focus: '50% 40%',
   },
+  {
+    type: 'image',
+    src: `${MEDIA_BASE}/media/cta/trainer.jpg`,
+    srcMobile: `${MEDIA_BASE}/media/cta/trainer-mobile.jpg`,
+    alt: 'Trainer smiling between sets in a gym',
+    focus: '50% 30%',
+  },
   img('tripod', 'Camera on a tripod mid-shoot', '50% 40%'),
 ]
 
