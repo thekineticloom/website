@@ -80,7 +80,7 @@ export const siteConfig: SiteContent = {
         kicker: '02 — Stills',
         body: 'Editorial-grade stills of your people, product and spaces — lit with purpose, retouched with restraint and delivered in every crop you need.',
         bullets: ['Athlete & portrait sessions', 'Product & menu photography', 'Machines in detail', 'Web, print & social crops'],
-        media: media.flowerCandle,
+        media: media.tripod,
       },
       {
         id: 'carousels',

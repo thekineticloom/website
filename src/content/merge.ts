@@ -116,11 +116,8 @@ function upgradeForNiche(content: SiteContent, d: SiteContent): SiteContent {
 
   // New footage: only where the previous built-in file is still in place
   if (sitePath(c.hero.background?.src) === media.processVideo.src) c.hero.background = { ...d.hero.background }
-  for (const [id, old] of [['photography', media.tripod.src], ['content-management', media.scooterClip.src]]) {
-    const slide = c.services.slides.find((s) => s.id === id)
-    const next = d.services.slides.find((s) => s.id === id)
-    if (slide && next && sitePath(slide.media?.src) === old) slide.media = { ...next.media }
-  }
+  const posting = c.services.slides.find((s) => s.id === 'content-management')
+  if (posting && sitePath(posting.media?.src) === media.scooterClip.src) posting.media = { ...media.phoneInHand }
 
   // About figures: drop the outdated ones, and the row itself if only one is left
   const stats = (c.about.stats || []).filter((s) => !OLD_STATS.some((re) => re.test(`${s?.value?.trim()}|${s?.label?.trim()}`)))

@@ -110,7 +110,6 @@ export const media = {
   scooterClip,
 
   // Photos
-  flowerCandle: { ...img('flower-candle', 'Candle with purple and white wax flowers, seen from above', '50% 60%'), srcMobile: `${MEDIA_BASE}/media/images/flower-candle-mobile.jpg` },
   phoneInHand: { ...img('phone-in-hand', 'Two hands holding a phone over green turf', '50% 50%'), srcMobile: `${MEDIA_BASE}/media/images/phone-in-hand-mobile.jpg` },
   motorsport: img('motorsport', 'Red Yezdi motorcycle tank detail', '50% 60%'),
   foam: img('foam', 'Macro coffee foam texture'),
