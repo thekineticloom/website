@@ -40,7 +40,6 @@
 
 ## Open issues
 - Placeholder content: photos cropped from mockups (unknown origin), push-in loop videos, no full films yet. Replace with real work in `/admin`.
-- Desktop opening film (`pitch-opening`) and the Content management picture are real graded footage. Keep clips with recognisable people out of the repo until they are cleared.
 - Phone number unknown; PIN code unconfirmed (560003?). Google Business Profile verification postponed.
 - Web3Forms key: check it is pasted in `/admin` → Site & contact details, so form messages also arrive by email.
 - Optional hardening: Cloudflare Access email-code gate on `/admin`, 2FA on Cloudflare and GitHub.

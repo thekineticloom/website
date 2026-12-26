@@ -60,7 +60,7 @@ export function upgradeContent<T>(content: T, defaults: T): T {
 
 /** Built-in files that no longer ship with the site. Anything published that still points at them gets the replacement. */
 const RETIRED_FILES: Array<[RegExp, Media]> = [
-  [/^\/media\/(videos|posters)\/hero(-mobile)?\.\w+$/, media.processVideo],
+  [/^\/media\/(videos|posters)\/hero(-mobile)?\.\w+$/, media.heroVideo],
   [/^\/media\/(videos|posters)\/(play|about)(-mobile)?\.\w+$/, media.pitchVideo],
   [/^\/media\/(videos|posters)\/services\.\w+$/, media.servicesVideo],
   [/^\/media\/images\/gym-frame\.jpg$/, media.ballClip],
@@ -113,11 +113,6 @@ function upgradeForNiche(content: SiteContent, d: SiteContent): SiteContent {
   if (sameLink(c.hero.primaryCta, 'Contact Us', '/contact')) c.hero.primaryCta = { ...d.hero.primaryCta }
   if (sameLink(c.hero.secondaryCta, 'Our Work', '/gallery')) c.hero.secondaryCta = { ...d.hero.secondaryCta }
   if (sameLink(c.gallery.morePrimary, 'See more on Instagram', c.site.instagramUrl)) c.gallery.morePrimary = { ...d.gallery.morePrimary }
-
-  // New footage: only where the previous built-in file is still in place
-  if (sitePath(c.hero.background?.src) === media.processVideo.src) c.hero.background = { ...d.hero.background }
-  const posting = c.services.slides.find((s) => s.id === 'content-management')
-  if (posting && sitePath(posting.media?.src) === media.scooterClip.src) posting.media = { ...media.phoneInHand }
 
   // About figures: drop the outdated ones, and the row itself if only one is left
   const stats = (c.about.stats || []).filter((s) => !OLD_STATS.some((re) => re.test(`${s?.value?.trim()}|${s?.label?.trim()}`)))

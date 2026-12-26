@@ -96,7 +96,7 @@ export const siteConfig: SiteContent = {
         kicker: '04 — Management',
         body: 'We plan your month, write the captions and post for you, so your page stays active while you run the business.',
         bullets: ['Monthly content plan', 'Captions and hooks', 'Scheduling and posting'],
-        media: media.phoneInHand,
+        media: media.scooterClip,
       },
       {
         id: 'marketing-strategy',
@@ -136,7 +136,7 @@ export const siteConfig: SiteContent = {
     heading: 'From concept to final cut.',
     intro: 'A clear, five-stage path so you always know what is happening, what is next and when it lands.',
     // Same video as the home hero (desktop + phone versions)
-    background: media.processVideo,
+    background: media.heroVideo,
     steps: [
       {
         id: 'discovery',
