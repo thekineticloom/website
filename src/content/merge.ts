@@ -84,7 +84,7 @@ function replaceFiles(v: unknown): unknown {
     const swap = retiredFile(v.src)
     if (swap) return { ...swap }
     // The main file is fine: drop only an old phone copy, WebM or poster left beside it
-    return Object.fromEntries(Object.entries(v).filter(([k, x]) => !(['srcMobile', 'srcWebm', 'poster', 'posterMobile'].includes(k) && retiredFile(x))))
+    return Object.fromEntries(Object.entries(v).filter(([k, x]) => !(['srcMobile', 'srcWebm', 'poster', 'posterMobile'].includes(k) && retiredFile(x))).map(([k, x]) => [k, replaceFiles(x)]))
   }
   return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, replaceFiles(x)]))
 }
