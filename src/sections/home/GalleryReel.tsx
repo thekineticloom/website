@@ -8,12 +8,12 @@ import { useIsMobile } from '../../lib/hooks'
 /**
  * Home "Gallery" block: one wide block of looping gallery snippets side by side
  * (first 2 on phones, first 4 on desktop), the Gallery label and a running-light button to /gallery.
- * Clips come straight from the gallery list in /admin, so new uploads show here too.
+ * Loops come straight from the gallery list in /admin (photos stay on the gallery page only).
  */
 export function GalleryReel() {
   const { gallery } = useContent()
   const isMobile = useIsMobile()
-  const clips = gallery.clips.filter((c) => c?.src).slice(0, isMobile ? 2 : 4)
+  const clips = gallery.clips.map((c) => c.preview).filter((m) => m?.src && m.type === 'video').slice(0, isMobile ? 2 : 4)
   if (!clips.length) return null
   return (
     <Reveal className="container-x mt-12 md:mt-16 md:max-w-none md:px-0">

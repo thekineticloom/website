@@ -3,9 +3,9 @@ import { NavLink } from 'react-router'
 import { motion } from 'motion/react'
 import type { SiteSettings } from '../../content/types'
 import { ease } from '../motion/ease'
-import { Instagram, Mail } from '../ui/Icons'
+import { Instagram, Mail, WhatsApp } from '../ui/Icons'
 import { RunLine } from '../ui/RunLine'
-import { safeHref } from '../../lib/links'
+import { safeHref, whatsappUrl } from '../../lib/links'
 import type { NavLinkItem } from './menuLinks'
 
 interface Props {
@@ -48,13 +48,13 @@ export function SiteMenu({ ref, menuId, links, site }: Props) {
               end
               role="menuitem"
               className={({ isActive }) =>
-                `menu-item font-wide flex min-h-12 items-center rounded-2xl px-4 text-[0.8rem] tracking-[0.14em] uppercase transition-colors hover:bg-white/[0.07] md:text-sm ${isActive ? 'run-border' : ''}`
+                `menu-item font-wide flex min-h-12 items-center rounded-2xl px-4 text-[0.8rem] tracking-[0.14em] uppercase transition-colors hover:bg-white/[0.07] md:text-sm ${isActive && !l.href.includes('#') ? 'run-border' : ''}`
               }
             >
               {({ isActive }) => (
                 <>
                   {l.label}
-                  {isActive && <RunLine radius={16} />}
+                  {isActive && !l.href.includes('#') && <RunLine radius={16} />}
                 </>
               )}
             </NavLink>
@@ -80,6 +80,18 @@ export function SiteMenu({ ref, menuId, links, site }: Props) {
         >
           <Instagram className="h-6 w-6" />
         </a>
+        {whatsappUrl(site.whatsapp) && (
+          <a
+            className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+            href={whatsappUrl(site.whatsapp)}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp us"
+            title="WhatsApp us"
+          >
+            <WhatsApp className="h-6 w-6" />
+          </a>
+        )}
       </div>
     </motion.div>
   )

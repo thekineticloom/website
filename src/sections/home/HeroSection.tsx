@@ -3,15 +3,22 @@ import { useContent } from '../../content/ContentProvider'
 import { MediaSection } from '../../components/backgrounds/MediaSection'
 import { ease } from '../../components/motion/ease'
 import { useHeroParallax } from '../../components/motion/useHeroParallax'
+import { Arrow } from '../../components/ui/Icons'
+import { SmartLink } from '../../components/ui/SmartLink'
+import { resolveLink } from '../../lib/links'
 
-/** Home hero: full-screen video, title words rise in one by one, text drifts/fades on scroll. */
+/** Home hero: full-screen video, brand name rises in word by word, then the headline (h1) and two buttons. Text drifts/fades on scroll. */
 export function HeroSection() {
-  const { hero } = useContent()
+  const { hero, site } = useContent()
   const { ref, y, opacity } = useHeroParallax()
   const words = hero.titleMain.split(' ')
+  // An empty label in /admin hides that button
+  const buttons = [hero.primaryCta, hero.secondaryCta].filter((b) => b.label.trim()).map((b) => resolveLink(b, site))
 
   return (
     <MediaSection media={hero.background} scrim="hero" priority full label="Intro" className="flex flex-col">
+      {/* Phones: a little extra shade, because the text sits over the middle of bright footage */}
+      <div className="absolute inset-0 -z-10 bg-black/35 md:hidden" aria-hidden="true" />
       <div ref={ref} className="flex flex-1 flex-col">
         <motion.div style={{ y, opacity }} className="hero-copy container-x pt-safe-header flex min-h-screen-safe flex-1 flex-col justify-center pb-[max(2.5rem,env(safe-area-inset-bottom))]">
           <div>
@@ -23,7 +30,7 @@ export function HeroSection() {
             >
               {hero.titleTop}
             </motion.p>
-            <h1 className="mt-2 font-wide text-[clamp(2.6rem,12vw,4.5rem)] md:text-[7.3vw] 2xl:text-[8.5rem] leading-[0.95] tracking-[-0.02em] uppercase" aria-label={`${hero.titleTop} ${hero.titleMain}`}>
+            <p className="mt-2 font-wide text-[clamp(2.1rem,10.5vw,4.5rem)] md:text-[7.3vw] 2xl:text-[8.5rem] leading-[0.95] tracking-[-0.02em] uppercase">
               {words.map((w, i) => (
                 <span key={i} className="inline-block pr-[0.25em] align-bottom [clip-path:inset(-50%_-30%_-8%_-30%)]">
                   <motion.span
@@ -36,15 +43,29 @@ export function HeroSection() {
                   </motion.span>
                 </span>
               ))}
-            </h1>
-            <motion.p
-              className="mt-6 max-w-xl text-lg font-medium md:text-xl"
+            </p>
+            <motion.h1
+              className="mt-6 max-w-3xl text-[clamp(1.6rem,7.4vw,2.1rem)] leading-[1.15] font-bold text-balance md:mt-8 md:text-4xl xl:text-5xl"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.6, duration: 0.8, ease }}
             >
               {hero.subtitle}
-            </motion.p>
+            </motion.h1>
+            {buttons.length > 0 && (
+              <motion.div
+                className="mt-7 flex flex-wrap gap-3 md:mt-9"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.75, duration: 0.8, ease }}
+              >
+                {buttons.map((b, i) => (
+                  <SmartLink key={i} href={b.href} className={`pill px-6 font-semibold ${i === 0 ? 'pill-solid' : 'bg-black/30'}`}>
+                    {b.label} {i === 0 && <Arrow className="h-4 w-4" />}
+                  </SmartLink>
+                ))}
+              </motion.div>
+            )}
           </div>
         </motion.div>
       </div>

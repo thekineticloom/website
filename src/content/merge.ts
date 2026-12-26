@@ -1,3 +1,6 @@
+import { ctaPhotos, galleryClips, media } from '../data/media'
+import type { GalleryPiece, Link, Media, SiteContent, Testimonial } from './types'
+
 /** Deep-merge published content over defaults so new fields added in code never come out blank. Arrays are replaced wholesale. */
 export function mergeContent<T>(defaults: T, override: unknown): T {
   if (override === undefined || override === null) return defaults
@@ -15,13 +18,26 @@ export function mergeContent<T>(defaults: T, override: unknown): T {
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 
 /** Old default wording that was published before we changed it: swap in the new default. */
-const RETIRED: Array<[string[], string]> = [
-  [['cta', 'body'], 'Tell us what you are building. We will come back within 48 hours with ideas, a plan and an honest quote.'],
-  [['site', 'description'], 'The Kinetic Loom is a video production agency crafting cinematic videography, photography and scroll-stopping carousels for fitness brands, small businesses and motorsport.'],
-  [['contact', 'body'], 'Share a few details and we will reply within two working days. Prefer email? Tap the address to write to us or copy it.'],
+const RETIRED: Array<[string[], string[]]> = [
+  [['cta', 'body'], [
+    'Tell us what you are building. We will come back within 48 hours with ideas, a plan and an honest quote.',
+    'Tell us what you are building. We usually reply within 48 hours with ideas, a plan and an honest quote.',
+  ]],
+  [['site', 'description'], [
+    'The Kinetic Loom is a video production agency crafting cinematic videography, photography and scroll-stopping carousels for fitness brands, small businesses and motorsport.',
+    'The Kinetic Loom is a Bengaluru video production agency crafting cinematic videography, photography and scroll-stopping carousels for brands of every size, from first launch to established names.',
+  ]],
+  [['site', 'phone'], ['+91 12345 67890']],
+  [['contact', 'body'], ['Share a few details and we will reply within two working days. Prefer email? Tap the address to write to us or copy it.']],
+  [['contact', 'submitLabel'], ['Submit']],
+  [['footer', 'heading'], ['Lets Work Together']],
+  [['hero', 'subtitle'], ['Intentional film for brands and beings', 'Intentional film for brands and beings.', 'We weave motion, light and story into content that moves people — and moves your numbers.']],
+  [['services', 'intro'], ['Three crafts, one loom.', 'Three crafts, one loom. Pick one or weave them together into a full content system.']],
+  [['gallery', 'moreHeading'], ['Want to see more?']],
+  [['gallery', 'moreBody'], ['Our latest work goes up on Instagram first. Follow along, or tell us about your project and we will plan something together.']],
 ]
 export function upgradeContent<T>(content: T, defaults: T): T {
-  for (const [path, oldText] of RETIRED) {
+  for (const [path, oldTexts] of RETIRED) {
     let node = content as unknown as Record<string, unknown>
     let def = defaults as unknown as Record<string, unknown>
     for (const k of path.slice(0, -1)) {
@@ -29,7 +45,7 @@ export function upgradeContent<T>(content: T, defaults: T): T {
       def = def?.[k] as Record<string, unknown>
     }
     const last = path[path.length - 1]
-    if (node && def && typeof node[last] === 'string' && (node[last] as string).trim() === oldText) node[last] = def[last]
+    if (node && def && typeof node[last] === 'string' && oldTexts.includes((node[last] as string).trim())) node[last] = def[last]
   }
   // Old default home background (a photo) that was published before the shared video: swap in the new default.
   const c = content as unknown as { home?: { background?: { src?: string } } }
@@ -39,7 +55,85 @@ export function upgradeContent<T>(content: T, defaults: T): T {
   // Dec 2026: Our Process uses the home hero video. Swap out the old coffee-foam loop if it was published.
   const cp = content as unknown as { process?: { background?: { src?: string } }; hero?: { background?: unknown } }
   if (cp.process?.background?.src === '/media/videos/process.mp4') cp.process.background = { ...((cp.hero?.background ?? (defaults as unknown as { hero: { background: object } }).hero.background) as object) } as { src?: string }
-  return content
+  return upgradeForNiche(content as unknown as SiteContent, defaults as unknown as SiteContent) as unknown as T
+}
+
+/** Built-in files that no longer ship with the site. Anything published that still points at them gets the replacement. */
+const RETIRED_FILES: Array<[RegExp, Media]> = [
+  [/^\/media\/(videos|posters)\/hero(-mobile)?\.\w+$/, media.heroVideo],
+  [/^\/media\/(videos|posters)\/(play|about)(-mobile)?\.\w+$/, media.pitchVideo],
+  [/^\/media\/(videos|posters)\/services\.\w+$/, media.servicesVideo],
+  [/^\/media\/images\/gym-frame\.jpg$/, media.coachClip],
+  [/^\/media\/images\/fitness-(pose|back)\.jpg$/, media.motorsport],
+  [/^\/media\/gallery\/clip-1(-mobile)?\.\w+$/, galleryClips[0].preview],
+  [/^\/media\/gallery\/clip-3(-mobile)?\.\w+$/, galleryClips[3].preview],
+  [/^\/media\/cta\/wwu-\d(-mobile)?\.jpg$/, ctaPhotos[0]],
+]
+const sitePath = (u: unknown) => (typeof u === 'string' ? u.trim().replace(/^https?:\/\/(www\.)?thekineticloom\.com(?=\/)/i, '') : '')
+const retiredFile = (u: unknown) => RETIRED_FILES.find(([re]) => re.test(sitePath(u)))?.[1]
+
+/** Copy of a value with every retired built-in file replaced. */
+function replaceFiles(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(replaceFiles)
+  if (!isObj(v)) return v
+  if (typeof v.src === 'string' && typeof v.type === 'string') {
+    const swap = retiredFile(v.src)
+    if (swap) return { ...swap }
+    // The main file is fine: drop only an old phone copy, WebM or poster left beside it
+    return Object.fromEntries(Object.entries(v).filter(([k, x]) => !(['srcMobile', 'srcWebm', 'poster', 'posterMobile'].includes(k) && retiredFile(x))))
+  }
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, replaceFiles(x)]))
+}
+
+const sameLink = (l: Link | undefined, label: string, href: string) => l?.label?.trim().toLowerCase() === label.toLowerCase() && l.href?.trim() === href
+const OLD_STATS = [/^3\|Crafts under one roof$/i, /^48h\|/i]
+const ONLY_4K = /^4K\|Cinema-grade capture$/i
+
+/**
+ * Late Dec 2026: new opening video, headline, buttons, services and gallery pieces.
+ * Swaps old published defaults for the new ones; anything edited by hand in /admin stays.
+ * Works on copies, so the built-in defaults are never changed.
+ */
+function upgradeForNiche(content: SiteContent, d: SiteContent): SiteContent {
+  const raw = { ...(content as unknown as Record<string, unknown>) }
+  delete raw.clients // the logo band is gone
+
+  // Retired photos in the band's carousel are dropped rather than repeated
+  const cta = raw.cta as SiteContent['cta']
+  const photos = (cta.photos || []).filter((p) => !retiredFile(p?.src))
+  if (cta.photos && photos.length !== cta.photos.length) raw.cta = { ...cta, photos: photos.length ? photos : d.cta.photos }
+
+  const c = replaceFiles(raw) as SiteContent
+  if (retiredFile(c.site.ogImage)) c.site.ogImage = d.site.ogImage
+
+  if (sameLink(c.hero.primaryCta, 'Contact Us', '/contact')) c.hero.primaryCta = { ...d.hero.primaryCta }
+  if (sameLink(c.hero.secondaryCta, 'Our Work', '/gallery')) c.hero.secondaryCta = { ...d.hero.secondaryCta }
+  if (sameLink(c.gallery.morePrimary, 'See more on Instagram', c.site.instagramUrl)) c.gallery.morePrimary = { ...d.gallery.morePrimary }
+
+  // About figures: drop the outdated ones, and the row itself if only one is left
+  const stats = (c.about.stats || []).filter((s) => !OLD_STATS.some((re) => re.test(`${s?.value?.trim()}|${s?.label?.trim()}`)))
+  c.about.stats = stats.length === 1 && ONLY_4K.test(`${stats[0].value.trim()}|${stats[0].label.trim()}`) ? [] : stats
+
+  // Services: add the two new ones to the original three, and move the content calendar to its new home
+  if (c.services.slides.map((s) => s.id).join() === 'videography,photography,carousels') {
+    c.services.slides = [
+      ...c.services.slides.map((s) => (s.id === 'carousels' ? { ...s, bullets: s.bullets.filter((b) => b.trim() !== 'Monthly content calendars') } : s)),
+      ...d.services.slides.slice(3),
+    ]
+  }
+
+  // Gallery: clips used to be plain videos; they are now pieces with a title, category and film
+  c.gallery.clips = ((c.gallery.clips || []) as unknown[]).filter(isObj).map((p) => {
+    if (isObj(p.preview)) return { title: '', category: '', kind: '', summary: '', film: '', ...p } as unknown as GalleryPiece
+    const builtIn = d.gallery.clips.find((b) => b.preview.src === p.src)
+    return builtIn ?? ({ title: '', category: '', kind: '', summary: '', film: '', preview: p } as unknown as GalleryPiece)
+  })
+
+  // Reviews: the invented samples go, and real ones are signed with a role only
+  c.testimonials.items = (c.testimonials.items as Array<Testimonial & { name?: string }>)
+    .filter((t) => t?.name?.trim().toLowerCase() !== 'client name')
+    .map(({ name: _name, ...t }) => t)
+  return c
 }
 
 /** Placeholder photos the "Ready to work with us?" band used before the WWU photos. */

@@ -15,6 +15,7 @@ export function ServicesIntro() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-10 text-xl leading-snug font-semibold md:text-3xl">{about.paragraphs[0]}</p>
+          <p className="muted mt-5 text-lg md:text-xl">{services.intro}</p>
         </Reveal>
         <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-3">
           <RunPill href="/about">

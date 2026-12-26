@@ -38,7 +38,7 @@ export function ServiceSlides({ c }: { c: ServiceCarousel }) {
           >
             <MediaView media={cur.media} pauseOffscreen />
             <div className="scrim-card absolute inset-0 opacity-60" />
-            <span className="h-display absolute bottom-5 left-5 text-3xl text-white md:text-5xl">{cur.title}</span>
+            <span className="h-display absolute right-5 bottom-5 left-5 text-[clamp(1.5rem,7.5vw,1.875rem)] text-white md:text-[clamp(1.75rem,3.4vw,3rem)]">{cur.title}</span>
           </motion.div>
         </AnimatePresence>
         {/* progress bar */}
@@ -54,20 +54,20 @@ export function ServiceSlides({ c }: { c: ServiceCarousel }) {
       </div>
 
       <div className="mt-5 flex items-center justify-between gap-4">
-        <div className="grid flex-1 grid-cols-3 gap-2 md:flex md:flex-none md:flex-wrap md:gap-1" role="tablist" aria-label="Choose service">
+        <div className="flex flex-1 flex-wrap gap-2 md:gap-1.5" role="tablist" aria-label="Choose service">
           {slides.map((s, i) => (
             <button
               key={s.id}
               role="tab"
               aria-selected={s.id === cur.id}
               onClick={() => goTo(i)}
-              className={`pill min-h-11 px-2 text-xs md:px-4 md:text-sm ${s.id === cur.id ? 'pill-solid' : ''}`}
+              className={`pill min-h-11 px-3.5 text-xs md:px-4 md:text-sm ${s.id === cur.id ? 'pill-solid' : ''}`}
             >
               {s.title}
             </button>
           ))}
         </div>
-        <div className="hidden gap-2 md:flex">
+        <div className="hidden shrink-0 gap-2 self-start md:flex">
           <button type="button" className="pill h-11 w-11 px-0" onClick={() => go(-1)} aria-label="Previous service">
             <ArrowLeft />
           </button>

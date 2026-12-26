@@ -8,7 +8,6 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 export function validate(f: Fields): Errors {
   const e: Errors = {}
   if (!f.firstName.trim()) e.firstName = 'Please enter your first name'
-  if (!f.lastName.trim()) e.lastName = 'Please enter your last name'
   if (!EMAIL_RE.test(f.email.trim())) e.email = 'Please enter a valid email address'
   if (f.message.trim().length < 10) e.message = 'Tell us a little more (at least 10 characters)'
   return e
@@ -40,6 +39,7 @@ export async function sendEnquiry(fields: Fields, site: SiteSettings, extra: { w
     saved = false
   }
   let emailed = false
+  const fullName = [fields.firstName, fields.lastName].map((n) => n.trim()).filter(Boolean).join(' ')
   if (site.web3formsKey) {
     try {
       const r = await fetch('https://api.web3forms.com/submit', {
@@ -47,9 +47,9 @@ export async function sendEnquiry(fields: Fields, site: SiteSettings, extra: { w
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: site.web3formsKey,
-          subject: `New enquiry from ${fields.firstName} ${fields.lastName}`,
+          subject: `New enquiry from ${fullName}`,
           from_name: site.name,
-          name: `${fields.firstName} ${fields.lastName}`,
+          name: fullName,
           email: fields.email,
           replyto: fields.email,
           phone: fields.phone || '—',
