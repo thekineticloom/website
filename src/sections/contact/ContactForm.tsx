@@ -59,7 +59,7 @@ export function ContactForm() {
         >
           <p className="font-wide text-2xl">Message sent</p>
           <p className="mt-4 text-lg text-white/85">{contact.successMessage}</p>
-          <button type="button" className="pill mt-8 border-white/90 text-white hover:bg-white hover:text-navy" onClick={() => setStatus('idle')}>
+          <button type="button" className="pill mt-8" onClick={() => setStatus('idle')}>
             Send another
           </button>
         </motion.div>
@@ -84,7 +84,7 @@ export function ContactForm() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="pill border-white/90 px-8 text-base font-semibold text-white hover:bg-white hover:text-navy disabled:cursor-wait disabled:opacity-60"
+              className="pill pill-solid px-8 disabled:cursor-wait disabled:opacity-60"
             >
               {status === 'sending' ? 'Sending…' : contact.submitLabel}
             </button>

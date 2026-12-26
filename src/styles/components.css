@@ -17,35 +17,45 @@
 
   /* Pill / outlined action buttons from the reference designs */
   .pill {
-    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-5 py-2 text-sm font-medium whitespace-nowrap transition-all duration-300 select-none;
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-5 py-2 text-base font-medium whitespace-nowrap transition-all duration-500 select-none;
     border-color: var(--line);
     color: var(--fg);
     transition-timing-function: var(--ease-loom);
   }
   .pill:hover {
-    background: var(--fg);
-    color: rgb(var(--scrim-rgb));
+    background: var(--color-cream);
+    border-color: var(--color-cream);
+    color: var(--color-navy);
   }
   /* use together with .pill: className="pill pill-solid" */
   .pill-solid {
-    background: var(--fg);
-    color: rgb(var(--scrim-rgb));
+    background: var(--color-cream);
+    border-color: var(--color-cream);
+    color: var(--color-navy);
   }
   .pill-solid:hover {
     background: transparent;
+    border-color: var(--line);
     color: var(--fg);
+  }
+
+  .pill svg {
+    transition: transform 0.5s var(--ease-loom);
+  }
+  .pill:hover svg:not(.run-line) {
+    transform: translateX(3px);
   }
 
   .glass {
     background: var(--glass);
     border: 1px solid var(--glass-border);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
   .glass-strong {
     background: var(--glass-strong);
     border: 1px solid var(--glass-border);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
-    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 }

@@ -45,7 +45,7 @@ export function ServiceSlides({ c }: { c: ServiceCarousel }) {
         {!paused && !reduce && n > 1 && (
           <motion.span
             key={`p-${index}`}
-            className="absolute inset-x-0 bottom-0 h-1 origin-left bg-white/80"
+            className="absolute inset-x-0 bottom-0 h-1 origin-left bg-cream"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: slideSeconds, ease: 'linear' }}
@@ -61,7 +61,7 @@ export function ServiceSlides({ c }: { c: ServiceCarousel }) {
               role="tab"
               aria-selected={s.id === cur.id}
               onClick={() => goTo(i)}
-              className={`pill min-h-11 px-3.5 text-xs md:px-4 md:text-sm ${s.id === cur.id ? 'pill-solid' : ''}`}
+              className={`pill min-h-11 px-3.5 text-sm md:px-4 ${s.id === cur.id ? 'pill-solid' : ''}`}
             >
               {s.title}
             </button>

@@ -13,7 +13,7 @@
 - `sections/process/`: `ProcessStageBar` sticky icons · `ProcessSteps` · `sections/contact/`: `ContactHero`, `ContactFormSection`, `ContactForm`, `FormField`, `ReachUsLinks`, `contactForm.ts` (checks + sending)
 - `components/backgrounds/`: `MediaView` photo/video player (autoplay rules, posters, pause offscreen) · `MediaSection` · `PageBackdrop` · `PhotoCarousel` · `scrims.ts`
 - `components/motion/`: `Reveal` fade-up on scroll · `useHeroParallax` hero scroll fade · `ease.ts` the one easing curve
-- `components/layout/`: `Layout` · `Header` · `MenuButton` · `SiteMenu` (one list, Michroma labels) · `DesktopNav` · `menuLinks.ts` (menu order: Home, About Us, What We Do, Gallery, Our Process, Contact) · `LoadingCurtain`
+- `components/layout/`: `Layout` · `Header` · `MenuButton` · `SiteMenu` (one list, wide titles) · `DesktopNav` · `menuLinks.ts` (menu order: Home, About Us, What We Do, Gallery, Our Process, Contact) · `LoadingCurtain`
 - `components/ui/`: `RunPill` + `RunLine` running-light buttons · `SmartLink` · `PageIntro` · `DisplayTitle` · `Icons` · `Logo` + `logoPaths.ts`
 - `lib/`: `hooks.ts` screen size, reduced motion, data saver · `mediaGuard.ts` blocks right-click/long-press save and drag on photos and videos (not in /admin; text stays copyable; `.media-shield` clear layer in `MediaView`, `PhotoCarousel`, `ClientLogos`) · `scroll.ts` hide-bar-on-scroll, scroll spy, #hash jump · `links.ts` safe links · `seo.ts` + `pageMeta.ts` titles/descriptions · `theme.ts` day/night
 - `styles/`: `index.css` imports the rest · `tokens.css` fonts, colours, themes · `base.css` · `components.css` pills, glass · `scrims.css` · `typography.css` · `utilities.css` · `running-light.css` · `effects.css` (also gallery block scrim + film player) · `admin.css`
@@ -31,10 +31,11 @@
 - `content/merge.ts` `upgradeForNiche` replaces old published defaults and retired files; `/api/content` serves the upgraded copy.
 
 ## Design rules
-- **Fonts:** Audiowide for big display titles, Michroma for wide uppercase labels, Manrope for body text. All self-hosted.
-- **Colours:** navy `#001C55`, cream `#FFEFD3`, tan `#A89480`, silver `#D9DCE3`, near-black `#05060A`; footer panel `#212121`; giant TKL monogram navy → cream fading to black. White text everywhere.
-- **Theme:** follows the device setting (no toggle). Night and day are both a dark filter over media; day uses cream accents. No flat colour backgrounds, only media plus a gradient scrim or frosted glass.
-- **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`. Sections fade up 28 px over 0.9 s once. Hero words rise one by one. Silver running light circles the current menu item and home/CTA buttons (5 s per lap). CTA photos cross-fade every 2 s. No hero slide on phones. Reduced-motion users get still posters and no animation.
+- **Layout:** the owner likes the current page structure, section order and placement. Don't change them unless asked.
+- **Fonts:** Archivo (variable, self-hosted) for everything: set wide (`font-wide`, `h-display`, `label-wide`) for titles and at normal width for reading. `.statement` is the one large sentence of a section.
+- **Colours:** navy `#001C55`, cream `#FFEFD3`, tan `#A89480`, silver `#D9DCE3`, ink `#050A18` (page ground, scrims, footer); giant TKL monogram navy → cream fading to black. Warm white text, cream for section names and main buttons. Corners are tight (4 to 6px); only buttons are round.
+- **Theme:** follows the device setting (no toggle). One look for both: ink-blue shade over media.
+- **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`. The home film opens through ink "threads" that slide apart (`.threads`). Sections fade up 28 px over 0.9 s once; big pictures open from the bottom (`Unveil`). Hero words rise one by one. A thin cream running light circles the current menu item and home/CTA buttons (9 s per lap). CTA photos cross-fade every 5 s. No hero slide on phones. Reduced-motion users get still posters and no animation.
 - **Phone first:** 44 px tap targets, safe-area padding, top bar hides on scroll down. Phone changes must leave desktop as it is unless asked.
 
 ## Open issues

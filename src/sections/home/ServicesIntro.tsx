@@ -1,6 +1,7 @@
 import { useContent } from '../../content/ContentProvider'
 import { MediaView } from '../../components/backgrounds/MediaView'
 import { Reveal } from '../../components/motion/Reveal'
+import { Unveil } from '../../components/motion/Unveil'
 import { Arrow } from '../../components/ui/Icons'
 import { RunPill } from '../../components/ui/RunPill'
 
@@ -14,7 +15,7 @@ export function ServicesIntro() {
           <h2 className="label-wide">{services.heading}</h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="mt-10 text-xl leading-snug font-semibold md:text-3xl">{about.paragraphs[0]}</p>
+          <p className="statement mt-10">{about.paragraphs[0]}</p>
           <p className="muted mt-5 text-lg md:text-xl">{services.intro}</p>
         </Reveal>
         <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-3">
@@ -26,9 +27,9 @@ export function ServicesIntro() {
           </RunPill>
         </Reveal>
       </div>
-      <Reveal delay={0.15} className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl md:block">
+      <Unveil delay={0.15} className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl md:block">
         <MediaView media={services.slides[1]?.media ?? services.background} />
-      </Reveal>
+      </Unveil>
     </div>
   )
 }

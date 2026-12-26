@@ -15,7 +15,7 @@ export function GalleryMore() {
     <div className="mt-20 md:mt-28">
       <Reveal>
         <h2 className="label-wide">{gallery.moreHeading}</h2>
-        <p className="mt-5 max-w-2xl text-lg leading-snug font-semibold md:text-2xl">{gallery.moreBody}</p>
+        <p className="statement mt-5 max-w-3xl">{gallery.moreBody}</p>
       </Reveal>
       <Reveal delay={0.1} className="mt-8 flex flex-wrap gap-3 md:mt-10">
         {primary.label && (

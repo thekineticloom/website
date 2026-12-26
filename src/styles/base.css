@@ -2,7 +2,7 @@
 
 @layer base {
   html {
-    background: #05060a; /* dark behind everything, so there is never a white flash */
+    background: var(--color-ink); /* dark behind everything, so there is never a white flash */
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     /* No sideways scroll from carousels / big type, without breaking position: sticky */
@@ -12,16 +12,19 @@
     @apply font-sans antialiased;
     color: var(--fg);
     /* Media backdrops cover everything; this only shows for a split second before the first paint. */
-    background: #05060a;
+    background: var(--color-ink);
     overflow-x: clip;
     min-height: 100dvh;
+  }
+  p {
+    text-wrap: pretty;
   }
   ::selection {
     background: var(--color-navy);
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid #8fb0ff;
+    outline: 2px solid var(--color-cream);
     outline-offset: 3px;
     border-radius: 6px;
   }

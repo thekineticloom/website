@@ -20,7 +20,7 @@ export function AboutHero() {
         <Reveal delay={0.2} className="glass mt-10 max-w-3xl rounded-3xl p-6 md:mt-14 md:p-10">
           <div className="space-y-5 text-lg leading-relaxed md:text-xl">
             {about.paragraphs.map((p, i) => (
-              <p key={i} className={i === 0 ? 'font-semibold' : 'muted'}>
+              <p key={i} className={i === 0 ? 'font-medium' : 'muted'}>
                 {p}
               </p>
             ))}
@@ -30,7 +30,7 @@ export function AboutHero() {
               {about.stats.map((s) => (
                 <div key={s.label}>
                   <dt className="muted order-2 text-xs md:text-sm">{s.label}</dt>
-                  <dd className="font-display text-3xl md:text-5xl">{s.value}</dd>
+                  <dd className="font-wide text-3xl md:text-5xl">{s.value}</dd>
                 </div>
               ))}
             </dl>

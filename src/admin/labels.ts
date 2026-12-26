@@ -61,7 +61,7 @@ export const LABELS: Record<string, string> = {
   pathwaysHeading: 'Explore heading',
   items: 'Items',
   slides: 'Slides',
-  photos: 'Background photos (carousel, 2 s each)',
+  photos: 'Background photos (cross-fade, 5 s each)',
   steps: 'Stages',
   stats: 'Stats',
   srcWebm: 'WebM version (optional, smaller)',

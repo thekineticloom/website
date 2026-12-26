@@ -25,12 +25,12 @@ export function ProcessSteps({ steps, active, register }: { steps: ProcessStep[]
             animate={{ opacity: i === active ? 1 : 0.6, x: i === active ? 0 : 8 }}
             transition={{ duration: 0.6, ease }}
           >
-            <p className="label-wide muted text-xs!">Stage {String(i + 1).padStart(2, '0')}</p>
+            <p className="label-wide muted text-base!">Stage {i + 1}</p>
             <h2 className="h-display mt-3 text-3xl md:text-5xl">{s.title}</h2>
-            <p className="mt-4 text-lg leading-relaxed font-semibold md:text-xl">{s.summary}</p>
+            <p className="mt-4 text-lg leading-relaxed font-medium md:text-xl">{s.summary}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {s.details.map((d) => (
-                <li key={d} className="pill pointer-events-none text-xs">
+                <li key={d} className="pill pointer-events-none text-sm">
                   {d}
                 </li>
               ))}

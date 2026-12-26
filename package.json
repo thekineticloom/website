@@ -13,9 +13,7 @@
     "compress-video": "bash scripts/compress-video.sh"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.3.2",
-    "@fontsource/audiowide": "^5.3.1",
-    "@fontsource/michroma": "^5.3.1",
+    "@fontsource-variable/archivo": "^6.0.0",
     "mediabunny": "^1.66.5",
     "motion": "^15.0.1",
     "react": "^19.3.1",

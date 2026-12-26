@@ -54,7 +54,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[var(--ease-loom)] ${tucked && !open ? '-translate-y-full' : ''}`}
+      className={`fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-ink/85 to-transparent transition-transform duration-500 ease-[var(--ease-loom)] ${tucked && !open ? '-translate-y-full' : ''}`}
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
       <div className="container-x flex h-18 items-center gap-3 md:h-20 md:gap-5">
@@ -78,9 +78,9 @@ export function Header() {
           </AnimatePresence>
         </div>
 
-        <Link to="/" className="flex min-h-11 items-center gap-3 drop-shadow-[0_1px_6px_rgb(0_0_0/0.6)]" aria-label={`${site.name} home`}>
-          <Logo className="h-8 w-auto md:h-10 [--logo-accent:currentColor] day:[--logo-accent:var(--color-cream)]" />
-          <span className="hidden text-sm font-semibold whitespace-nowrap xl:inline">{site.tagline}</span>
+        <Link to="/" className="flex min-h-11 items-center gap-3" aria-label={`${site.name} home`}>
+          <Logo className="h-8 w-auto md:h-10 [--logo-accent:currentColor]" />
+          <span className="hidden text-base font-medium whitespace-nowrap xl:inline">{site.tagline}</span>
         </Link>
 
         <DesktopNav />

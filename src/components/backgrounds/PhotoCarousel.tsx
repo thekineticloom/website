@@ -3,7 +3,7 @@ import type { Media } from '../../content/types'
 import { useIsMobile, usePrefersReducedMotion } from '../../lib/hooks'
 
 /** Background photos that cross-fade every `seconds`, looping. Phones get each photo's lighter srcMobile when set. One photo (or reduced motion) = still. CSS: .cta-photo */
-export function PhotoCarousel({ photos, seconds = 2 }: { photos: Media[]; seconds?: number }) {
+export function PhotoCarousel({ photos, seconds = 5 }: { photos: Media[]; seconds?: number }) {
   const reduce = usePrefersReducedMotion()
   const isMobile = useIsMobile()
   const [i, setI] = useState(0)

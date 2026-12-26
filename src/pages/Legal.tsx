@@ -16,8 +16,8 @@ function Shell({ title, intro, children }: { title: string; intro: string; child
         <p className="label-wide">Last updated {UPDATED}</p>
         <DisplayTitle className="mt-4">{title}</DisplayTitle>
         <div className="glass mt-10 max-w-3xl rounded-3xl p-6 md:p-10">
-          <p className="text-lg font-semibold md:text-xl">{intro}</p>
-          <div className="legal mt-8 space-y-6 text-base leading-relaxed text-white/85 md:text-lg">{children}</div>
+          <p className="text-lg font-medium md:text-xl">{intro}</p>
+          <div className="legal mt-8 space-y-6 text-base leading-relaxed text-[var(--fg-muted)] md:text-lg">{children}</div>
         </div>
       </div>
     </MediaSection>
