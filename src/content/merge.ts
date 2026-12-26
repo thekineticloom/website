@@ -1,4 +1,5 @@
 import { ctaPhotos, galleryClips, media } from '../data/media'
+import { OLD_WORDING } from './oldWording'
 import type { GalleryPiece, Link, Media, SiteContent, Testimonial } from './types'
 
 /** Deep-merge published content over defaults so new fields added in code never come out blank. Arrays are replaced wholesale. */
@@ -32,9 +33,6 @@ const RETIRED: Array<[string[], string[]]> = [
   [['contact', 'body'], ['Share a few details and we will reply within two working days. Prefer email? Tap the address to write to us or copy it.']],
   [['contact', 'submitLabel'], ['Submit']],
   [['footer', 'heading'], ['Lets Work Together']],
-  [['about', 'paragraphs', '1'], [
-    'From sweat-soaked gym floors to idling engines and the quiet craft of local businesses, we show up with cinema-grade kit and a social-first mindset — so the content looks premium and performs where your audience actually scrolls.',
-  ]],
   [['hero', 'subtitle'], ['Films and reels for fitness, sports and automotive brands.', 'Intentional film for brands and beings', 'Intentional film for brands and beings.', 'We weave motion, light and story into content that moves people — and moves your numbers.']],
   [['work', 'intro'], [
     'We have grown alongside small brands from their very first post, and helped established names sharpen the voice they are known for. Whatever the size, the job is the same: learn how you speak, then turn it into films, photos and carousels that feel unmistakably yours and keep people watching.',
@@ -102,6 +100,19 @@ const OPEN_BULLETS: Record<string, string> = {
   'Machines in detail': 'Spaces & interiors',
 }
 
+/** The value at a dotted path; items of a list are found by their id. */
+const step = (node: unknown, key: string): unknown => (Array.isArray(node) ? node.find((x) => isObj(x) && x.id === key) : isObj(node) ? node[key] : undefined)
+
+function upgradeWording(content: SiteContent, d: SiteContent) {
+  for (const [path, old] of OLD_WORDING) {
+    const keys = path.split('.')
+    const last = keys.pop() as string
+    const node = keys.reduce(step, content as unknown)
+    const next = step(keys.reduce(step, d as unknown), last)
+    if (isObj(node) && next !== undefined && JSON.stringify(node[last]) === JSON.stringify(old)) node[last] = Array.isArray(next) ? [...next] : next
+  }
+}
+
 const sameLink = (l: Link | undefined, label: string, href: string) => l?.label?.trim().toLowerCase() === label.toLowerCase() && l.href?.trim() === href
 const OLD_STATS = [/^3\|Crafts under one roof$/i, /^48h\|/i]
 const ONLY_4K = /^4K\|Cinema-grade capture$/i
@@ -159,6 +170,8 @@ function upgradeForNiche(content: SiteContent, d: SiteContent): SiteContent {
   c.testimonials.items = (c.testimonials.items as Array<Testimonial & { name?: string }>)
     .filter((t) => t?.name?.trim().toLowerCase() !== 'client name')
     .map(({ name: _name, ...t }) => t)
+
+  upgradeWording(c, d)
   return c
 }
 

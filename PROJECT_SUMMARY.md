@@ -31,6 +31,7 @@
 - `content/merge.ts` `upgradeForNiche` replaces old published defaults and retired files; `/api/content` serves the upgraded copy.
 
 ## Wording rule
+- Write as two partners talking to one owner: plain words, facts someone could check, contractions. Skip studio clichés (cinematic, obsessive, story, scroll-stopping). When a default text changes, add the old one to `src/content/oldWording.ts` and raise `RULES` in `functions/api/content.ts`.
 - The studio works with brands of every kind. Don't limit headlines, titles or descriptions to particular industries. Gallery categories only describe a piece.
 
 ## Design rules

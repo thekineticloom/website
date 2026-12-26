@@ -61,7 +61,7 @@ export const galleryClips: GalleryPiece[] = [
   }),
 ]
 
-/** "Ready to work with us?" carousel photos, in order. */
+/** "What should we film?" band photos, in order. */
 export const ctaPhotos: Media[] = [
   {
     type: 'image',

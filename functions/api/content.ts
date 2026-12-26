@@ -5,7 +5,7 @@ import { CONTENT_KEY, type Env } from '../_lib/util'
 /** Changes when the built-in defaults change, so a new release is never hidden by a browser's saved copy. */
 const DEFAULTS_TAG = [...JSON.stringify(siteConfig)].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) | 0, 7) >>> 0
 /** Raise this when the upgrade rules in src/content/merge.ts change. */
-const RULES = 5
+const RULES = 6
 
 /**
  * Public: the live site content published from /admin. {} → the site uses its built-in defaults.

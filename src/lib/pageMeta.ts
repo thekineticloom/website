@@ -51,7 +51,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return {
         ...base,
         title: `Video Production in Bengaluru: Films, Reels & Photos | ${brand}`,
-        description: `${brand} makes films, reels, photos and carousels for brands of every kind in Bengaluru and across India. See our work or get in touch.`,
+        description: `Two partners in Bengaluru making films, reels, photos and carousels for businesses of any kind. We come to you to film, and we edit it ourselves.`,
         heading: c.hero.subtitle,
         text: [
           `${c.hero.titleTop} ${c.hero.titleMain}: ${c.hero.eyebrow}`,
@@ -75,7 +75,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return {
         ...base,
         title: t('Reels, Photos, Posting & Marketing for Brands'),
-        description: clip(`${c.services.intro} For brands of every kind in Bengaluru and across India.`),
+        description: clip(`${c.services.intro} Based in Bengaluru, for businesses of any kind.`),
         crumbs: [{ name: c.services.heading.replace(/\.$/, ''), path }],
         heading: c.services.heading,
         text: [c.services.intro, ...c.services.slides.flatMap((s) => [`${s.title}: ${s.body}`, s.bullets.join(', '), s.note || '']), ...completePackages(c).map((p) => `${p.name}: ${p.suits} ${p.includes.join(', ')}`)].filter(Boolean),
@@ -85,7 +85,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return {
         ...base,
         title: t('Gallery: Our Reels, Films & Photos'),
-        description: clip(`${c.gallery.intro} Work by ${brand}, Bengaluru.`),
+        description: clip(`${c.gallery.intro}`),
         crumbs: [{ name: c.gallery.kicker, path }],
         heading: c.gallery.heading,
         text: [c.gallery.intro, ...c.gallery.clips.map((p) => [p.title, p.category, p.kind, p.summary || p.preview.alt].filter(Boolean).join(', ')).filter(Boolean), `${c.gallery.moreHeading} ${c.gallery.moreBody}`],
