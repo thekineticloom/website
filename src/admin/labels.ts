@@ -86,7 +86,7 @@ export const HINTS: Record<string, string> = {
   clientPortalUrl: 'Leave empty until the client portal exists. When filled in, a “Client login” button shows in the footer.',
   icon: 'Icon shown in the circle for this stage.',
   focus: 'Which part of the picture stays visible when cropped, e.g. "50% 30%" keeps the upper middle.',
-  slideSeconds: 'How long each slide shows before moving on (users can also swipe or click).',
+  slideSeconds: 'How long each slide shows before moving on (it stops once a visitor taps, swipes or picks a service).',
 }
 
 /** Long-form text gets a multi-line box. */

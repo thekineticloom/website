@@ -8,6 +8,8 @@ export function AboutHero() {
   const { about } = useContent()
   return (
     <MediaSection media={about.background} scrim="hero" priority full label="About us" className="flex items-end">
+      {/* Shade behind the title: the white ball passes right behind it */}
+      <div className="absolute inset-0 -z-10 bg-black/40 md:bg-transparent md:bg-gradient-to-r md:from-black/60 md:via-black/45 md:to-transparent" aria-hidden="true" />
       <div className="container-x pt-safe-header w-full pb-[max(3rem,env(safe-area-inset-bottom))] md:pb-20">
         <Reveal>
           <p className="label-wide">{about.kicker}</p>

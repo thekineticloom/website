@@ -26,6 +26,7 @@ export function ServicesShowcase() {
           aria-label="Our services"
           onMouseEnter={() => c.setPaused(true)}
           onMouseLeave={() => c.setPaused(false)}
+          onTouchStart={c.hold}
           onFocus={() => c.setPaused(true)}
           onBlur={(e) => !regionRef.current?.contains(e.relatedTarget as Node) && c.setPaused(false)}
           onKeyDown={(e) => {
@@ -33,7 +34,7 @@ export function ServicesShowcase() {
             if (e.key === 'ArrowLeft') c.go(-1)
           }}
         >
-          <ServiceText cur={c.cur} />
+          <ServiceText cur={c.cur} announce={c.paused} />
           <ServiceSlides c={c} />
         </div>
       </div>

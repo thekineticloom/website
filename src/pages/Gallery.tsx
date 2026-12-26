@@ -4,7 +4,6 @@ import { PageIntro } from '../components/ui/PageIntro'
 import { useSeo } from '../lib/seo'
 import { GalleryGrid } from '../sections/gallery/GalleryGrid'
 import { GalleryMore } from '../sections/gallery/GalleryMore'
-import { CtaBand } from '../sections/shared/CtaBand'
 
 export default function Gallery() {
   const { gallery } = useContent()
@@ -17,7 +16,6 @@ export default function Gallery() {
         <GalleryGrid />
         <GalleryMore />
       </div>
-      <CtaBand />
     </>
   )
 }

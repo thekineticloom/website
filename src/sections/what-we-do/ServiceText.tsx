@@ -2,10 +2,10 @@ import { AnimatePresence, motion } from 'motion/react'
 import type { ServiceSlide } from '../../content/types'
 import { ease } from '../../components/motion/ease'
 
-/** Glass text panel that changes with the active service slide. */
-export function ServiceText({ cur }: { cur: ServiceSlide }) {
+/** Glass text panel that changes with the active service slide. Screen readers hear changes only when the visitor made them (`announce`). */
+export function ServiceText({ cur, announce }: { cur: ServiceSlide; announce: boolean }) {
   return (
-    <div className="glass order-2 rounded-3xl p-6 md:order-1 md:p-10" aria-live="polite">
+    <div className="glass order-2 rounded-3xl p-6 md:order-1 md:p-10" aria-live={announce ? 'polite' : 'off'}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={cur.id}

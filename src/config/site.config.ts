@@ -64,7 +64,7 @@ export const siteConfig: SiteContent = {
     heading: 'What we do.',
     intro: 'Film, photos, carousels, posting and marketing. Choose one, or let us handle it all.',
     background: media.servicesVideo,
-    slideSeconds: 6,
+    slideSeconds: 12,
     slides: [
       {
         id: 'videography',
@@ -113,7 +113,7 @@ export const siteConfig: SiteContent = {
   work: {
     heading: 'What we’ve done.',
     intro:
-      'We have grown alongside small brands from their very first post, and helped established names sharpen the voice they are known for. Whatever the size, the job is the same: learn how you speak, then turn it into films, photos and carousels that feel unmistakably yours and keep people watching.',
+      'From a small brand’s very first post to established names, the job is the same: learn how you speak, then make films, photos and carousels that keep people watching.',
     button: { label: 'View work', href: '/gallery' },
   },
 

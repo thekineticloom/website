@@ -12,7 +12,7 @@ export function PageIntro({ kicker, heading, intro, titleClassName = '' }: { kic
         <DisplayTitle className={['mt-4', titleClassName, 'text-[clamp(2.5rem,8vw,7rem)]!'].filter(Boolean).join(' ')}>{heading}</DisplayTitle>
       </Reveal>
       <Reveal delay={0.1}>
-        <p className="muted mt-6 max-w-2xl text-lg md:text-xl">{intro}</p>
+        <p className="mt-6 max-w-2xl text-lg md:text-xl">{intro}</p>
       </Reveal>
     </>
   )

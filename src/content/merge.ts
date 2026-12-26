@@ -32,6 +32,9 @@ const RETIRED: Array<[string[], string[]]> = [
   [['contact', 'submitLabel'], ['Submit']],
   [['footer', 'heading'], ['Lets Work Together']],
   [['hero', 'subtitle'], ['Intentional film for brands and beings', 'Intentional film for brands and beings.', 'We weave motion, light and story into content that moves people — and moves your numbers.']],
+  [['work', 'intro'], [
+    'We have grown alongside small brands from their very first post, and helped established names sharpen the voice they are known for. Whatever the size, the job is the same: learn how you speak, then turn it into films, photos and carousels that feel unmistakably yours and keep people watching.',
+  ]],
   [['services', 'intro'], ['Three crafts, one loom.', 'Three crafts, one loom. Pick one or weave them together into a full content system.']],
   [['gallery', 'moreHeading'], ['Want to see more?']],
   [['gallery', 'moreBody'], ['Our latest work goes up on Instagram first. Follow along, or tell us about your project and we will plan something together.']],
@@ -113,6 +116,9 @@ function upgradeForNiche(content: SiteContent, d: SiteContent): SiteContent {
   if (sameLink(c.hero.primaryCta, 'Contact Us', '/contact')) c.hero.primaryCta = { ...d.hero.primaryCta }
   if (sameLink(c.hero.secondaryCta, 'Our Work', '/gallery')) c.hero.secondaryCta = { ...d.hero.secondaryCta }
   if (sameLink(c.gallery.morePrimary, 'See more on Instagram', c.site.instagramUrl)) c.gallery.morePrimary = { ...d.gallery.morePrimary }
+
+  // Services used to change every 6 seconds, which was too quick to read
+  if (c.services.slideSeconds === 6) c.services.slideSeconds = d.services.slideSeconds
 
   // New opening film: only where the previous built-in one is still in place
   if (sitePath(c.hero.background?.src) === media.processVideo.src) c.hero.background = { ...d.hero.background }
