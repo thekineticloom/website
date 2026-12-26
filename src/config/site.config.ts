@@ -80,7 +80,7 @@ export const siteConfig: SiteContent = {
         kicker: '02 — Stills',
         body: 'Editorial-grade stills of your people, product and spaces — lit with purpose, retouched with restraint and delivered in every crop you need.',
         bullets: ['Athlete & portrait sessions', 'Product & menu photography', 'Machines in detail', 'Web, print & social crops'],
-        media: media.tripod,
+        media: media.flowerCandle,
       },
       {
         id: 'carousels',
@@ -96,7 +96,7 @@ export const siteConfig: SiteContent = {
         kicker: '04 — Management',
         body: 'We plan your month, write the captions and post for you, so your page stays active while you run the business.',
         bullets: ['Monthly content plan', 'Captions and hooks', 'Scheduling and posting'],
-        media: media.scooterClip,
+        media: media.phoneInHand,
       },
       {
         id: 'marketing-strategy',
@@ -136,7 +136,7 @@ export const siteConfig: SiteContent = {
     heading: 'From concept to final cut.',
     intro: 'A clear, five-stage path so you always know what is happening, what is next and when it lands.',
     // Same video as the home hero (desktop + phone versions)
-    background: media.heroVideo,
+    background: media.processVideo,
     steps: [
       {
         id: 'discovery',

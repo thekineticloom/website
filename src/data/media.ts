@@ -81,8 +81,14 @@ export const ctaPhotos: Media[] = [
 ]
 
 export const media = {
-  // Opening video: home hero, Our Process and the 404 page. Swap it in /admin → Home hero → Background.
+  // Home opening video (also the 404 page). Swap it in /admin → Home hero → Background.
   heroVideo: {
+    ...v('pitch-opening', 'Footballers warming up on a pitch, balls rolling past the camera', '70% 50%'),
+    srcMobile: `${MEDIA_BASE}/media/videos/phone-opening.mp4`,
+    posterMobile: `${MEDIA_BASE}/media/posters/phone-opening.jpg`,
+  },
+  // Our Process background
+  processVideo: {
     ...v('moto-wide', 'Close-up of a red motorcycle tank', '50% 60%'),
     // Phones get their own portrait loop: trainer, motorcycle, footballer (720×1280, 7 s, ~0.8 MB)
     srcMobile: `${MEDIA_BASE}/media/videos/phone-opening.mp4`,
@@ -104,6 +110,8 @@ export const media = {
   scooterClip,
 
   // Photos
+  flowerCandle: { ...img('flower-candle', 'Candle with purple and white wax flowers, seen from above', '50% 60%'), srcMobile: `${MEDIA_BASE}/media/images/flower-candle-mobile.jpg` },
+  phoneInHand: { ...img('phone-in-hand', 'Two hands holding a phone over green turf', '50% 50%'), srcMobile: `${MEDIA_BASE}/media/images/phone-in-hand-mobile.jpg` },
   motorsport: img('motorsport', 'Red Yezdi motorcycle tank detail', '50% 60%'),
   foam: img('foam', 'Macro coffee foam texture'),
   tripod: img('tripod', 'Camera on a tripod mid-shoot', '50% 40%'),
