@@ -30,6 +30,9 @@
 - Gallery pieces (`GalleryPiece`): silent preview + optional full film. `admin/FilmField.tsx` uploads the MP4 untouched, so it keeps its sound (95 MB limit, stored in R2).
 - `content/merge.ts` `upgradeForNiche` replaces old published defaults and retired files; `/api/content` serves the upgraded copy.
 
+## Wording rule
+- The studio works with brands of every kind. Don't limit headlines, titles or descriptions to particular industries. Gallery categories only describe a piece.
+
 ## Design rules
 - **Layout:** the owner likes the current page structure, section order and placement. Don't change them unless asked.
 - **Fonts:** Archivo (variable, self-hosted) for everything: set wide (`font-wide`, `h-display`, `label-wide`) for titles and at normal width for reading. `.statement` is the one large sentence of a section.

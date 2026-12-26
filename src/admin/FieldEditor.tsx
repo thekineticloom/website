@@ -36,7 +36,7 @@ const NEW_ITEMS: Record<string, unknown> = {
   'testimonials.items': { quote: '', role: '', photo: NO_PHOTO },
 }
 const CHOICES: Record<string, string[]> = {
-  category: ['', 'Fitness', 'Sports', 'Automotive', 'Other'],
+  category: ['', 'Fitness', 'Sports', 'Automotive', 'Food & drink', 'Fashion & beauty', 'Real estate', 'Events', 'Business', 'Other'],
   kind: ['', 'Client work', 'Concept work'],
 }
 
