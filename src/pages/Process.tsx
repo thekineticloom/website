@@ -19,8 +19,11 @@ export default function Process() {
       <div className="container-x pt-safe-header pb-10">
         <PageIntro kicker={process.kicker} heading={process.heading} intro={process.intro} titleClassName="max-w-5xl" />
       </div>
-      <ProcessStageBar steps={steps} active={active} onJump={jump} />
-      <ProcessSteps steps={steps} active={active} register={register} />
+      {/* The wrapper lets the sticky bar leave with the last stage, before the contact band */}
+      <div>
+        <ProcessStageBar steps={steps} active={active} onJump={jump} />
+        <ProcessSteps steps={steps} active={active} register={register} />
+      </div>
       <CtaBand />
     </>
   )

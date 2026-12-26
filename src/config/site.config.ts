@@ -13,7 +13,7 @@ export const siteConfig: SiteContent = {
     name: 'The Kinetic Loom',
     tagline: 'Video Production Agency',
     description:
-      'The Kinetic Loom is a Bengaluru video production studio making films, reels, photos and carousels for fitness, sports and automotive brands, with posting and marketing support.',
+      'The Kinetic Loom is a Bengaluru video production studio making films, reels, photos and carousels for brands of every kind, with posting and marketing support.',
     url: 'https://thekineticloom.com',
     ogImage: '/media/posters/share.jpg',
     email: 'thekineticloom@gmail.com',
@@ -29,7 +29,7 @@ export const siteConfig: SiteContent = {
     eyebrow: 'Video Production Agency',
     titleTop: 'The',
     titleMain: 'Kinetic Loom',
-    subtitle: 'Films and reels for fitness, sports and automotive brands.',
+    subtitle: 'Films and reels for brands of every kind.',
     primaryCta: { label: 'See our work', href: '/gallery' },
     secondaryCta: { label: 'WhatsApp us', href: 'whatsapp' },
     background: media.heroVideo,
@@ -52,7 +52,7 @@ export const siteConfig: SiteContent = {
     heading: 'We are The Kinetic Loom.',
     paragraphs: [
       'A small, obsessive crew of filmmakers, photographers and editors who believe every brand has a rhythm worth capturing. We thread together movement, light and story until the final piece feels inevitable.',
-      'From sweat-soaked gym floors to idling engines and the quiet craft of local businesses, we show up with cinema-grade kit and a social-first mindset — so the content looks premium and performs where your audience actually scrolls.',
+      'Whatever you make, sell or do, we show up with cinema-grade kit and a social-first mindset, so the content looks premium and performs where your audience actually scrolls.',
       'Every project is built with you, not just for you: clear plans, honest timelines and edits you are proud to post.',
     ],
     stats: [],
@@ -64,14 +64,14 @@ export const siteConfig: SiteContent = {
     heading: 'What we do.',
     intro: 'Film, photos, carousels, posting and marketing. Choose one, or let us handle it all.',
     background: media.servicesVideo,
-    slideSeconds: 6,
+    slideSeconds: 12,
     slides: [
       {
         id: 'videography',
         title: 'Videography',
         kicker: '01 — Motion',
         body: 'Brand films, reels, ads and event coverage shot with cinematic intent and cut for the platform they live on. Sound design, colour grade and captions included.',
-        bullets: ['Brand & promo films', 'Instagram Reels & YouTube Shorts', 'Event & race-day coverage', 'Colour grading & sound design'],
+        bullets: ['Brand & promo films', 'Instagram Reels & YouTube Shorts', 'Event coverage', 'Colour grading & sound design'],
         media: media.ballClip,
       },
       {
@@ -79,7 +79,7 @@ export const siteConfig: SiteContent = {
         title: 'Photography',
         kicker: '02 — Stills',
         body: 'Editorial-grade stills of your people, product and spaces — lit with purpose, retouched with restraint and delivered in every crop you need.',
-        bullets: ['Athlete & portrait sessions', 'Product & menu photography', 'Machines in detail', 'Web, print & social crops'],
+        bullets: ['People & portrait sessions', 'Product & menu photography', 'Spaces & interiors', 'Web, print & social crops'],
         media: media.tripod,
       },
       {
@@ -113,7 +113,7 @@ export const siteConfig: SiteContent = {
   work: {
     heading: 'What we’ve done.',
     intro:
-      'We have grown alongside small brands from their very first post, and helped established names sharpen the voice they are known for. Whatever the size, the job is the same: learn how you speak, then turn it into films, photos and carousels that feel unmistakably yours and keep people watching.',
+      'From a small brand’s very first post to established names, the job is the same: learn how you speak, then make films, photos and carousels that keep people watching.',
     button: { label: 'View work', href: '/gallery' },
   },
 

@@ -118,7 +118,7 @@ export interface WorkContent {
 /** One piece in the gallery: a silent preview loop on the tile, and (optionally) the full film with sound. */
 export interface GalleryPiece {
   title: string
-  category: '' | 'Fitness' | 'Sports' | 'Automotive' | 'Other'
+  category: '' | 'Fitness' | 'Sports' | 'Automotive' | 'Food & drink' | 'Fashion & beauty' | 'Real estate' | 'Events' | 'Business' | 'Other'
   /** Concept work always carries a visible label. */
   kind: '' | 'Client work' | 'Concept work'
   /** One line on what was made. */

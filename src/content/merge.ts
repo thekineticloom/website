@@ -24,6 +24,7 @@ const RETIRED: Array<[string[], string[]]> = [
     'Tell us what you are building. We usually reply within 48 hours with ideas, a plan and an honest quote.',
   ]],
   [['site', 'description'], [
+    'The Kinetic Loom is a Bengaluru video production studio making films, reels, photos and carousels for fitness, sports and automotive brands, with posting and marketing support.',
     'The Kinetic Loom is a video production agency crafting cinematic videography, photography and scroll-stopping carousels for fitness brands, small businesses and motorsport.',
     'The Kinetic Loom is a Bengaluru video production agency crafting cinematic videography, photography and scroll-stopping carousels for brands of every size, from first launch to established names.',
   ]],
@@ -31,7 +32,13 @@ const RETIRED: Array<[string[], string[]]> = [
   [['contact', 'body'], ['Share a few details and we will reply within two working days. Prefer email? Tap the address to write to us or copy it.']],
   [['contact', 'submitLabel'], ['Submit']],
   [['footer', 'heading'], ['Lets Work Together']],
-  [['hero', 'subtitle'], ['Intentional film for brands and beings', 'Intentional film for brands and beings.', 'We weave motion, light and story into content that moves people — and moves your numbers.']],
+  [['about', 'paragraphs', '1'], [
+    'From sweat-soaked gym floors to idling engines and the quiet craft of local businesses, we show up with cinema-grade kit and a social-first mindset — so the content looks premium and performs where your audience actually scrolls.',
+  ]],
+  [['hero', 'subtitle'], ['Films and reels for fitness, sports and automotive brands.', 'Intentional film for brands and beings', 'Intentional film for brands and beings.', 'We weave motion, light and story into content that moves people — and moves your numbers.']],
+  [['work', 'intro'], [
+    'We have grown alongside small brands from their very first post, and helped established names sharpen the voice they are known for. Whatever the size, the job is the same: learn how you speak, then turn it into films, photos and carousels that feel unmistakably yours and keep people watching.',
+  ]],
   [['services', 'intro'], ['Three crafts, one loom.', 'Three crafts, one loom. Pick one or weave them together into a full content system.']],
   [['gallery', 'moreHeading'], ['Want to see more?']],
   [['gallery', 'moreBody'], ['Our latest work goes up on Instagram first. Follow along, or tell us about your project and we will plan something together.']],
@@ -89,6 +96,12 @@ function replaceFiles(v: unknown): unknown {
   return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, replaceFiles(x)]))
 }
 
+const OPEN_BULLETS: Record<string, string> = {
+  'Event & race-day coverage': 'Event coverage',
+  'Athlete & portrait sessions': 'People & portrait sessions',
+  'Machines in detail': 'Spaces & interiors',
+}
+
 const sameLink = (l: Link | undefined, label: string, href: string) => l?.label?.trim().toLowerCase() === label.toLowerCase() && l.href?.trim() === href
 const OLD_STATS = [/^3\|Crafts under one roof$/i, /^48h\|/i]
 const ONLY_4K = /^4K\|Cinema-grade capture$/i
@@ -113,6 +126,12 @@ function upgradeForNiche(content: SiteContent, d: SiteContent): SiteContent {
   if (sameLink(c.hero.primaryCta, 'Contact Us', '/contact')) c.hero.primaryCta = { ...d.hero.primaryCta }
   if (sameLink(c.hero.secondaryCta, 'Our Work', '/gallery')) c.hero.secondaryCta = { ...d.hero.secondaryCta }
   if (sameLink(c.gallery.morePrimary, 'See more on Instagram', c.site.instagramUrl)) c.gallery.morePrimary = { ...d.gallery.morePrimary }
+
+  // The studio works with every kind of brand: swap the old built-in points that named only a few
+  for (const s of c.services.slides) s.bullets = s.bullets.map((b) => OPEN_BULLETS[b.trim()] ?? b)
+
+  // Services used to change every 6 seconds, which was too quick to read
+  if (c.services.slideSeconds === 6) c.services.slideSeconds = d.services.slideSeconds
 
   // New opening film: only where the previous built-in one is still in place
   if (sitePath(c.hero.background?.src) === media.processVideo.src) c.hero.background = { ...d.hero.background }

@@ -7,7 +7,7 @@ import { RunPill } from '../../components/ui/RunPill'
 
 /** Home "What we do": intro line, About/What We Do running-light buttons, photo on desktop. */
 export function ServicesIntro() {
-  const { about, services } = useContent()
+  const { services } = useContent()
   return (
     <div className="container-x grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
       <div>
@@ -15,8 +15,7 @@ export function ServicesIntro() {
           <h2 className="label-wide">{services.heading}</h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="statement mt-10">{about.paragraphs[0]}</p>
-          <p className="muted mt-5 text-lg md:text-xl">{services.intro}</p>
+          <p className="statement mt-10">{services.intro}</p>
         </Reveal>
         <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-3">
           <RunPill href="/about">
