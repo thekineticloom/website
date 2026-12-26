@@ -10,7 +10,7 @@ export function ContactHero() {
     <MediaSection media={contact.background} scrim="hero" priority label="Contact" className="flex min-h-[62dvh] items-center justify-center">
       <div className="container-x pt-safe-header pb-16 text-center">
         <Reveal>
-          <DisplayTitle className="text-[clamp(3.25rem,15vw,11rem)]!">{contact.title}</DisplayTitle>
+          <DisplayTitle className="text-[clamp(2.9rem,14.5vw,11rem)]!">{contact.title}</DisplayTitle>
         </Reveal>
       </div>
     </MediaSection>

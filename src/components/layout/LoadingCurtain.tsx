@@ -8,8 +8,8 @@ export function LoadingCurtain({ show }: { show: boolean }) {
       {show && (
         <motion.div
           key="curtain"
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#05060a] text-white"
-          exit={{ opacity: 0, transition: { duration: 0.6 } }}
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink text-[var(--fg)]"
+          exit={{ opacity: 0, transition: { duration: 0.35 } }}
           aria-hidden="true"
         >
           <Logo animate className="h-24 w-auto [--logo-accent:currentColor] md:h-32" />

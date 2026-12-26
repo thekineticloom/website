@@ -16,7 +16,7 @@ export function Packages() {
       <div className="container-x">
         <Reveal>
           <h2 className="label-wide">{packages.heading}</h2>
-          {packages.intro && <p className="mt-5 max-w-2xl text-lg font-semibold md:text-2xl">{packages.intro}</p>}
+          {packages.intro && <p className="statement mt-5 max-w-3xl">{packages.intro}</p>}
         </Reveal>
         <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((p, i) => {

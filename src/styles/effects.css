@@ -1,23 +1,30 @@
-/* Small one-off effects: footer text, hero text shadow, home buttons, CTA photo carousel. */
+/* Small one-off effects: opening threads, home buttons, CTA photo carousel, film player, media guard. */
 
-/* Footer copyright: soft, solid grey on the #212121 panel */
-.footer-mirage {
-  color: rgb(255 255 255 / 0.62);
+/* Home opening: strips of ink slide away, every other one the other way, like threads on a loom */
+.thread {
+  flex: 1;
+  margin-inline: -0.5px;
+  background: var(--color-ink);
+  transform-origin: top;
+  animation: thread 1.25s cubic-bezier(0.76, 0, 0.18, 1) both;
 }
-
-/* Hero text: solid colour with a soft, layered shadow so it lifts off any video */
-.text-pop {
-  color: var(--fg);
+.thread:nth-child(even) {
+  transform-origin: bottom;
 }
-.hero-copy :is(p, h1, .text-pop) {
-  text-shadow:
-    0 1px 2px rgb(0 0 0 / 0.35),
-    0 6px 24px rgb(0 0 0 / 0.35);
+@keyframes thread {
+  to {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .threads {
+    display: none;
+  }
 }
 
 /* Home buttons with the running light: faint track, light starts at different points */
 .run-pill {
-  border-color: rgb(255 255 255 / 0.18);
+  border-color: rgb(255 239 211 / 0.3);
 }
 .run-pill .run-line rect {
   animation-delay: var(--run-delay, 0s);
@@ -27,7 +34,7 @@
 .cta-photo {
   opacity: 0;
   transform: scale(1.06);
-  transition: opacity 0.9s ease, transform 2.9s linear;
+  transition: opacity 1.6s ease, transform 6.6s linear;
 }
 .cta-photo.is-on {
   opacity: 1;
@@ -43,7 +50,7 @@
 
 /* Film player (native <dialog>): dark backdrop, and no page scroll behind it */
 .film-dialog::backdrop {
-  background: rgb(3 5 14 / 0.92);
+  background: rgb(5 10 24 / 0.94);
 }
 html:has(.film-dialog[open]) {
   overflow: hidden;

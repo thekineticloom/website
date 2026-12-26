@@ -1,29 +1,40 @@
-/* Text styles: gradient titles, wide labels, display headings, muted text. */
+/* Text styles: Archivo, set wide for titles and at normal width for reading. */
 
 @layer components {
-  .text-gradient-title {
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .text-gradient-email {
-    background: var(--email-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .label-wide {
-    @apply font-wide text-sm tracking-[0.14em] uppercase md:text-base;
+  .font-wide,
+  .h-display {
+    font-stretch: 122%;
+    font-weight: 600;
+    letter-spacing: -0.03em;
   }
   .h-display {
-    @apply font-display leading-[0.95] tracking-tight uppercase;
+    @apply uppercase;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  /* Section names and small headings above a statement */
+  .label-wide {
+    font-stretch: 112%;
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--color-cream);
+  }
+  @media (min-width: 768px) {
+    .label-wide {
+      font-size: 1.375rem;
+    }
+  }
+  /* The one large sentence of a section */
+  .statement {
+    font-size: clamp(1.4rem, 1.05rem + 1.6vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
   }
   .muted {
     color: var(--fg-muted);
-  }
-  .rule {
-    border-color: var(--line);
   }
 }

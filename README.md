@@ -12,7 +12,7 @@ Cinematic, media-first portfolio site for **The Kinetic Loom** (video production
 - **Motion** (Framer Motion): logo reveal, dropdown menu, carousel, page and scroll animations
 - **React Router**: real URLs for every page, with back/forward working
 - **Cloudflare Pages + Pages Functions + R2**: hosting, editor backend, media storage ($0 egress)
-- Fonts self-hosted via Fontsource: *Audiowide* (display, as in the mockups), *Michroma* (wide labels), *Manrope* (body, brand font)
+- Fonts self-hosted via Fontsource: *Archivo* variable (wide for titles, normal width for body)
 
 ## Run locally
 ```bash

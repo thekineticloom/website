@@ -15,7 +15,7 @@ interface Props {
   site: SiteSettings
 }
 
-/** The glass dropdown menu: one list of pages in the wide label font (current page has the running light), then email + Instagram icons. */
+/** The glass dropdown menu: one list of pages in the wide title font (current page has the running light), then email + Instagram icons. */
 export function SiteMenu({ ref, menuId, links, site }: Props) {
   // Arrow-key navigation inside the menu
   const onPanelKey = (e: KeyboardEvent) => {
@@ -35,9 +35,9 @@ export function SiteMenu({ ref, menuId, links, site }: Props) {
       aria-label="Site menu"
       onKeyDown={onPanelKey}
       className="glass-strong absolute top-[calc(100%+0.75rem)] right-0 w-[min(88vw,22rem)] origin-top-right md:right-auto md:left-0 md:origin-top-left overflow-hidden rounded-3xl p-2 shadow-2xl shadow-black/40"
-      initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0 round 24px)', y: -6 }}
-      animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0 round 24px)', y: 0 }}
-      exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0 round 24px)', y: -6 }}
+      initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0 round 6px)', y: -6 }}
+      animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0 round 6px)', y: 0 }}
+      exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0 round 6px)', y: -6 }}
       transition={{ duration: 0.5, ease }}
     >
       <ul className="grid gap-1 p-1">
@@ -48,13 +48,13 @@ export function SiteMenu({ ref, menuId, links, site }: Props) {
               end
               role="menuitem"
               className={({ isActive }) =>
-                `menu-item font-wide flex min-h-12 items-center rounded-2xl px-4 text-[0.8rem] tracking-[0.14em] uppercase transition-colors hover:bg-white/[0.07] md:text-sm ${isActive && !l.href.includes('#') ? 'run-border' : ''}`
+                `menu-item font-wide flex min-h-12 items-center rounded-2xl px-4 text-lg transition-colors hover:bg-white/[0.07] ${isActive && !l.href.includes('#') ? 'run-border' : ''}`
               }
             >
               {({ isActive }) => (
                 <>
                   {l.label}
-                  {isActive && !l.href.includes('#') && <RunLine radius={16} />}
+                  {isActive && !l.href.includes('#') && <RunLine radius={4} />}
                 </>
               )}
             </NavLink>

@@ -10,7 +10,7 @@ export function WorkIntro() {
     <div className="container-x mt-28 md:mt-36">
       <Reveal className="max-w-3xl">
         <h2 className="label-wide">{work.heading}</h2>
-        <p className="mt-5 text-lg leading-snug font-semibold md:text-2xl">{work.intro}</p>
+        <p className="statement mt-5">{work.intro}</p>
       </Reveal>
       {work.button.label && (
         <Reveal delay={0.1} className="mt-8 md:mt-10">

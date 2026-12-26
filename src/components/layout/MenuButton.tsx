@@ -17,7 +17,7 @@ export function MenuButton({ ref, open, menuId, onToggle, onKeyboardOpen }: Prop
     <button
       ref={ref}
       type="button"
-      className="-mr-3 drop-shadow-[0_1px_6px_rgb(0_0_0/0.6)] inline-flex size-12 items-center justify-center rounded-full text-[var(--fg)] md:mr-0 md:border md:border-[var(--line)] md:transition-colors md:duration-300 md:hover:bg-[var(--fg)] md:hover:text-[rgb(var(--scrim-rgb))]"
+      className="-mr-3 inline-flex size-12 items-center justify-center rounded-full text-[var(--fg)] md:mr-0 md:border md:border-[var(--line)] md:transition-colors md:duration-300 md:hover:bg-[var(--fg)] md:hover:text-navy"
       aria-expanded={open}
       aria-controls={menuId}
       aria-haspopup="true"

@@ -14,9 +14,9 @@ export function ServiceText({ cur }: { cur: ServiceSlide }) {
           exit={{ opacity: 0, y: -18 }}
           transition={{ duration: 0.45, ease }}
         >
-          <p className="label-wide muted text-xs!">{cur.kicker}</p>
-          <h2 className="h-display mt-3 text-[clamp(1.6rem,8.4vw,2.25rem)] break-words md:text-[clamp(1.9rem,4vw,3.4rem)]">{cur.title}</h2>
-          <p className="mt-5 text-lg leading-relaxed font-semibold md:text-xl">{cur.body}</p>
+          <p className="label-wide muted text-base!">{cur.kicker}</p>
+          <h2 className="h-display mt-3 text-[clamp(1.45rem,7.2vw,2.25rem)] break-words md:text-[clamp(1.2rem,2.75vw,2.75rem)]">{cur.title}</h2>
+          <p className="mt-5 text-lg leading-relaxed font-medium md:text-xl">{cur.body}</p>
           <ul className="mt-6 grid gap-2 sm:grid-cols-2">
             {cur.bullets.map((b) => (
               <li key={b} className="flex items-center gap-2 text-sm md:text-base">
