@@ -38,6 +38,7 @@ export function ClientLogos() {
             </div>
           ))}
         </div>
+        <div className="media-shield" aria-hidden="true" />
       </Reveal>
     </section>
   )
