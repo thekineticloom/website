@@ -28,5 +28,5 @@
   --glass: rgb(5 10 24 / 0.72);
   --glass-strong: rgb(5 10 24 / 0.9);
   --glass-border: rgb(255 239 211 / 0.16);
-  --scrim-rgb: 5 10 24;
+  --scrim-rgb: 6 7 11; /* nearly neutral, so footage keeps its own colour */
 }
