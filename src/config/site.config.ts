@@ -72,7 +72,7 @@ export const siteConfig: SiteContent = {
         kicker: '01 — Motion',
         body: 'Brand films, reels, ads and event coverage shot with cinematic intent and cut for the platform they live on. Sound design, colour grade and captions included.',
         bullets: ['Brand & promo films', 'Instagram Reels & YouTube Shorts', 'Event & race-day coverage', 'Colour grading & sound design'],
-        media: media.coachClip,
+        media: media.ballClip,
       },
       {
         id: 'photography',
