@@ -63,10 +63,12 @@ const RETIRED_FILES: Array<[RegExp, Media]> = [
   [/^\/media\/(videos|posters)\/hero(-mobile)?\.\w+$/, media.heroVideo],
   [/^\/media\/(videos|posters)\/(play|about)(-mobile)?\.\w+$/, media.pitchVideo],
   [/^\/media\/(videos|posters)\/services\.\w+$/, media.servicesVideo],
-  [/^\/media\/images\/gym-frame\.jpg$/, media.coachClip],
+  [/^\/media\/images\/gym-frame\.jpg$/, media.ballClip],
   [/^\/media\/images\/fitness-(pose|back)\.jpg$/, media.motorsport],
   [/^\/media\/gallery\/clip-1(-mobile)?\.\w+$/, galleryClips[0].preview],
-  [/^\/media\/gallery\/clip-3(-mobile)?\.\w+$/, galleryClips[3].preview],
+  [/^\/media\/gallery\/clip-3(-mobile)?\.\w+$/, galleryClips[1].preview],
+  [/^\/media\/gallery\/clip-4(-mobile)?\.\w+$/, galleryClips[3].preview],
+  [/^\/media\/gallery\/pitch-feet(-mobile)?\.\w+$/, ctaPhotos[0]],
   [/^\/media\/cta\/wwu-\d(-mobile)?\.jpg$/, ctaPhotos[0]],
 ]
 const sitePath = (u: unknown) => (typeof u === 'string' ? u.trim().replace(/^https?:\/\/(www\.)?thekineticloom\.com(?=\/)/i, '') : '')
@@ -74,6 +76,8 @@ const retiredFile = (u: unknown) => RETIRED_FILES.find(([re]) => re.test(sitePat
 
 /** Copy of a value with every retired built-in file replaced. */
 function replaceFiles(v: unknown): unknown {
+  // The phone opening video was re-cut under a new name
+  if (typeof v === 'string') return v.replace(/^(\/media\/(?:videos|posters)\/)opening-mobile(?=\.\w+$)/, '$1phone-opening')
   if (Array.isArray(v)) return v.map(replaceFiles)
   if (!isObj(v)) return v
   if (typeof v.src === 'string' && typeof v.type === 'string') {

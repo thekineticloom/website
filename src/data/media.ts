@@ -40,19 +40,24 @@ const loop = (name: string, alt: string, webm = false): Media => ({
 
 const piece = (title: string, category: GalleryPiece['category'], preview: Media): GalleryPiece => ({ title, category, kind: '', summary: '', film: '', preview })
 
-const coachClip = loop('clip-4', 'Coach speaking to camera inside a gym', true)
+const ballClip = loop('ball-drill', 'Footballer resting a foot on the ball before a drill')
 const scooterClip = loop('clip-2', 'Hands smoothing a sticker onto a scooter', true)
 
 /** Gallery previews. Full films are added in /admin (Gallery → Pieces). */
 export const galleryClips: GalleryPiece[] = [
-  piece('Ball control', 'Sports', loop('ball-drill', 'Footballer resting a foot on the ball before a drill')),
-  piece('On the gym floor', 'Fitness', coachClip),
+  piece('Ball control', 'Sports', ballClip),
+  piece('Classic motorcycle', 'Automotive', {
+    type: 'video',
+    src: `${MEDIA_BASE}/media/videos/moto-tall.mp4`,
+    poster: `${MEDIA_BASE}/media/posters/moto-tall.jpg`,
+    alt: 'Close-up of a red motorcycle tank and filler cap',
+  }),
   piece('Scooter detail', 'Automotive', scooterClip),
-  piece('First touch', 'Sports', {
+  piece('On the gym floor', 'Fitness', {
     type: 'image',
-    src: `${MEDIA_BASE}/media/gallery/pitch-feet.jpg`,
-    srcMobile: `${MEDIA_BASE}/media/gallery/pitch-feet-mobile.jpg`,
-    alt: 'Footballer lifting the ball with one foot on a sunlit pitch',
+    src: `${MEDIA_BASE}/media/gallery/trainer.jpg`,
+    srcMobile: `${MEDIA_BASE}/media/gallery/trainer-mobile.jpg`,
+    alt: 'Trainer smiling between sets in a gym',
   }),
 ]
 
@@ -79,9 +84,9 @@ export const media = {
   // Opening video: home hero, Our Process and the 404 page. Swap it in /admin → Home hero → Background.
   heroVideo: {
     ...v('moto-wide', 'Close-up of a red motorcycle tank', '50% 60%'),
-    // Phones get their own portrait loop: gym coach, motorcycle, footballer (720×1280, 7 s, ~0.9 MB)
-    srcMobile: `${MEDIA_BASE}/media/videos/opening-mobile.mp4`,
-    posterMobile: `${MEDIA_BASE}/media/posters/opening-mobile.jpg`,
+    // Phones get their own portrait loop: trainer, motorcycle, footballer (720×1280, 7 s, ~0.8 MB)
+    srcMobile: `${MEDIA_BASE}/media/videos/phone-opening.mp4`,
+    posterMobile: `${MEDIA_BASE}/media/posters/phone-opening.jpg`,
   },
   // Home lower half, Gallery and About background
   pitchVideo: {
@@ -95,7 +100,7 @@ export const media = {
     posterMobile: `${MEDIA_BASE}/media/posters/moto-tall.jpg`,
   },
   contactVideo: { ...v('contact', 'Close-up of a red Yezdi motorcycle tank', '60% 50%'), srcWebm: `${MEDIA_BASE}/media/videos/contact.webm` },
-  coachClip,
+  ballClip,
   scooterClip,
 
   // Photos

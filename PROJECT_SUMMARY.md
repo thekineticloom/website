@@ -24,7 +24,7 @@
 - Root: `public/` media, favicon, `boot.js` (theme + reload guard), `_headers`, `_routes.json` · `.github/workflows/zap-scan.yml` · `README.md`, `READ-ME-FIRST.md` setup guides
 
 ## December 2026 update
-- Opening video: `moto-wide.mp4` (desktop) and `opening-mobile.mp4` (phone). Swap it in /admin → Home hero → Background.
+- Opening video: `moto-wide.mp4` (desktop) and `phone-opening.mp4` (phone). Swap it in /admin → Home hero → Background.
 - `lib/links.ts`: the link `whatsapp` becomes a wa.me link once Site → WhatsApp number is set; until then the button is "Contact us" → `/contact`. An empty label hides a home button.
 - `lib/complete.ts`: case studies (home), packages (What We Do) and their menu links stay hidden until fully filled in. Reviews show a role only. No client names, logos or prices anywhere.
 - Gallery pieces (`GalleryPiece`): silent preview + optional full film. `admin/FilmField.tsx` uploads the MP4 untouched, so it keeps its sound (95 MB limit, stored in R2).
