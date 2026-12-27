@@ -48,6 +48,7 @@ const trainerPhoto: Media = {
   src: `${MEDIA_BASE}/media/gallery/trainer.jpg`,
   srcMobile: `${MEDIA_BASE}/media/gallery/trainer-mobile.jpg`,
   alt: 'Trainer smiling between sets in a gym',
+  focus: '50% 25%',
 }
 
 /** Gallery previews. Full films are added in /admin (Gallery → Pieces). */
