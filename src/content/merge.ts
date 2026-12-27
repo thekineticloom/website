@@ -70,6 +70,7 @@ const RETIRED_FILES: Array<[RegExp, Media]> = [
   [/^\/media\/(videos|posters)\/services\.\w+$/, media.servicesVideo],
   [/^\/media\/images\/gym-frame\.jpg$/, media.ballClip],
   [/^\/media\/images\/fitness-(pose|back)\.jpg$/, media.motorsport],
+  [/^\/media\/images\/tripod\.jpg$/, media.trainerPhoto],
   [/^\/media\/gallery\/clip-1(-mobile)?\.\w+$/, galleryClips[0].preview],
   [/^\/media\/gallery\/clip-3(-mobile)?\.\w+$/, galleryClips[1].preview],
   [/^\/media\/gallery\/clip-4(-mobile)?\.\w+$/, galleryClips[3].preview],

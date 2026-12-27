@@ -1,11 +1,9 @@
 import { useContent } from '../../content/ContentProvider'
-import { MediaView } from '../../components/backgrounds/MediaView'
 import { Reveal } from '../../components/motion/Reveal'
-import { Unveil } from '../../components/motion/Unveil'
 import { Arrow } from '../../components/ui/Icons'
 import { RunPill } from '../../components/ui/RunPill'
 
-/** Home "What we do": intro line, About/What We Do running-light buttons, photo on desktop. */
+/** Home "What we do": intro line, About/What We Do running-light buttons. The right side stays empty on desktop. */
 export function ServicesIntro() {
   const { services } = useContent()
   return (
@@ -26,9 +24,6 @@ export function ServicesIntro() {
           </RunPill>
         </Reveal>
       </div>
-      <Unveil delay={0.15} className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl md:block">
-        <MediaView media={services.slides[1]?.media ?? services.background} />
-      </Unveil>
     </div>
   )
 }

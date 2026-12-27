@@ -40,7 +40,7 @@ export const siteConfig: SiteContent = {
     background: media.pitchVideo,
     pathways: [
       { title: 'About Us', blurb: 'Who we are and why we shoot.', href: '/about', media: media.pitchHeader },
-      { title: 'What We Do', blurb: 'Film, photos, carousels, posting and marketing.', href: '/what-we-do', media: media.tripod },
+      { title: 'What We Do', blurb: 'Film, photos, carousels, posting and marketing.', href: '/what-we-do', media: media.trainerPhoto },
       { title: 'Gallery', blurb: 'Snippets from our recent shoots.', href: '/gallery', media: media.motorsport },
       { title: 'Our Process', blurb: 'From first idea to final cut.', href: '/process', media: media.foam },
       { title: 'Contact', blurb: "Let's make something that moves.", href: '/contact', media: media.motorsport },
@@ -80,7 +80,7 @@ export const siteConfig: SiteContent = {
         kicker: 'People, products and places',
         body: 'Portraits of your team, clear shots of what you sell, and the place you work from. We crop them for your website, your feed and print.',
         bullets: ['Team and portrait photos', 'Products and menus', 'Shops, gyms and interiors', 'Crops for web, social and print'],
-        media: media.tripod,
+        media: media.trainerPhoto,
       },
       {
         id: 'carousels',
@@ -198,7 +198,7 @@ export const siteConfig: SiteContent = {
     body: 'Tell us what you sell and where we’d be filming. We reply within two working days with ideas, a plan and a quote.',
     primary: { label: 'Fill our form', href: '/contact#form' },
     secondary: { label: 'See our work', href: '/gallery' },
-    background: media.tripod,
+    background: media.trainerPhoto,
     // Swap or add photos in /admin (“What should we film?” band → Background photos)
     photos: ctaPhotos,
   },
