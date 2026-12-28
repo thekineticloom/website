@@ -24,7 +24,7 @@ export function CtaBand() {
           <p className="statement mt-6 max-w-3xl">{cta.body}</p>
         </Reveal>
         <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-4">
-          <SmartLink href={primary.href} className="pill pill-solid">
+          <SmartLink href={primary.href} className="pill pill-glass">
             {primary.label}
           </SmartLink>
           <RunPill href={secondary.href} delay={-2.5}>

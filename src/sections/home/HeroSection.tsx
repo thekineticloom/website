@@ -70,7 +70,7 @@ export function HeroSection() {
                 transition={{ delay: 1.75, duration: 0.8, ease }}
               >
                 {buttons.map((b, i) => (
-                  <SmartLink key={i} href={b.href} className={`pill px-6 ${i === 0 ? 'pill-solid' : ''}`}>
+                  <SmartLink key={i} href={b.href} className={`pill px-6 ${i === 0 ? 'pill-glass' : ''}`}>
                     {b.label} {i === 0 && <Arrow className="h-4 w-4" />}
                   </SmartLink>
                 ))}

@@ -87,7 +87,7 @@ export function ContactForm() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="pill pill-solid px-8 disabled:cursor-wait disabled:opacity-60"
+              className="pill pill-glass px-8 disabled:cursor-wait disabled:opacity-60"
             >
               {status === 'sending' ? 'Sending…' : contact.submitLabel}
             </button>
