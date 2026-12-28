@@ -170,7 +170,7 @@ export const siteConfig: SiteContent = {
         id: 'delivery',
         icon: 'rocket',
         title: 'Post',
-        summary: 'You post, or we post for you. By day 40 we show you what your audience likes. On day 90 you see your first numbers beside your latest. Both reviews come with every plan except Starter.',
+        summary: 'You post, or we post for you. By day 40 we show you what your audience likes. On day 90 you see your first numbers beside your latest. Each plan shows whether both reviews are included.',
         details: ['Files ready to post', 'Posting on Advanced plans', 'Reviews on day 40 and day 90'],
       },
     ],
@@ -223,6 +223,17 @@ export const siteConfig: SiteContent = {
         button: { label: 'Ask about Reels first', href: '/contact?plan=Reels+first#form' },
       },
     ],
+    reelsOnly: {
+      name: 'Reels only',
+      body: 'For a brand that wants video and nothing else. We plan, film, edit and caption every reel. You post them.',
+      options: [
+        { amount: '4 reels', detail: '1 shoot day', reviews: '' },
+        { amount: '8 reels', detail: '1 shoot day', reviews: '' },
+        { amount: '15 reels', detail: '2 shoot days', reviews: 'Day 40 and day 90 reviews' },
+        { amount: '25 reels', detail: '3 shoot days', reviews: 'Day 40 and day 90 reviews' },
+      ],
+      button: { label: 'Ask about Reels only', href: '/contact?plan=Reels+only#form' },
+    },
   },
 
   testimonials: {

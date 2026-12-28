@@ -61,6 +61,8 @@ export const LABELS: Record<string, string> = {
   pathwaysHeading: 'Explore heading',
   items: 'Items',
   slides: 'Slides',
+  reelsOnly: 'Reels only (panel under the plans)',
+  options: 'Monthly amounts',
   photos: 'Background photos (cross-fade, 5 s each)',
   steps: 'Stages',
   stats: 'Stats',
