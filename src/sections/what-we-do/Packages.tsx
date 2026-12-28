@@ -70,12 +70,13 @@ function ReelsOnly() {
           </SmartLink>
         )}
       </div>
-      <ul className="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-4 lg:items-center">
+      <ul className="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-4 lg:content-center">
         {shown.map((o) => (
           <li key={o.amount} className="border-t border-[var(--line)] pt-4">
             <p className="font-title text-2xl font-semibold md:text-3xl">{o.amount}</p>
             <p className="muted mt-1">a month</p>
             <p className="mt-3">{o.detail}</p>
+            {o.reviews?.trim() && <p className="mt-1">{o.reviews}</p>}
           </li>
         ))}
       </ul>

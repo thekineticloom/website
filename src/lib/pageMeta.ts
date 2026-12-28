@@ -78,7 +78,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
         description: clip(`${c.services.intro} Monthly content plans for brands in Bengaluru.`),
         crumbs: [{ name: c.services.heading.replace(/\.$/, ''), path }],
         heading: c.services.heading,
-        text: [c.services.intro, ...c.services.slides.flatMap((s) => [`${s.title}: ${s.body}`, s.bullets.join(', '), s.note || '']), ...completePackages(c).map((p) => `${p.name}: ${p.suits} ${p.includes.join(', ')}`), completePackages(c).length && c.packages.reelsOnly.options.length ? `${c.packages.reelsOnly.name}: ${c.packages.reelsOnly.body} ${c.packages.reelsOnly.options.map((o) => `${o.amount} a month, ${o.detail}`).join('; ')}` : ''].filter(Boolean),
+        text: [c.services.intro, ...c.services.slides.flatMap((s) => [`${s.title}: ${s.body}`, s.bullets.join(', '), s.note || '']), ...completePackages(c).map((p) => `${p.name}: ${p.suits} ${p.includes.join(', ')}`), completePackages(c).length && c.packages.reelsOnly.options.length ? `${c.packages.reelsOnly.name}: ${c.packages.reelsOnly.body} ${c.packages.reelsOnly.options.map((o) => [`${o.amount} a month`, o.detail, o.reviews].filter(Boolean).join(', ')).join('; ')}` : ''].filter(Boolean),
         image: posterOf(c.services.background),
       }
     case '/gallery':
