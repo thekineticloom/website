@@ -34,7 +34,7 @@ export function SiteMenu({ ref, menuId, links, site }: Props) {
       role="menu"
       aria-label="Site menu"
       onKeyDown={onPanelKey}
-      className="glass-strong absolute top-[calc(100%+1.75rem)] md:top-[calc(100%+2rem)] right-0 w-[min(88vw,22rem)] origin-top-right md:right-auto md:left-0 md:origin-top-left overflow-hidden rounded-3xl p-2 shadow-2xl shadow-black/40"
+      className="glass-strong absolute top-[calc(100%+1rem)] md:top-[calc(100%+1.25rem)] right-0 w-[min(88vw,22rem)] origin-top-right md:right-auto md:left-0 md:origin-top-left overflow-hidden rounded-3xl p-2 shadow-2xl shadow-black/40"
       initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0 )', y: -6 }}
       animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0 )', y: 0 }}
       exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0 )', y: -6 }}

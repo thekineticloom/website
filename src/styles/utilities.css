@@ -9,5 +9,5 @@
   min-height: 100dvh;
 }
 @utility pt-safe-header {
-  padding-top: calc(env(safe-area-inset-top) + 7rem);
+  padding-top: calc(env(safe-area-inset-top) + 6rem);
 }

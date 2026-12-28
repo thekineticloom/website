@@ -7,7 +7,7 @@ import { ProcessGlyph } from '../../components/ui/Icons'
 export function ProcessStageBar({ steps, active, onJump }: { steps: ProcessStep[]; active: number; onJump: (i: number) => void }) {
   const progress = steps.length > 1 ? active / (steps.length - 1) : 1
   return (
-    <div className="sticky top-[calc(env(safe-area-inset-top)+6rem)] z-20 ">
+    <div className="sticky top-[calc(env(safe-area-inset-top)+4.5rem)] md:top-[calc(env(safe-area-inset-top)+5rem)] z-20 ">
       <div className="container-x">
         <div className="glass-strong relative px-3 py-2 md:px-6 md:py-3">
           <div className="relative flex items-center justify-between">
