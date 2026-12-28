@@ -233,7 +233,7 @@ export const siteConfig: SiteContent = {
 
   cta: {
     heading: 'When should we film first?',
-    body: 'Tell us what you sell and what you’d like more people to know about it. We’ll reply within two working days to set up a call.',
+    body: 'Tell us what you sell. We’ll reply within two working days to set up a call.',
     primary: { label: 'Plan your first shoot', href: '/contact#form' },
     secondary: { label: 'See our work', href: '/gallery' },
     background: media.trainerPhoto,
