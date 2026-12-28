@@ -1,4 +1,4 @@
-/* Shared building blocks: page container, pill buttons, glass panels. */
+/* Shared building blocks: page container, pill buttons, plain text links over films, glass panels. */
 
 @layer components {
   .container-x {
@@ -15,7 +15,7 @@
     }
   }
 
-  /* Action buttons: Line steel, or frosted glass for the main one (.pill-glass). .pill-solid marks a selected tab. */
+  /* Action buttons: Line steel, or Brushed for the main one (.pill-solid) */
   .pill {
     @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border px-5 py-2 text-base font-medium whitespace-nowrap transition-all duration-500 select-none;
     border-color: var(--line);
@@ -40,30 +40,32 @@
     color: var(--color-ink);
   }
 
-  /* The main button: clear frosted glass that lets the footage through, with a lit top edge.
-     The blurred footage is darkened a little so the white label stays readable over bright shots. */
-  .pill-glass {
-    background: linear-gradient(180deg, rgb(233 236 237 / 0.22), rgb(233 236 237 / 0.1));
-    border-color: rgb(233 236 237 / 0.5);
-    color: var(--color-white);
-    -webkit-backdrop-filter: blur(14px) saturate(1.6) brightness(0.55);
-    backdrop-filter: blur(14px) saturate(1.6) brightness(0.55);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.45),
-      inset 0 -1px 0 rgb(255 255 255 / 0.08),
-      0 10px 30px rgb(0 0 0 / 0.35);
-  }
-  .pill-glass:hover {
-    background: var(--color-brushed);
-    border-color: var(--color-brushed);
-    color: var(--color-ink);
-  }
-
   .pill svg {
     transition: transform 0.5s var(--ease-loom);
   }
   .pill:hover svg:not(.run-line) {
     transform: translateX(3px);
+  }
+
+  /* Plain text links used over films instead of boxed buttons. The underline shows they can be tapped;
+     the main one is bolder, with a bright underline and an arrow. Tap height stays 44px. */
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-2 text-lg font-medium whitespace-nowrap underline decoration-1 underline-offset-8 transition-colors duration-300 md:text-xl;
+    color: var(--fg);
+    text-decoration-color: rgb(233 236 237 / 0.4);
+  }
+  .text-link:hover {
+    text-decoration-color: var(--fg);
+  }
+  .text-link-main {
+    @apply font-semibold decoration-2;
+    text-decoration-color: var(--fg);
+  }
+  .text-link svg {
+    transition: transform 0.5s var(--ease-loom);
+  }
+  .text-link:hover svg {
+    transform: translateX(4px);
   }
 
   .glass {

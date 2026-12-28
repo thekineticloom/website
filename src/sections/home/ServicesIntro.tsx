@@ -1,9 +1,9 @@
 import { useContent } from '../../content/ContentProvider'
 import { Reveal } from '../../components/motion/Reveal'
 import { Arrow } from '../../components/ui/Icons'
-import { RunPill } from '../../components/ui/RunPill'
+import { TextLink } from '../../components/ui/TextLink'
 
-/** Home "What we do": intro line, About/What We Do running-light buttons. The right side stays empty on desktop. */
+/** Home "What we do": intro line, About/What We Do links. The right side stays empty on desktop. */
 export function ServicesIntro() {
   const { services } = useContent()
   return (
@@ -15,13 +15,13 @@ export function ServicesIntro() {
         <Reveal delay={0.1}>
           <p className="statement mt-10">{services.intro}</p>
         </Reveal>
-        <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-3">
-          <RunPill href="/about">
+        <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-x-8 gap-y-2">
+          <TextLink href="/about">
             About Us <Arrow />
-          </RunPill>
-          <RunPill href="/what-we-do" delay={-2.5}>
+          </TextLink>
+          <TextLink href="/what-we-do">
             What We Do <Arrow />
-          </RunPill>
+          </TextLink>
         </Reveal>
       </div>
     </div>

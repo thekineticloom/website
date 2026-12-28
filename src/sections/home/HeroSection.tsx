@@ -1,15 +1,15 @@
-import { motion, type MotionStyle } from 'motion/react'
+import { motion } from 'motion/react'
 import { useContent, useContentState } from '../../content/ContentProvider'
 import { MediaSection } from '../../components/backgrounds/MediaSection'
 import { ease } from '../../components/motion/ease'
 import { useHeroParallax } from '../../components/motion/useHeroParallax'
 import { Arrow } from '../../components/ui/Icons'
-import { SmartLink } from '../../components/ui/SmartLink'
+import { TextLink } from '../../components/ui/TextLink'
 import { resolveLink } from '../../lib/links'
 
 const THREADS = 9
 
-/** Home hero: full-screen video revealed by angled steel plates sliding apart, brand name rises in word by word, then the headline (h1) and two buttons. Text drifts/fades on scroll. */
+/** Home hero: full-screen video revealed by angled steel plates sliding apart, brand name rises in word by word, then the headline (h1) and two text links. Text drifts/fades on scroll. */
 export function HeroSection() {
   const { hero, site } = useContent()
   const { ready } = useContentState()
@@ -30,8 +30,8 @@ export function HeroSection() {
         </div>
       )}
       <div ref={ref} className="flex flex-1 flex-col">
-        <motion.div style={{ y }} className="container-x pt-safe-header flex min-h-screen-safe flex-1 flex-col justify-center pb-[max(2.5rem,env(safe-area-inset-bottom))]">
-          <motion.div style={{ opacity }}>
+        <motion.div style={{ y, opacity }} className="container-x pt-safe-header flex min-h-screen-safe flex-1 flex-col justify-center pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+          <div>
             <motion.p
               className="label-wide"
               initial={{ opacity: 0, y: 12 }}
@@ -62,24 +62,21 @@ export function HeroSection() {
             >
               {hero.subtitle}
             </motion.h1>
-          </motion.div>
-          {/* A faded parent stops the glass from blurring the film behind it, so each button fades itself */}
-          <motion.div style={{ '--fade': opacity } as MotionStyle}>
             {buttons.length > 0 && (
               <motion.div
-                className="mt-7 flex flex-wrap gap-3 md:mt-9"
-                initial={{ '--enter': 0, y: 12 }}
-                animate={{ '--enter': 1, y: 0 }}
+                className="mt-7 flex flex-wrap gap-x-8 gap-y-2 md:mt-9"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.75, duration: 0.8, ease }}
               >
                 {buttons.map((b, i) => (
-                  <SmartLink key={i} href={b.href} className={`pill px-6 opacity-[calc(var(--enter)*var(--fade))] transition-colors ${i === 0 ? 'pill-glass' : ''}`}>
-                    {b.label} {i === 0 && <Arrow className="h-4 w-4" />}
-                  </SmartLink>
+                  <TextLink key={i} href={b.href} main={i === 0}>
+                    {b.label} {i === 0 && <Arrow />}
+                  </TextLink>
                 ))}
               </motion.div>
             )}
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </MediaSection>

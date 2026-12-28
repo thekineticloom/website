@@ -27,14 +27,6 @@
   }
 }
 
-/* Home buttons with the running light: faint track, light starts at different points */
-.run-pill {
-  border-color: var(--color-line);
-}
-.run-pill .run-line rect {
-  animation-delay: var(--run-delay, 0s);
-}
-
 /* "When should we film first?" photo carousel: soft cross-fade with a slow push-in */
 .cta-photo {
   opacity: 0;
