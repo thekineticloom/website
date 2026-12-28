@@ -172,6 +172,9 @@ function upgradeForNiche(content: SiteContent, d: SiteContent): SiteContent {
     .filter((t) => t?.name?.trim().toLowerCase() !== 'client name')
     .map(({ name: _name, ...t }) => t)
 
+  // Plans: only where the packages part was published empty with its old built-in intro
+  if (!c.packages.items.length && c.packages.intro === 'Pick a starting point. We will shape it around your brand.') c.packages = structuredClone(d.packages)
+
   upgradeWording(c, d)
   return c
 }

@@ -51,7 +51,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return {
         ...base,
         title: `Video Production in Bengaluru: Films, Reels & Photos | ${brand}`,
-        description: `Two partners in Bengaluru making films, reels, photos and carousels for businesses of any kind. We come to you to film, and we edit it ourselves.`,
+        description: `Filmmakers in Bengaluru working only for brands. We plan, film and edit reels, films, photos and carousels for gyms, D2C, motorsport and more.`,
         heading: c.hero.subtitle,
         text: [
           `${c.hero.titleTop} ${c.hero.titleMain}: ${c.hero.eyebrow}`,
@@ -75,7 +75,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return {
         ...base,
         title: t('Reels, Photos, Posting & Marketing for Brands'),
-        description: clip(`${c.services.intro} Based in Bengaluru, for businesses of any kind.`),
+        description: clip(`${c.services.intro} Based in Bengaluru.`),
         crumbs: [{ name: c.services.heading.replace(/\.$/, ''), path }],
         heading: c.services.heading,
         text: [c.services.intro, ...c.services.slides.flatMap((s) => [`${s.title}: ${s.body}`, s.bullets.join(', '), s.note || '']), ...completePackages(c).map((p) => `${p.name}: ${p.suits} ${p.includes.join(', ')}`)].filter(Boolean),
@@ -104,7 +104,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
     case '/contact':
       return {
         ...base,
-        title: t('Contact Us About Your Shoot'),
+        title: t('Tell Us About Your Brand'),
         description: clip(`${c.contact.body} Email ${c.site.email} or message ${c.site.instagramHandle} on Instagram.`),
         crumbs: [{ name: c.contact.title, path }],
         heading: c.contact.heading,

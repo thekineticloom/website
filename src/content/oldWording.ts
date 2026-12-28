@@ -3,6 +3,10 @@
  * Published content that still holds one of these word for word gets today's default; anything edited in /admin stays.
  */
 export const OLD_WORDING: Array<[string, string | string[]]> = [
+  ['site.tagline', 'Video Production Agency'],
+  ['hero.eyebrow', 'Video Production Agency'],
+  ['services.slides.videography.title', 'Videography'],
+  ['services.slides.photography.title', 'Photography'],
   ['site.description', 'The Kinetic Loom is a Bengaluru video production studio making films, reels, photos and carousels for brands of every kind, with posting and marketing support.'],
   ['hero.subtitle', 'Films and reels for brands of every kind.'],
   ['about.heading', 'We are The Kinetic Loom.'],
@@ -23,6 +27,7 @@ export const OLD_WORDING: Array<[string, string | string[]]> = [
   ['services.slides.content-management.bullets', ['Monthly content plan', 'Captions and hooks', 'Scheduling and posting']],
   ['services.slides.marketing-strategy.kicker', '05 — Strategy'],
   ['services.slides.marketing-strategy.body', 'Get clear on who you want to reach and what to say to them, with a marketing consultant who has 10+ years of experience.'],
+  ['services.slides.marketing-strategy.note', 'Available on request, quoted separately.'],
   ['services.slides.marketing-strategy.bullets', ['Audience and positioning', 'Campaign planning', 'Content direction']],
   ['work.intro', 'From a small brand’s very first post to established names, the job is the same: learn how you speak, then make films, photos and carousels that keep people watching.'],
   ['gallery.heading', 'Moments in motion.'],

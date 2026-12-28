@@ -64,7 +64,7 @@ export const galleryClips: GalleryPiece[] = [
   piece('On the gym floor', 'Fitness', trainerPhoto),
 ]
 
-/** "What should we film?" band photos, in order. */
+/** "When should we film first?" band photos, in order. */
 export const ctaPhotos: Media[] = [
   {
     type: 'image',

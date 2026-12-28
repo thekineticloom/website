@@ -4,7 +4,7 @@ import { Arrow, Instagram } from '../../components/ui/Icons'
 import { resolveLink } from '../../lib/links'
 import { RunPill } from '../../components/ui/RunPill'
 
-/** Bottom of the gallery page: "Want something filmed?" with WhatsApp (or Contact us) and form buttons. */
+/** Bottom of the gallery page: "What do your customers never get to see?" with WhatsApp (or Contact us) and form buttons. */
 export function GalleryMore() {
   const { gallery, site } = useContent()
   const primary = resolveLink(gallery.morePrimary, site)

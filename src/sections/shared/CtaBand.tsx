@@ -5,7 +5,7 @@ import { Reveal } from '../../components/motion/Reveal'
 import { resolveLink } from '../../lib/links'
 import { RunPill } from '../../components/ui/RunPill'
 
-/** "What should we film?" band at the end of most pages, over a cross-fading photo carousel. */
+/** "When should we film first?" band at the end of most pages, over a cross-fading photo carousel. */
 export function CtaBand() {
   const { cta, site } = useContent()
   // Older published content still says "Contact Us": show the form button instead

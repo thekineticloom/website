@@ -13,7 +13,7 @@ export const LABELS: Record<string, string> = {
   packages: 'Packages (hidden until one is complete)',
   process: 'Our Process page',
   testimonials: 'Client reviews',
-  cta: '“What should we film?” band',
+  cta: '“When should we film first?” band',
   contact: 'Contact page',
   footer: 'Footer (“Let’s Work Together”)',
 
