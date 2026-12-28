@@ -13,7 +13,7 @@ export const siteConfig: SiteContent = {
     name: 'The Kinetic Loom',
     tagline: 'Filmmakers for brands',
     description:
-      'The Kinetic Loom is a two-partner team of filmmakers in Bengaluru working only for brands. Reels, brand films, photos and carousels, planned, filmed and edited by us.',
+      'The Kinetic Loom is a team of filmmakers for brands in Bengaluru. We plan, film and edit reels, brand films, photos and carousels.',
     url: 'https://thekineticloom.com',
     ogImage: '/media/posters/share.jpg',
     email: 'thekineticloom@gmail.com',
@@ -49,11 +49,11 @@ export const siteConfig: SiteContent = {
 
   about: {
     kicker: 'About us',
-    heading: 'We only film brands.',
+    heading: 'Brands have our full attention.',
     paragraphs: [
-      'We’re a two-partner team in Bengaluru. One of us films and the other edits, so the people you meet are the people who make your reels.',
-      'We come to you. Your space, your products and your people are what nobody else can copy, so that’s what we film.',
-      'We work with gyms, academies, detailers, motorsport and small to medium D2C brands, and with other brands that need good films. We don’t do weddings or personal shoots.',
+      'We are two filmmakers in Bengaluru. One films, the other edits, and you deal with us directly from the first call to the final cut.',
+      'We come to you. Your space, your products and your people are what nobody can copy, so that is where we point the camera.',
+      'We work with gyms, academies, detailers, motorsport and D2C brands, and we welcome any brand that cares how it looks on film. Weddings and personal shoots we leave to others.',
     ],
     stats: [],
     background: media.pitchVideo,
@@ -62,7 +62,7 @@ export const siteConfig: SiteContent = {
   services: {
     kicker: 'Our services',
     heading: 'What we do.',
-    intro: 'We’re filmmakers in Bengaluru, and we only work for brands. We plan, film and edit your reels, brand films and carousels, and we can post them for you too.',
+    intro: 'Your customers are already watching. We make the reels, films and carousels they stop for.',
     background: media.servicesVideo,
     slideSeconds: 12,
     slides: [
@@ -70,7 +70,7 @@ export const siteConfig: SiteContent = {
         id: 'videography',
         title: 'Reels and films',
         kicker: 'Vertical for reels, wide for films',
-        body: 'You don’t need an idea to start. We bring the topics and the scripts, come and film, and send every piece back cut, coloured and captioned.',
+        body: 'You bring the business. We bring the topics, the scripts and the camera. Every piece comes back cut, coloured and captioned.',
         bullets: ['Instagram Reels and YouTube Shorts', 'Brand films, 60 to 90 seconds', 'Customer interview films', 'Event and race-day films'],
         media: media.ballClip,
       },
@@ -78,7 +78,7 @@ export const siteConfig: SiteContent = {
         id: 'photography',
         title: 'Brand photography',
         kicker: 'Products, people and places',
-        body: 'Edited photos of what you sell, the team behind it and the place it happens. We shoot for brands, so no weddings and no personal portraits.',
+        body: 'Your product, the people behind it and the place it happens, photographed and edited to look like one brand in every frame.',
         bullets: ['Product photos', 'Your team at work', 'Gyms, workshops and showrooms', 'Event and race-day photos'],
         media: media.trainerPhoto,
       },
@@ -86,7 +86,7 @@ export const siteConfig: SiteContent = {
         id: 'carousels',
         title: 'Carousels',
         kicker: 'Posts with slides to swipe',
-        body: 'One post that explains one thing, like how your product works or what a first class is like. We write it and design every slide.',
+        body: 'One idea, told slide by slide: how your product works, or what a first class feels like. We write and design it. You approve it.',
         bullets: ['Topics and writing', 'Slide design', 'Captions with search keywords'],
         media: media.foam,
       },
@@ -94,7 +94,7 @@ export const siteConfig: SiteContent = {
         id: 'content-management',
         title: 'Content management and posting',
         kicker: 'When nobody on your side has the time',
-        body: 'We plan the month, post every piece and show you what your audience did. Then we make more of what works and change what doesn’t.',
+        body: 'We plan the month, post every piece and show you the real figures. Then we make more of what works.',
         bullets: ['A plan for the month', 'Posting on the agreed dates', 'Reach and engagement reports', 'Basic brand direction from your results'],
         media: media.scooterClip,
       },
@@ -102,7 +102,7 @@ export const siteConfig: SiteContent = {
         id: 'marketing-strategy',
         title: 'Marketing strategy',
         kicker: 'With our marketing expert',
-        body: 'Branding, strategy and campaigns are led by our marketing expert, a freelance consultant with more than 10 years of experience. The films and the marketing are planned to work together.',
+        body: 'Branding, strategy and campaigns, led by a freelance consultant with more than 10 years of experience. Your films and your marketing are planned together.',
         bullets: ['Branding', 'Strategy', 'Campaigns'],
         note: 'A separate fee, quoted for your brand.',
         media: media.pitchHeader,
@@ -113,20 +113,20 @@ export const siteConfig: SiteContent = {
   work: {
     heading: 'What we’ve done.',
     intro:
-      'Cover your logo. Would people still know the reel is yours? We film the details only your brand has, like the shine on a tank or hands at work.',
+      'Cover your logo. Would they still know it’s you? We film the details that belong only to your brand.',
     button: { label: 'View work', href: '/gallery' },
   },
 
   gallery: {
     kicker: 'Gallery',
     heading: 'Look closer.',
-    intro: 'The shine on a tank, hands on a sticker, the moment a boot meets the ball. These are short clips from our shoots, without sound.',
+    intro: 'The detail is what makes it yours. Short clips from our shoots, shown without sound.',
     background: media.pitchVideo,
     homeLabel: 'Gallery',
     homeButton: { label: 'View gallery', href: '/gallery' },
     clips: galleryClips,
     moreHeading: 'What do your customers never get to see?',
-    moreBody: 'That could be your first reel. Tell us about it and we’ll reply within two working days.',
+    moreBody: 'That is your first reel. Tell us about it, and we’ll reply within two working days.',
     morePrimary: { label: 'WhatsApp us', href: 'whatsapp' },
     moreSecondary: { label: 'Plan your first shoot', href: '/contact#form' },
   },
@@ -134,7 +134,7 @@ export const siteConfig: SiteContent = {
   process: {
     kicker: 'Our process',
     heading: 'One shoot, a month of posts.',
-    intro: 'On most of our plans, one day of filming covers the whole month. Your part is small: approve the plan, be ready on the day and tell us what to change.',
+    intro: 'We carry the work, so you can run your business. On most plans, one day of filming covers the month.',
     // Same video as the home hero (desktop + phone versions)
     background: media.processVideo,
     steps: [
@@ -142,35 +142,35 @@ export const siteConfig: SiteContent = {
         id: 'discovery',
         icon: 'spark',
         title: 'Kick-off call',
-        summary: 'We learn your brand and who you want to reach. We also write down where your page stands today, so you can compare later.',
+        summary: 'We learn your brand, who you want to reach and where your page stands today.',
         details: ['Your brand', 'Your customers', 'Your starting numbers'],
       },
       {
         id: 'planning',
         icon: 'compass',
         title: 'Plan',
-        summary: 'We bring the topics and the scripts. You say yes or no.',
+        summary: 'We bring the topics and the scripts. You simply approve them.',
         details: ['Monthly content plan', 'Scripts', 'Shoot date'],
       },
       {
         id: 'production',
         icon: 'camera',
         title: 'Shoot',
-        summary: 'We come to you with camera and sound, plus lights if your plan has them. You have your people and products ready.',
+        summary: 'We come to you with camera and sound, plus lights on Advanced plans. You have your people and products ready.',
         details: ['Your location', 'Camera and sound', 'Softbox lights on Advanced plans'],
       },
       {
         id: 'post',
         icon: 'sliders',
         title: 'Edit',
-        summary: 'We cut, colour and caption every piece. If something isn’t right, you ask for a revision.',
+        summary: 'We cut, colour and caption every piece. If something isn’t right, tell us and we’ll revise it.',
         details: ['Cut and colour', 'Captions with search keywords', 'At least one free revision a piece'],
       },
       {
         id: 'delivery',
         icon: 'rocket',
         title: 'Post',
-        summary: 'You post, or we post for you. On every plan except Starter, we show you by day 40 what your audience likes, and on day 90 you see your first numbers next to your latest.',
+        summary: 'You post, or we post for you. By day 40 we show you what your audience likes. On day 90 you see your first numbers beside your latest. Both reviews come with every plan except Starter.',
         details: ['Files ready to post', 'Posting on Advanced plans', 'Reviews on day 40 and day 90'],
       },
     ],
@@ -184,7 +184,7 @@ export const siteConfig: SiteContent = {
   // Monthly plans. Never add prices here.
   packages: {
     heading: 'Plans',
-    intro: 'How much do you want to hand over? On Basic plans we plan, script, film, edit and caption. On Advanced plans we post it and report on it too.',
+    intro: 'How much would you like to hand over? With Basic, we make it and you post it. With Advanced, we post and report as well.',
     items: [
       {
         name: 'Growth',
@@ -244,11 +244,11 @@ export const siteConfig: SiteContent = {
   contact: {
     title: 'Contact',
     heading: 'Plan your first shoot',
-    body: 'What you sell, where you are and who you want to reach is enough to start. Not sure which plan fits? Say so and we’ll suggest one. We’ll reply within two working days.',
-    afterForm: 'Rather email or message us? Use the icons below.',
+    body: 'Tell us what you sell and who you want to reach. If you’re unsure about a plan, we’ll suggest one. You’ll hear from us within two working days.',
+    afterForm: 'Prefer email or Instagram? You’ll find both below.',
     background: media.contactVideo,
     submitLabel: 'Send enquiry',
-    successMessage: 'Thank you, we have your message. We’ll reply within two working days.',
+    successMessage: 'Thank you. Your message is with us, and we’ll reply within two working days.',
   },
 
   footer: {

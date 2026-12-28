@@ -31,7 +31,7 @@
     font-family: var(--font-title);
     font-weight: 600;
     letter-spacing: -0.02em;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   .muted {
     color: var(--fg-muted);

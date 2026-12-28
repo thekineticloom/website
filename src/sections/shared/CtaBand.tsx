@@ -21,7 +21,7 @@ export function CtaBand() {
           <h2 className="label-wide">{cta.heading}</h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="statement mt-6 max-w-3xl text-balance">{cta.body}</p>
+          <p className="statement mt-6 max-w-3xl">{cta.body}</p>
         </Reveal>
         <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-x-8 gap-y-2">
           <TextLink href={primary.href} main>

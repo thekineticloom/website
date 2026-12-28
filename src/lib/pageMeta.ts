@@ -51,7 +51,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return {
         ...base,
         title: `Video Production for Brands in Bengaluru | ${brand}`,
-        description: `Video production in Bengaluru (Bangalore), only for brands. We plan, film and edit reels, brand films, photos and carousels for gyms, D2C and motorsport.`,
+        description: `Video production in Bengaluru (Bangalore) for brands. We plan, film and edit reels, brand films, photos and carousels for gyms, D2C and motorsport.`,
         heading: c.hero.subtitle,
         text: [
           `${c.hero.titleTop} ${c.hero.titleMain}: ${c.hero.eyebrow}`,
@@ -75,7 +75,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return {
         ...base,
         title: t('Instagram Reels & Content Plans, Bengaluru'),
-        description: clip(`${c.services.intro}`),
+        description: clip(`${c.services.intro} Monthly content plans for brands in Bengaluru.`),
         crumbs: [{ name: c.services.heading.replace(/\.$/, ''), path }],
         heading: c.services.heading,
         text: [c.services.intro, ...c.services.slides.flatMap((s) => [`${s.title}: ${s.body}`, s.bullets.join(', '), s.note || '']), ...completePackages(c).map((p) => `${p.name}: ${p.suits} ${p.includes.join(', ')}`)].filter(Boolean),
@@ -85,7 +85,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return {
         ...base,
         title: t('Our Work: Reels, Films & Photos'),
-        description: clip(`${c.gallery.intro}`),
+        description: clip(`Reels, films and photos made for brands in Bengaluru. ${c.gallery.intro}`),
         crumbs: [{ name: c.gallery.kicker, path }],
         heading: c.gallery.heading,
         text: [c.gallery.intro, ...c.gallery.clips.map((p) => [p.title, p.category, p.kind, p.summary || p.preview.alt].filter(Boolean).join(', ')).filter(Boolean), `${c.gallery.moreHeading} ${c.gallery.moreBody}`],
@@ -95,7 +95,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
       return {
         ...base,
         title: t('How a Brand Shoot Works'),
-        description: clip(c.process.intro),
+        description: clip(`${c.process.intro} Video shoots for brands in Bengaluru.`),
         crumbs: [{ name: c.process.kicker, path }],
         heading: c.process.heading,
         text: [c.process.intro, ...c.process.steps.map((s) => `${s.title}: ${s.summary}`)],
