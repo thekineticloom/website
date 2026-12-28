@@ -1,9 +1,9 @@
 import { useContent } from '../../content/ContentProvider'
 import { Reveal } from '../../components/motion/Reveal'
 import { Arrow } from '../../components/ui/Icons'
-import { RunPill } from '../../components/ui/RunPill'
+import { TextLink } from '../../components/ui/TextLink'
 
-/** Home "What we've done": heading, intro line and the running-light "View work" button. */
+/** Home "What we've done": heading, intro line and the "View work" link. */
 export function WorkIntro() {
   const { work } = useContent()
   return (
@@ -14,9 +14,9 @@ export function WorkIntro() {
       </Reveal>
       {work.button.label && (
         <Reveal delay={0.1} className="mt-8 md:mt-10">
-          <RunPill href={work.button.href}>
+          <TextLink href={work.button.href}>
             {work.button.label} <Arrow />
-          </RunPill>
+          </TextLink>
         </Reveal>
       )}
     </div>

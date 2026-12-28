@@ -4,30 +4,16 @@ import { Reveal } from '../../components/motion/Reveal'
 import { Instagram, Mail, WhatsApp } from '../../components/ui/Icons'
 import { safeHref, whatsappUrl } from '../../lib/links'
 
-/** Site footer on every page: "Reach us at" WhatsApp (once set) + email + Instagram, giant TKL monogram, copyright + Privacy Policy. */
+/** Site footer on every page: "Reach us at" WhatsApp (once set) + email + Instagram, steel plates pattern, copyright + Privacy Policy. */
 export function Footer() {
   const { footer, site } = useContent()
   return (
     <section aria-label="Footer" className="relative isolate overflow-hidden bg-ink text-[var(--fg)]">
-      {/* Signature TKL monogram: navy → beige gradient fading into black, as on the invoices */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-[5] -translate-x-1/2 -translate-y-1/2 font-wide text-[44vw] leading-none tracking-tighter whitespace-nowrap select-none md:top-auto md:-right-[4vw] md:-bottom-[6vw] md:left-auto md:translate-x-0 md:translate-y-0 md:text-[30vw]"
-        style={{
-          background: 'linear-gradient(115deg, #0a3aa0 0%, #6f7fa8 40%, #ffefd3 70%, rgba(255,239,211,0) 100%)',
-          WebkitBackgroundClip: 'text',
-          backgroundClip: 'text',
-          color: 'transparent',
-          opacity: 0.22,
-          WebkitMaskImage: 'linear-gradient(180deg, #000 30%, transparent 95%)',
-          maskImage: 'linear-gradient(180deg, #000 30%, transparent 95%)',
-        }}
-      >
-        TKL
-      </div>
+      {/* Brand pattern on the right: angled steel plates */}
+      <div aria-hidden="true" className="plates pointer-events-none absolute inset-y-0 right-0 -z-[5] w-3/4 opacity-60 md:w-1/2 md:opacity-100" />
       <footer className="container-x relative pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] md:pt-28">
         <Reveal>
-          <h2 className="font-wide text-2xl md:text-4xl">{footer.heading}</h2>
+          <h2 className="font-title text-2xl md:text-4xl">{footer.heading}</h2>
         </Reveal>
         <Reveal delay={0.1} className="mt-10 md:mt-16">
           <p className="label-wide">Reach us at</p>

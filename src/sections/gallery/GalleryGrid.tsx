@@ -12,9 +12,9 @@ function Tile({ piece }: { piece: GalleryPiece }) {
     <>
       <MediaView media={piece.preview} />
       <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" aria-hidden="true" />
-      {piece.kind === 'Concept work' && <span className="absolute top-3 left-3 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">Concept work</span>}
+      {piece.kind === 'Concept work' && <span className="absolute top-3 left-3 bg-ink px-3 py-1 text-xs font-semibold text-white">Concept work</span>}
       {piece.film && (
-        <span className="absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-navy" aria-hidden="true">
+        <span className="absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-brushed text-ink" aria-hidden="true">
           <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6" fill="currentColor">
             <path d="M7 4.5v15l12-7.5z" />
           </svg>

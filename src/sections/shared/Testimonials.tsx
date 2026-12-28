@@ -70,7 +70,7 @@ export function Testimonials() {
                 onClick={() => setI(n)}
                 className="flex h-11 w-11 items-center justify-center"
               >
-                <span className={`block h-1.5 rounded-full bg-current transition-all ${n === i ? 'w-8' : 'w-3 opacity-40'}`} />
+                <span className={`block h-1.5 bg-current transition-all ${n === i ? 'w-8' : 'w-3 opacity-40'}`} />
               </button>
             ))}
           </div>

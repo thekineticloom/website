@@ -12,7 +12,7 @@ export function LoadingCurtain({ show }: { show: boolean }) {
           exit={{ opacity: 0, transition: { duration: 0.35 } }}
           aria-hidden="true"
         >
-          <Logo animate className="h-24 w-auto [--logo-accent:currentColor] md:h-32" />
+          <Logo animate className="h-24 w-auto md:h-32" />
         </motion.div>
       )}
     </AnimatePresence>

@@ -2,7 +2,7 @@ import { useContent } from '../../content/ContentProvider'
 import { MediaView } from '../../components/backgrounds/MediaView'
 import { Unveil } from '../../components/motion/Unveil'
 import { Arrow } from '../../components/ui/Icons'
-import { RunPill } from '../../components/ui/RunPill'
+import { TextLink } from '../../components/ui/TextLink'
 import { useIsMobile } from '../../lib/hooks'
 
 /**
@@ -30,9 +30,9 @@ export function GalleryReel() {
           <h2 className="h-display text-[clamp(2.4rem,12vw,7.5rem)]">{gallery.homeLabel}</h2>
           {gallery.homeButton.label && (
             <div className="md:mb-3">
-              <RunPill href={gallery.homeButton.href} delay={-1.5}>
+              <TextLink href={gallery.homeButton.href}>
                 {gallery.homeButton.label} <Arrow />
-              </RunPill>
+              </TextLink>
             </div>
           )}
         </div>

@@ -30,18 +30,18 @@
 }
 .run-line rect {
   fill: none;
-  stroke-linecap: round;
+  stroke-linecap: butt;
   animation: run-line 9s linear infinite;
 }
 /* soft tail */
 .run-line .tail {
-  stroke: rgb(255 239 211 / 0.6);
+  stroke: rgb(198 203 208 / 0.6);
   stroke-width: 1;
   stroke-dasharray: 22 78;
 }
 /* brighter head at the front of the tail */
 .run-line .head {
-  stroke: var(--color-cream);
+  stroke: var(--color-white);
   stroke-width: 1.5;
   stroke-dasharray: 3 97;
   stroke-dashoffset: -19;

@@ -1,4 +1,4 @@
-/* Shared building blocks: page container, pill buttons, glass panels. */
+/* Shared building blocks: page container, pill buttons, plain text links over films, glass panels. */
 
 @layer components {
   .container-x {
@@ -15,28 +15,29 @@
     }
   }
 
-  /* Pill / outlined action buttons from the reference designs */
+  /* Action buttons: Line steel, or Brushed for the main one (.pill-solid) */
   .pill {
-    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-5 py-2 text-base font-medium whitespace-nowrap transition-all duration-500 select-none;
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border px-5 py-2 text-base font-medium whitespace-nowrap transition-all duration-500 select-none;
     border-color: var(--line);
+    background: rgb(56 61 66 / 0.72); /* Line steel */
     color: var(--fg);
     transition-timing-function: var(--ease-loom);
   }
   .pill:hover {
-    background: var(--color-cream);
-    border-color: var(--color-cream);
-    color: var(--color-navy);
+    background: var(--color-brushed);
+    border-color: var(--color-brushed);
+    color: var(--color-ink);
   }
   /* use together with .pill: className="pill pill-solid" */
   .pill-solid {
-    background: var(--color-cream);
-    border-color: var(--color-cream);
-    color: var(--color-navy);
+    background: var(--color-brushed);
+    border-color: var(--color-brushed);
+    color: var(--color-ink);
   }
   .pill-solid:hover {
-    background: transparent;
-    border-color: var(--line);
-    color: var(--fg);
+    background: var(--color-white);
+    border-color: var(--color-white);
+    color: var(--color-ink);
   }
 
   .pill svg {
@@ -44,6 +45,27 @@
   }
   .pill:hover svg:not(.run-line) {
     transform: translateX(3px);
+  }
+
+  /* Plain text links used over films instead of boxed buttons. The underline shows they can be tapped;
+     the main one is bolder, with a bright underline and an arrow. Tap height stays 44px. */
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-2 text-lg font-medium whitespace-nowrap underline decoration-1 underline-offset-8 transition-colors duration-300 md:text-xl;
+    color: var(--fg);
+    text-decoration-color: rgb(233 236 237 / 0.4);
+  }
+  .text-link:hover {
+    text-decoration-color: var(--fg);
+  }
+  .text-link-main {
+    @apply font-semibold decoration-2;
+    text-decoration-color: var(--fg);
+  }
+  .text-link svg {
+    transition: transform 0.5s var(--ease-loom);
+  }
+  .text-link:hover svg {
+    transform: translateX(4px);
   }
 
   .glass {

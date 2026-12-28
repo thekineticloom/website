@@ -14,7 +14,7 @@ interface Props {
 
 /**
  * The Kinetic Loom logo as crisp SVG. Colours follow the theme:
- * frame/lens/"the" = currentColor, "Kinetic Loom" + dot = --logo-accent (navy by day, white by night).
+ * frame/lens/"the" = currentColor, "Kinetic Loom" + dot = --logo-accent (not set on the site, so the whole logo is one Cold white silhouette).
  * Reveal: frame wipes in like a film gate opening → lens slides out → wordmark rises → REC dot blinks on.
  */
 export function Logo({ className = '', animate = false, delay = 0, title = 'The Kinetic Loom' }: Props) {

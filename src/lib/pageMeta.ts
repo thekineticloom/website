@@ -50,8 +50,8 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
     case '/':
       return {
         ...base,
-        title: `Video Production in Bengaluru: Films, Reels & Photos | ${brand}`,
-        description: `${brand} makes films, reels, photos and carousels for brands of every kind in Bengaluru and across India. See our work or get in touch.`,
+        title: `Video Production for Brands in Bengaluru | ${brand}`,
+        description: `Video production in Bengaluru (Bangalore) for brands. We plan, film and edit reels, brand films, photos and carousels for gyms, D2C and motorsport.`,
         heading: c.hero.subtitle,
         text: [
           `${c.hero.titleTop} ${c.hero.titleMain}: ${c.hero.eyebrow}`,
@@ -64,7 +64,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
     case '/about':
       return {
         ...base,
-        title: t('About Our Bengaluru Film & Photo Crew'),
+        title: t('Filmmakers for Brands in Bengaluru'),
         description: clip(c.about.paragraphs[0] || c.site.description),
         crumbs: [{ name: c.about.kicker, path }],
         heading: c.about.heading,
@@ -74,8 +74,8 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
     case '/what-we-do':
       return {
         ...base,
-        title: t('Reels, Photos, Posting & Marketing for Brands'),
-        description: clip(`${c.services.intro} For brands of every kind in Bengaluru and across India.`),
+        title: t('Instagram Reels & Content Plans, Bengaluru'),
+        description: clip(`${c.services.intro} Monthly content plans for brands in Bengaluru.`),
         crumbs: [{ name: c.services.heading.replace(/\.$/, ''), path }],
         heading: c.services.heading,
         text: [c.services.intro, ...c.services.slides.flatMap((s) => [`${s.title}: ${s.body}`, s.bullets.join(', '), s.note || '']), ...completePackages(c).map((p) => `${p.name}: ${p.suits} ${p.includes.join(', ')}`)].filter(Boolean),
@@ -84,8 +84,8 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
     case '/gallery':
       return {
         ...base,
-        title: t('Gallery: Our Reels, Films & Photos'),
-        description: clip(`${c.gallery.intro} Work by ${brand}, Bengaluru.`),
+        title: t('Our Work: Reels, Films & Photos'),
+        description: clip(`Reels, films and photos made for brands in Bengaluru. ${c.gallery.intro}`),
         crumbs: [{ name: c.gallery.kicker, path }],
         heading: c.gallery.heading,
         text: [c.gallery.intro, ...c.gallery.clips.map((p) => [p.title, p.category, p.kind, p.summary || p.preview.alt].filter(Boolean).join(', ')).filter(Boolean), `${c.gallery.moreHeading} ${c.gallery.moreBody}`],
@@ -94,8 +94,8 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
     case '/process':
       return {
         ...base,
-        title: t('Our Video Production Process'),
-        description: clip(c.process.intro),
+        title: t('How a Brand Shoot Works'),
+        description: clip(`${c.process.intro} Video shoots for brands in Bengaluru.`),
         crumbs: [{ name: c.process.kicker, path }],
         heading: c.process.heading,
         text: [c.process.intro, ...c.process.steps.map((s) => `${s.title}: ${s.summary}`)],
@@ -104,7 +104,7 @@ export function pageMeta(pathname: string, c: SiteContent): PageMeta {
     case '/contact':
       return {
         ...base,
-        title: t('Contact Us About Your Shoot'),
+        title: t('Plan Your First Shoot'),
         description: clip(`${c.contact.body} Email ${c.site.email} or message ${c.site.instagramHandle} on Instagram.`),
         crumbs: [{ name: c.contact.title, path }],
         heading: c.contact.heading,

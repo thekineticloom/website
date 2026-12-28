@@ -10,7 +10,7 @@ export function ProcessSteps({ steps, active, register }: { steps: ProcessStep[]
       {steps.map((s, i) => (
         <li key={s.id} ref={register(i)} data-index={i} className="grid items-center gap-6 md:grid-cols-[auto_1fr] md:gap-12">
           <motion.div
-            className="flex h-28 w-28 items-center justify-center rounded-full border md:h-44 md:w-44"
+            className="flex h-28 w-28 items-center justify-center border md:h-44 md:w-44"
             animate={{
               scale: i === active ? 1 : 0.86,
               opacity: i === active ? 1 : 0.55,
@@ -22,7 +22,7 @@ export function ProcessSteps({ steps, active, register }: { steps: ProcessStep[]
           </motion.div>
           <motion.div
             className="glass max-w-2xl rounded-3xl p-6 md:p-10"
-            animate={{ opacity: i === active ? 1 : 0.6, x: i === active ? 0 : 8 }}
+            animate={{ opacity: i === active ? 1 : 0.8, x: i === active ? 0 : 8 }}
             transition={{ duration: 0.6, ease }}
           >
             <p className="label-wide muted text-base!">Stage {i + 1}</p>
@@ -30,7 +30,7 @@ export function ProcessSteps({ steps, active, register }: { steps: ProcessStep[]
             <p className="mt-4 text-lg leading-relaxed font-medium md:text-xl">{s.summary}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {s.details.map((d) => (
-                <li key={d} className="pill pointer-events-none text-sm">
+                <li key={d} className="pill pointer-events-none bg-transparent text-sm">
                   {d}
                 </li>
               ))}

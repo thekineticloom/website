@@ -14,7 +14,7 @@
 - `components/backgrounds/`: `MediaView` photo/video player (autoplay rules, posters, pause offscreen) · `MediaSection` · `PageBackdrop` · `PhotoCarousel` · `scrims.ts`
 - `components/motion/`: `Reveal` fade-up on scroll · `useHeroParallax` hero scroll fade · `ease.ts` the one easing curve
 - `components/layout/`: `Layout` · `Header` · `MenuButton` · `SiteMenu` (one list, wide titles) · `DesktopNav` · `menuLinks.ts` (menu order: Home, About Us, What We Do, Gallery, Our Process, Contact) · `LoadingCurtain`
-- `components/ui/`: `RunPill` + `RunLine` running-light buttons · `SmartLink` · `PageIntro` · `DisplayTitle` · `Icons` · `Logo` + `logoPaths.ts`
+- `components/ui/`: `TextLink` underlined links over films (no boxes) · `RunLine` running light in the menu · `SmartLink` · `PageIntro` · `DisplayTitle` · `Icons` · `Logo` + `logoPaths.ts`
 - `lib/`: `hooks.ts` screen size, reduced motion, data saver · `mediaGuard.ts` blocks right-click/long-press save and drag on photos and videos (not in /admin; text stays copyable; `.media-shield` clear layer in `MediaView`, `PhotoCarousel`, `ClientLogos`) · `scroll.ts` hide-bar-on-scroll, scroll spy, #hash jump · `links.ts` safe links · `seo.ts` + `pageMeta.ts` titles/descriptions · `theme.ts` day/night
 - `styles/`: `index.css` imports the rest · `tokens.css` fonts, colours, themes · `base.css` · `components.css` pills, glass · `scrims.css` · `typography.css` · `utilities.css` · `running-light.css` · `effects.css` (also gallery block scrim + film player) · `admin.css`
 - `content/`: `types.ts` content shape · `merge.ts` published over defaults · `ContentProvider.tsx` · `config/site.config.ts` default text (Our Process background = the home hero video; `merge.ts` swaps the old published coffee-foam loop for the hero video) · `data/media.ts` default media (gallery clips in `public/media/gallery/` as desktop 720×1280 + phone 540×960, no audio; CTA photos in `public/media/cta/`). `merge.ts` `upgradeToGallery` drops old published industries content and repoints old links
@@ -31,14 +31,15 @@
 - `content/merge.ts` `upgradeForNiche` replaces old published defaults and retired files; `/api/content` serves the upgraded copy.
 
 ## Wording rule
+- Write as two partners talking to one owner: plain words, facts someone could check, contractions. Skip studio clichés (cinematic, obsessive, story, scroll-stopping). When a default text changes, add the old one to `src/content/oldWording.ts` and raise `RULES` in `functions/api/content.ts`.
 - The studio works with brands of every kind. Don't limit headlines, titles or descriptions to particular industries. Gallery categories only describe a piece.
 
 ## Design rules
 - **Layout:** the owner likes the current page structure, section order and placement. Don't change them unless asked.
-- **Fonts:** Archivo (variable, self-hosted) for everything: set wide (`font-wide`, `h-display`, `label-wide`) for titles and at normal width for reading. `.statement` is the one large sentence of a section.
-- **Colours:** navy `#001C55`, cream `#FFEFD3`, tan `#A89480`, silver `#D9DCE3`, ink `#050A18` (page ground, scrims, footer); giant TKL monogram navy → cream fading to black. Warm white text, cream for section names and main buttons. Corners are tight (4 to 6px); only buttons are round.
+- **Fonts:** the brand kit's Inter Tight Bold for titles (`font-title`, `h-display`, `.statement`) and Inter for text, variable and self-hosted. Titles are in sentence case.
+- **Colours:** brand kit "Blackened Steel", tokens in `styles/tokens.css`: Black steel `#0E0F10` backgrounds, Panel black `#17191B`, Plate `#2A2D30`, Line steel `#383D42` second button, Raw steel `#5C6268` edges, Soft grey `#A3AAB0`, Brushed `#C6CBD0` main button, Cold white `#E9ECED` text. Square corners only. On the site the logo is a small one-colour Cold white silhouette with no box behind it (owner's choice); the share card and icons keep the original on Cold white. Pattern: angled plates with one lit edge (`.plates` in the footer, `.threads` in the opening).
 - **Theme:** follows the device setting (no toggle). One look for both: a nearly neutral dark shade over media, only as strong as the text needs. No colour tint or filter on footage.
-- **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`. The home film opens through ink "threads" that slide apart (`.threads`). Sections fade up 28 px over 0.9 s once; big pictures open from the bottom (`Unveil`). Hero words rise one by one. A thin cream running light circles the current menu item and home/CTA buttons (9 s per lap). CTA photos cross-fade every 5 s. No hero slide on phones. Reduced-motion users get still posters and no animation.
+- **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`. The home film opens through angled steel plates that slide apart (`.threads`). Sections fade up 28 px over 0.9 s once; big pictures open from the bottom (`Unveil`). Hero words rise one by one. A thin running light circles the current menu item and home/CTA buttons (9 s per lap). CTA photos cross-fade every 5 s. No hero slide on phones. Reduced-motion users get still posters and no animation.
 - **Phone first:** 44 px tap targets, safe-area padding, top bar hides on scroll down. Phone changes must leave desktop as it is unless asked.
 
 ## Open issues

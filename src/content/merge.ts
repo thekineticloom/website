@@ -1,4 +1,5 @@
 import { ctaPhotos, galleryClips, media } from '../data/media'
+import { OLD_WORDING } from './oldWording'
 import type { GalleryPiece, Link, Media, SiteContent, Testimonial } from './types'
 
 /** Deep-merge published content over defaults so new fields added in code never come out blank. Arrays are replaced wholesale. */
@@ -32,9 +33,6 @@ const RETIRED: Array<[string[], string[]]> = [
   [['contact', 'body'], ['Share a few details and we will reply within two working days. Prefer email? Tap the address to write to us or copy it.']],
   [['contact', 'submitLabel'], ['Submit']],
   [['footer', 'heading'], ['Lets Work Together']],
-  [['about', 'paragraphs', '1'], [
-    'From sweat-soaked gym floors to idling engines and the quiet craft of local businesses, we show up with cinema-grade kit and a social-first mindset — so the content looks premium and performs where your audience actually scrolls.',
-  ]],
   [['hero', 'subtitle'], ['Films and reels for fitness, sports and automotive brands.', 'Intentional film for brands and beings', 'Intentional film for brands and beings.', 'We weave motion, light and story into content that moves people — and moves your numbers.']],
   [['work', 'intro'], [
     'We have grown alongside small brands from their very first post, and helped established names sharpen the voice they are known for. Whatever the size, the job is the same: learn how you speak, then turn it into films, photos and carousels that feel unmistakably yours and keep people watching.',
@@ -72,6 +70,7 @@ const RETIRED_FILES: Array<[RegExp, Media]> = [
   [/^\/media\/(videos|posters)\/services\.\w+$/, media.servicesVideo],
   [/^\/media\/images\/gym-frame\.jpg$/, media.ballClip],
   [/^\/media\/images\/fitness-(pose|back)\.jpg$/, media.motorsport],
+  [/^\/media\/images\/tripod\.jpg$/, media.trainerPhoto],
   [/^\/media\/gallery\/clip-1(-mobile)?\.\w+$/, galleryClips[0].preview],
   [/^\/media\/gallery\/clip-3(-mobile)?\.\w+$/, galleryClips[1].preview],
   [/^\/media\/gallery\/clip-4(-mobile)?\.\w+$/, galleryClips[3].preview],
@@ -102,6 +101,19 @@ const OPEN_BULLETS: Record<string, string> = {
   'Machines in detail': 'Spaces & interiors',
 }
 
+/** The value at a dotted path; items of a list are found by their id. */
+const step = (node: unknown, key: string): unknown => (Array.isArray(node) ? node.find((x) => isObj(x) && x.id === key) : isObj(node) ? node[key] : undefined)
+
+function upgradeWording(content: SiteContent, d: SiteContent) {
+  for (const [path, old] of OLD_WORDING) {
+    const keys = path.split('.')
+    const last = keys.pop() as string
+    const node = keys.reduce(step, content as unknown)
+    const next = step(keys.reduce(step, d as unknown), last)
+    if (isObj(node) && next !== undefined && JSON.stringify(node[last]) === JSON.stringify(old)) node[last] = Array.isArray(next) ? [...next] : next
+  }
+}
+
 const sameLink = (l: Link | undefined, label: string, href: string) => l?.label?.trim().toLowerCase() === label.toLowerCase() && l.href?.trim() === href
 const OLD_STATS = [/^3\|Crafts under one roof$/i, /^48h\|/i]
 const ONLY_4K = /^4K\|Cinema-grade capture$/i
@@ -125,6 +137,13 @@ function upgradeForNiche(content: SiteContent, d: SiteContent): SiteContent {
 
   if (sameLink(c.hero.primaryCta, 'Contact Us', '/contact')) c.hero.primaryCta = { ...d.hero.primaryCta }
   if (sameLink(c.hero.secondaryCta, 'Our Work', '/gallery')) c.hero.secondaryCta = { ...d.hero.secondaryCta }
+  // Dec 2026: every main button asks for the first shoot
+  if (sameLink(c.hero.primaryCta, 'See our work', '/gallery') && sameLink(c.hero.secondaryCta, 'WhatsApp us', 'whatsapp')) {
+    c.hero.primaryCta = { ...d.hero.primaryCta }
+    c.hero.secondaryCta = { ...d.hero.secondaryCta }
+  }
+  if (sameLink(c.cta.primary, 'Fill our form', '/contact#form')) c.cta.primary = { ...d.cta.primary }
+  if (sameLink(c.gallery.moreSecondary, 'Fill our form', '/contact#form')) c.gallery.moreSecondary = { ...d.gallery.moreSecondary }
   if (sameLink(c.gallery.morePrimary, 'See more on Instagram', c.site.instagramUrl)) c.gallery.morePrimary = { ...d.gallery.morePrimary }
 
   // The studio works with every kind of brand: swap the old built-in points that named only a few
@@ -159,6 +178,11 @@ function upgradeForNiche(content: SiteContent, d: SiteContent): SiteContent {
   c.testimonials.items = (c.testimonials.items as Array<Testimonial & { name?: string }>)
     .filter((t) => t?.name?.trim().toLowerCase() !== 'client name')
     .map(({ name: _name, ...t }) => t)
+
+  // Plans: only where the packages part was published empty with its old built-in intro
+  if (!c.packages.items.length && c.packages.intro === 'Pick a starting point. We will shape it around your brand.') c.packages = structuredClone(d.packages)
+
+  upgradeWording(c, d)
   return c
 }
 

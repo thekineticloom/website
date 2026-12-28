@@ -62,7 +62,7 @@ function Login({ onDone, offline, message }: { onDone: () => void; offline: bool
       <div className="scrim-page absolute inset-0" />
       <form onSubmit={submit} className="glass-strong relative w-full max-w-sm rounded-3xl p-8">
         <Logo animate className="mx-auto h-16 w-auto [--logo-accent:currentColor]" />
-        <h1 className="mt-6 text-center font-wide text-sm tracking-widest uppercase">Website editor</h1>
+        <h1 className="mt-6 text-center font-title text-sm tracking-widest uppercase">Website editor</h1>
         {offline ? (
           <p className="mt-6 rounded-lg bg-amber-500/15 p-3 text-sm text-amber-200">{message || 'The editor backend is not reachable.'}</p>
         ) : (

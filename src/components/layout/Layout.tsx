@@ -39,7 +39,8 @@ export function Layout() {
         </motion.main>
       </AnimatePresence>
       <Footer />
-      <ScrollRestoration />
+      {/* First loads all share the key "default": use the path, so one page never opens at another page's scroll position */}
+      <ScrollRestoration getKey={(l) => (l.key === 'default' ? l.pathname : l.key)} />
       <LoadingCurtain show={!ready} />
     </MotionConfig>
   )

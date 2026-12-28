@@ -43,6 +43,14 @@ const piece = (title: string, category: GalleryPiece['category'], preview: Media
 const ballClip = loop('ball-drill', 'Footballer resting a foot on the ball before a drill')
 const scooterClip = loop('clip-2', 'Hands smoothing a sticker onto a scooter', true)
 
+const trainerPhoto: Media = {
+  type: 'image',
+  src: `${MEDIA_BASE}/media/gallery/trainer.jpg`,
+  srcMobile: `${MEDIA_BASE}/media/gallery/trainer-mobile.jpg`,
+  alt: 'Trainer smiling between sets in a gym',
+  focus: '50% 25%',
+}
+
 /** Gallery previews. Full films are added in /admin (Gallery → Pieces). */
 export const galleryClips: GalleryPiece[] = [
   piece('Ball control', 'Sports', ballClip),
@@ -53,15 +61,10 @@ export const galleryClips: GalleryPiece[] = [
     alt: 'Close-up of a red motorcycle tank and filler cap',
   }),
   piece('Scooter detail', 'Automotive', scooterClip),
-  piece('On the gym floor', 'Fitness', {
-    type: 'image',
-    src: `${MEDIA_BASE}/media/gallery/trainer.jpg`,
-    srcMobile: `${MEDIA_BASE}/media/gallery/trainer-mobile.jpg`,
-    alt: 'Trainer smiling between sets in a gym',
-  }),
+  piece('On the gym floor', 'Fitness', trainerPhoto),
 ]
 
-/** "Ready to work with us?" carousel photos, in order. */
+/** "When should we film first?" band photos, in order. */
 export const ctaPhotos: Media[] = [
   {
     type: 'image',
@@ -77,7 +80,6 @@ export const ctaPhotos: Media[] = [
     alt: 'Trainer smiling between sets in a gym',
     focus: '50% 30%',
   },
-  img('tripod', 'Camera on a tripod mid-shoot', '50% 40%'),
 ]
 
 export const media = {
@@ -112,6 +114,6 @@ export const media = {
   // Photos
   motorsport: img('motorsport', 'Red Yezdi motorcycle tank detail', '50% 60%'),
   foam: img('foam', 'Macro coffee foam texture'),
-  tripod: img('tripod', 'Camera on a tripod mid-shoot', '50% 40%'),
+  trainerPhoto,
   pitchHeader: img('pitch-header', 'Footballer balancing a ball on his head', '40% 60%'),
 } satisfies Record<string, Media>

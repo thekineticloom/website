@@ -24,14 +24,14 @@ export function Packages() {
             return (
               <li key={i}>
                 <Reveal className="glass flex h-full flex-col rounded-3xl p-6 md:p-8">
-                  <h3 className="text-2xl font-semibold">{p.name}</h3>
+                  <h3 className="font-title text-3xl">{p.name}</h3>
                   <p className="muted mt-2">{p.suits}</p>
                   <ul className="mt-6 mb-8 grid gap-2">
                     {p.includes
                       .filter((x) => x.trim())
                       .map((x) => (
                         <li key={x} className="flex items-baseline gap-3">
-                          <span className="h-1.5 w-1.5 shrink-0 -translate-y-0.5 rounded-full bg-current" />
+                          <span className="h-1.5 w-1.5 shrink-0 -translate-y-0.5 bg-current" />
                           {x}
                         </li>
                       ))}
