@@ -181,6 +181,8 @@ export interface PackagesContent {
   heading: string
   intro: string
   items: Package[]
+  /** Panel under the plans: the same service in different monthly amounts. Hidden while `options` is empty. */
+  reelsOnly: { name: string; body: string; options: Array<{ amount: string; detail: string }>; button: Link }
 }
 
 export type ProcessIcon = 'spark' | 'compass' | 'camera' | 'sliders' | 'rocket' | 'chat' | 'film' | 'check'

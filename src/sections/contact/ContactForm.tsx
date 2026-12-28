@@ -10,7 +10,7 @@ export function ContactForm() {
   const { contact, packages, site } = useContent()
   // "Ask about Starter" on a plan opens the form with that plan already written in the message
   const [params] = useSearchParams()
-  const plan = packages.items.find((p) => p.name === params.get('plan'))?.name
+  const plan = [...packages.items, packages.reelsOnly].find((p) => p.name === params.get('plan'))?.name
   const [fields, setFields] = useState<Fields>({ ...EMPTY, message: plan ? `I’d like to know more about the ${plan} plan. We sell ` : '' })
   const [errors, setErrors] = useState<Errors>({})
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({})

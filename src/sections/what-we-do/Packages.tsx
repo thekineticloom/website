@@ -46,7 +46,44 @@ export function Packages() {
             )
           })}
         </ul>
+        <ReelsOnly />
       </div>
     </MediaSection>
+  )
+}
+
+/** Wide panel under the plans: one service, four monthly amounts, one button. */
+function ReelsOnly() {
+  const { packages, site } = useContent()
+  const { name, body, options, button: raw } = packages.reelsOnly
+  const shown = options.filter((o) => o.amount.trim())
+  if (!shown.length) return null
+  const button = raw.label.trim() ? resolveLink(raw, site) : null
+  return (
+    <Reveal className="glass mt-5 grid gap-8 rounded-3xl p-6 md:p-8 lg:grid-cols-[1fr_2fr] lg:gap-12">
+      <div className="flex flex-col">
+        <h3 className="font-title text-3xl">{name}</h3>
+        <p className="muted mt-2 mb-6">{body}</p>
+        {button && (
+          <SmartLink href={button.href} className="pill mt-auto self-start max-lg:hidden">
+            {button.label}
+          </SmartLink>
+        )}
+      </div>
+      <ul className="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-4 lg:items-center">
+        {shown.map((o) => (
+          <li key={o.amount} className="border-t border-[var(--line)] pt-4">
+            <p className="font-title text-2xl font-semibold md:text-3xl">{o.amount}</p>
+            <p className="muted mt-1">a month</p>
+            <p className="mt-3">{o.detail}</p>
+          </li>
+        ))}
+      </ul>
+      {button && (
+        <SmartLink href={button.href} className="pill self-start justify-self-start lg:hidden">
+          {button.label}
+        </SmartLink>
+      )}
+    </Reveal>
   )
 }
