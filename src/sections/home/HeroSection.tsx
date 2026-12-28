@@ -9,7 +9,7 @@ import { resolveLink } from '../../lib/links'
 
 const THREADS = 9
 
-/** Home hero: full-screen video revealed by ink "threads" sliding apart, brand name rises in word by word, then the headline (h1) and two buttons. Text drifts/fades on scroll. */
+/** Home hero: full-screen video revealed by angled steel plates sliding apart, brand name rises in word by word, then the headline (h1) and two buttons. Text drifts/fades on scroll. */
 export function HeroSection() {
   const { hero, site } = useContent()
   const { ready } = useContentState()
@@ -23,7 +23,7 @@ export function HeroSection() {
       {/* Extra shade behind the text: all over on phones, from the left on desktop, so bright footage can pass behind it */}
       <div className="absolute inset-0 -z-10 bg-black/35 md:bg-transparent md:bg-gradient-to-r md:from-black/50 md:via-black/40 md:to-black/20" aria-hidden="true" />
       {ready && (
-        <div className="threads pointer-events-none absolute inset-0 -z-10 flex" aria-hidden="true">
+        <div className="threads pointer-events-none absolute -z-10 flex" aria-hidden="true">
           {Array.from({ length: THREADS }, (_, i) => (
             <span key={i} className="thread" style={{ animationDelay: `${0.1 + Math.abs(i - (THREADS - 1) / 2) * 0.06}s` }} />
           ))}
@@ -40,7 +40,7 @@ export function HeroSection() {
             >
               {hero.titleTop}
             </motion.p>
-            <p className="mt-2 font-wide text-[clamp(2.8rem,17vw,7rem)] md:text-[9.6vw] 2xl:text-[9rem] leading-[0.9] tracking-[-0.045em]! uppercase">
+            <p className="mt-2 font-title text-[clamp(3.4rem,21vw,8rem)] leading-[0.92] tracking-[-0.04em]! md:text-[12.5vw] 2xl:text-[12rem]">
               {words.map((w, i) => (
                 <span key={i} className="inline-block pr-[0.25em] align-bottom [clip-path:inset(-50%_-30%_-8%_-30%)]">
                   <motion.span
@@ -55,7 +55,7 @@ export function HeroSection() {
               ))}
             </p>
             <motion.h1
-              className="mt-6 max-w-3xl text-[clamp(1.55rem,7vw,2.1rem)] leading-[1.12] font-medium tracking-[-0.025em] text-balance md:mt-8 md:text-4xl xl:text-5xl"
+              className="mt-6 max-w-3xl text-[clamp(1.55rem,7vw,2.1rem)] leading-[1.12] font-title font-semibold tracking-[-0.025em] text-balance md:mt-8 md:text-4xl xl:text-5xl"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.6, duration: 0.8, ease }}
@@ -70,7 +70,7 @@ export function HeroSection() {
                 transition={{ delay: 1.75, duration: 0.8, ease }}
               >
                 {buttons.map((b, i) => (
-                  <SmartLink key={i} href={b.href} className={`pill px-6 ${i === 0 ? 'pill-solid' : 'bg-ink/40'}`}>
+                  <SmartLink key={i} href={b.href} className={`pill px-6 ${i === 0 ? 'pill-solid' : ''}`}>
                     {b.label} {i === 0 && <Arrow className="h-4 w-4" />}
                   </SmartLink>
                 ))}

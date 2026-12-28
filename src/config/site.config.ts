@@ -13,7 +13,7 @@ export const siteConfig: SiteContent = {
     name: 'The Kinetic Loom',
     tagline: 'Filmmakers for brands',
     description:
-      'The Kinetic Loom is a two-partner team of filmmakers in Bengaluru working only for brands: reels, films, photos and carousels, planned, filmed and edited by us.',
+      'The Kinetic Loom is a two-partner team of filmmakers in Bengaluru working only for brands. Reels, brand films, photos and carousels, planned, filmed and edited by us.',
     url: 'https://thekineticloom.com',
     ogImage: '/media/posters/share.jpg',
     email: 'thekineticloom@gmail.com',
@@ -30,8 +30,8 @@ export const siteConfig: SiteContent = {
     titleTop: 'The',
     titleMain: 'Kinetic Loom',
     subtitle: 'Be the brand they stop for.',
-    primaryCta: { label: 'See our work', href: '/gallery' },
-    secondaryCta: { label: 'WhatsApp us', href: 'whatsapp' },
+    primaryCta: { label: 'Plan your first shoot', href: '/contact#form' },
+    secondaryCta: { label: 'See our work', href: '/gallery' },
     background: media.heroVideo,
   },
 
@@ -62,7 +62,7 @@ export const siteConfig: SiteContent = {
   services: {
     kicker: 'Our services',
     heading: 'What we do.',
-    intro: 'We’re filmmakers, and we only work for brands. We plan, film and edit your reels, films and carousels, and we can post them for you too.',
+    intro: 'We’re filmmakers in Bengaluru, and we only work for brands. We plan, film and edit your reels, brand films and carousels, and we can post them for you too.',
     background: media.servicesVideo,
     slideSeconds: 12,
     slides: [
@@ -70,7 +70,7 @@ export const siteConfig: SiteContent = {
         id: 'videography',
         title: 'Reels and films',
         kicker: 'Vertical for reels, wide for films',
-        body: 'We bring the topics and the scripts, then come and film. Every piece reaches you cut, coloured and captioned.',
+        body: 'You don’t need an idea to start. We bring the topics and the scripts, come and film, and send every piece back cut, coloured and captioned.',
         bullets: ['Instagram Reels and YouTube Shorts', 'Brand films, 60 to 90 seconds', 'Customer interview films', 'Event and race-day films'],
         media: media.ballClip,
       },
@@ -128,7 +128,7 @@ export const siteConfig: SiteContent = {
     moreHeading: 'What do your customers never get to see?',
     moreBody: 'That could be your first reel. Tell us about it and we’ll reply within two working days.',
     morePrimary: { label: 'WhatsApp us', href: 'whatsapp' },
-    moreSecondary: { label: 'Fill our form', href: '/contact#form' },
+    moreSecondary: { label: 'Plan your first shoot', href: '/contact#form' },
   },
 
   process: {
@@ -170,8 +170,8 @@ export const siteConfig: SiteContent = {
         id: 'delivery',
         icon: 'rocket',
         title: 'Post',
-        summary: 'You post, or we post for you. We look at what held your audience and use it to plan the next month.',
-        details: ['Files ready to post', 'Posting on Advanced plans', 'What to film next'],
+        summary: 'You post, or we post for you. By day 40 we show you what your audience likes. On day 90 you see your first numbers next to your latest.',
+        details: ['Files ready to post', 'Posting on Advanced plans', 'Day 40 and day 90 reviews'],
       },
     ],
   },
@@ -184,43 +184,43 @@ export const siteConfig: SiteContent = {
   // Monthly plans. Never add prices here.
   packages: {
     heading: 'Plans',
-    intro: 'On Advanced plans we make it, post it and report on it. On Basic plans we make it and you post it. Every plan includes a content plan, scripts, filming, editing and captions.',
+    intro: 'How much do you want to hand over? On Basic plans we plan, script, film, edit and caption. On Advanced plans we post it and report on it too.',
     items: [
       {
         name: 'Growth',
         suits: 'Advanced, for a small D2C brand with no time to post',
         includes: ['8 reels', '12 carousels', '8 alternate openings for ads', '1 shoot day', 'Posting and a monthly report', '1 free revision a piece'],
-        button: { label: 'Ask about Growth', href: '/contact#form' },
+        button: { label: 'Ask about Growth', href: '/contact?plan=Growth#form' },
       },
       {
         name: 'Brand builder',
-        suits: 'Advanced, for a D2C brand that runs ads every month',
+        suits: 'Advanced, our pick for a D2C brand that runs ads every month',
         includes: ['12 reels', '10 carousels', '12 alternate openings for ads', '2 shoot days', 'Posting and a monthly report', '2 free revisions a piece'],
-        button: { label: 'Ask about Brand builder', href: '/contact#form' },
+        button: { label: 'Ask about Brand builder', href: '/contact?plan=Brand+builder#form' },
       },
       {
         name: 'Full studio',
         suits: 'Advanced, for a bigger D2C, vehicle or sports brand with lots to film',
         includes: ['16 reels', '12 carousels', '16 alternate openings for ads', '3 shoot days and 20 edited photos', 'Posting, with weekly and monthly reports', '2 free revisions a piece'],
-        button: { label: 'Ask about Full studio', href: '/contact#form' },
+        button: { label: 'Ask about Full studio', href: '/contact?plan=Full+studio#form' },
       },
       {
         name: 'Starter',
         suits: 'Basic, for a brand starting out or a local service',
         includes: ['4 reels', '10 carousels', '1 shoot day', '1 free revision a piece'],
-        button: { label: 'Ask about Starter', href: '/contact#form' },
+        button: { label: 'Ask about Starter', href: '/contact?plan=Starter#form' },
       },
       {
         name: 'Balanced',
-        suits: 'Basic, for a gym or academy with regular classes to show',
+        suits: 'Basic, our pick for a gym or academy with regular classes to show',
         includes: ['6 reels', '8 carousels', '1 shoot day', '1 free revision a piece'],
-        button: { label: 'Ask about Balanced', href: '/contact#form' },
+        button: { label: 'Ask about Balanced', href: '/contact?plan=Balanced#form' },
       },
       {
         name: 'Reels first',
         suits: 'Basic, for a detailer or a brand that lives on video',
         includes: ['8 reels', '6 carousels', '1 shoot day', '1 free revision a piece'],
-        button: { label: 'Ask about Reels first', href: '/contact#form' },
+        button: { label: 'Ask about Reels first', href: '/contact?plan=Reels+first#form' },
       },
     ],
   },
@@ -234,7 +234,7 @@ export const siteConfig: SiteContent = {
   cta: {
     heading: 'When should we film first?',
     body: 'Tell us what you sell and what you’d like more people to know about it. We’ll reply within two working days to set up a call.',
-    primary: { label: 'Fill our form', href: '/contact#form' },
+    primary: { label: 'Plan your first shoot', href: '/contact#form' },
     secondary: { label: 'See our work', href: '/gallery' },
     background: media.trainerPhoto,
     // Swap or add photos in /admin (“When should we film first?” band → Background photos)
@@ -243,8 +243,8 @@ export const siteConfig: SiteContent = {
 
   contact: {
     title: 'Contact',
-    heading: 'Tell us about your brand',
-    body: 'What you sell, where you are and who you want to reach is enough to start. We’ll reply within two working days.',
+    heading: 'Plan your first shoot',
+    body: 'What you sell, where you are and who you want to reach is enough to start. Not sure which plan fits? Say so and we’ll suggest one. We’ll reply within two working days.',
     afterForm: 'Rather email or message us? Use the icons below.',
     background: media.contactVideo,
     submitLabel: 'Send enquiry',

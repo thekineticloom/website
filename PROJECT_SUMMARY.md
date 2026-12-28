@@ -36,10 +36,10 @@
 
 ## Design rules
 - **Layout:** the owner likes the current page structure, section order and placement. Don't change them unless asked.
-- **Fonts:** Archivo (variable, self-hosted) for everything: set wide (`font-wide`, `h-display`, `label-wide`) for titles and at normal width for reading. `.statement` is the one large sentence of a section.
-- **Colours:** navy `#001C55`, cream `#FFEFD3`, tan `#A89480`, silver `#D9DCE3`, ink `#050A18` (page ground, scrims, footer); giant TKL monogram navy → cream fading to black. Warm white text, cream for section names and main buttons. Corners are tight (4 to 6px); only buttons are round.
+- **Fonts:** the brand kit's Inter Tight Bold for titles (`font-title`, `h-display`, `.statement`) and Inter for text, variable and self-hosted. Titles are in sentence case.
+- **Colours:** brand kit "Blackened Steel", tokens in `styles/tokens.css`: Black steel `#0E0F10` backgrounds, Panel black `#17191B`, Plate `#2A2D30`, Line steel `#383D42` second button, Raw steel `#5C6268` edges, Soft grey `#A3AAB0`, Brushed `#C6CBD0` main button, Cold white `#E9ECED` text. Square corners only. The logo is always the original on a Cold white plate (`LogoPlate`), never straight on dark. Pattern: angled plates with one lit edge (`.plates` in the footer, `.threads` in the opening).
 - **Theme:** follows the device setting (no toggle). One look for both: a nearly neutral dark shade over media, only as strong as the text needs. No colour tint or filter on footage.
-- **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`. The home film opens through ink "threads" that slide apart (`.threads`). Sections fade up 28 px over 0.9 s once; big pictures open from the bottom (`Unveil`). Hero words rise one by one. A thin cream running light circles the current menu item and home/CTA buttons (9 s per lap). CTA photos cross-fade every 5 s. No hero slide on phones. Reduced-motion users get still posters and no animation.
+- **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`. The home film opens through angled steel plates that slide apart (`.threads`). Sections fade up 28 px over 0.9 s once; big pictures open from the bottom (`Unveil`). Hero words rise one by one. A thin running light circles the current menu item and home/CTA buttons (9 s per lap). CTA photos cross-fade every 5 s. No hero slide on phones. Reduced-motion users get still posters and no animation.
 - **Phone first:** 44 px tap targets, safe-area padding, top bar hides on scroll down. Phone changes must leave desktop as it is unless asked.
 
 ## Open issues

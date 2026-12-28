@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { AnimatePresence } from 'motion/react'
 import { useContent } from '../../content/ContentProvider'
-import { Logo } from '../ui/Logo'
+import { LogoPlate } from '../ui/LogoPlate'
 import { useHideOnScroll } from '../../lib/scroll'
 import { menuLinks } from './menuLinks'
 import { MenuButton } from './MenuButton'
@@ -11,7 +11,7 @@ import { DesktopNav } from './DesktopNav'
 
 /**
  * Fixed top bar. Phone: logo left, plain hamburger right. Desktop: circled menu button left, logo, text links right.
- * Hides while scrolling down and comes back on scroll up, so page text never runs under the logo.
+ * The original logo hangs from the top edge on its Cold white plate. Hides while scrolling down and comes back on scroll up, so page text never runs under the logo.
  */
 export function Header() {
   const content = useContent()
@@ -54,10 +54,10 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-black/70 to-transparent transition-transform duration-500 ease-[var(--ease-loom)] ${tucked && !open ? '-translate-y-full' : ''}`}
+      className={`fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-black/70 to-transparent transition-transform duration-500 ease-[var(--ease-loom)] ${tucked && !open ? '-translate-y-[102%]' : ''}`}
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
-      <div className="container-x flex h-18 items-center gap-3 md:h-20 md:gap-5">
+      <div className="container-x flex h-24 items-center gap-3 md:gap-5">
         <div className="relative order-last ml-auto md:order-none md:ml-0">
           <MenuButton
             ref={btnRef}
@@ -78,8 +78,8 @@ export function Header() {
           </AnimatePresence>
         </div>
 
-        <Link to="/" className="flex min-h-11 items-center gap-3" aria-label={`${site.name} home`}>
-          <Logo className="h-8 w-auto md:h-10 [--logo-accent:currentColor]" />
+        <Link to="/" className="flex items-center gap-4" aria-label={`${site.name} home`}>
+          <LogoPlate />
           <span className="hidden text-base font-medium whitespace-nowrap xl:inline">{site.tagline}</span>
         </Link>
 

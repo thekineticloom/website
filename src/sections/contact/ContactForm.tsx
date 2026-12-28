@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useContent } from '../../content/ContentProvider'
 import { FormField } from './FormField'
@@ -7,8 +7,11 @@ import { EMPTY, sendEnquiry, validate, type Errors, type Fields } from './contac
 
 /** The enquiry form (validation, spam trap, sending state) and the "Message sent" card that replaces it. */
 export function ContactForm() {
-  const { contact, site } = useContent()
-  const [fields, setFields] = useState<Fields>(EMPTY)
+  const { contact, packages, site } = useContent()
+  // "Ask about Starter" on a plan opens the form with that plan already written in the message
+  const [params] = useSearchParams()
+  const plan = packages.items.find((p) => p.name === params.get('plan'))?.name
+  const [fields, setFields] = useState<Fields>({ ...EMPTY, message: plan ? `I’d like to know more about the ${plan} plan. We sell ` : '' })
   const [errors, setErrors] = useState<Errors>({})
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -57,7 +60,7 @@ export function ContactForm() {
           className="glass flex min-h-80 flex-col items-start justify-center rounded-3xl p-8"
           role="status"
         >
-          <p className="font-wide text-2xl">Message sent</p>
+          <p className="font-title text-2xl">Message sent</p>
           <p className="mt-4 text-lg text-white/85">{contact.successMessage}</p>
           <button type="button" className="pill mt-8" onClick={() => setStatus('idle')}>
             Send another

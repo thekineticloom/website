@@ -20,13 +20,12 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-navy);
-    color: #fff;
+    background: var(--color-raw);
+    color: var(--color-white);
   }
   :focus-visible {
-    outline: 2px solid var(--color-cream);
+    outline: 2px solid var(--color-white);
     outline-offset: 3px;
-    border-radius: 6px;
   }
   @media (prefers-reduced-motion: reduce) {
     html {

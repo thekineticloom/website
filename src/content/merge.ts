@@ -137,6 +137,13 @@ function upgradeForNiche(content: SiteContent, d: SiteContent): SiteContent {
 
   if (sameLink(c.hero.primaryCta, 'Contact Us', '/contact')) c.hero.primaryCta = { ...d.hero.primaryCta }
   if (sameLink(c.hero.secondaryCta, 'Our Work', '/gallery')) c.hero.secondaryCta = { ...d.hero.secondaryCta }
+  // Dec 2026: every main button asks for the first shoot
+  if (sameLink(c.hero.primaryCta, 'See our work', '/gallery') && sameLink(c.hero.secondaryCta, 'WhatsApp us', 'whatsapp')) {
+    c.hero.primaryCta = { ...d.hero.primaryCta }
+    c.hero.secondaryCta = { ...d.hero.secondaryCta }
+  }
+  if (sameLink(c.cta.primary, 'Fill our form', '/contact#form')) c.cta.primary = { ...d.cta.primary }
+  if (sameLink(c.gallery.moreSecondary, 'Fill our form', '/contact#form')) c.gallery.moreSecondary = { ...d.gallery.moreSecondary }
   if (sameLink(c.gallery.morePrimary, 'See more on Instagram', c.site.instagramUrl)) c.gallery.morePrimary = { ...d.gallery.morePrimary }
 
   // The studio works with every kind of brand: swap the old built-in points that named only a few

@@ -15,28 +15,29 @@
     }
   }
 
-  /* Pill / outlined action buttons from the reference designs */
+  /* Action buttons: Line steel, or Brushed for the main one (.pill-solid) */
   .pill {
-    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-5 py-2 text-base font-medium whitespace-nowrap transition-all duration-500 select-none;
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border px-5 py-2 text-base font-medium whitespace-nowrap transition-all duration-500 select-none;
     border-color: var(--line);
+    background: rgb(56 61 66 / 0.72); /* Line steel */
     color: var(--fg);
     transition-timing-function: var(--ease-loom);
   }
   .pill:hover {
-    background: var(--color-cream);
-    border-color: var(--color-cream);
-    color: var(--color-navy);
+    background: var(--color-brushed);
+    border-color: var(--color-brushed);
+    color: var(--color-ink);
   }
   /* use together with .pill: className="pill pill-solid" */
   .pill-solid {
-    background: var(--color-cream);
-    border-color: var(--color-cream);
-    color: var(--color-navy);
+    background: var(--color-brushed);
+    border-color: var(--color-brushed);
+    color: var(--color-ink);
   }
   .pill-solid:hover {
-    background: transparent;
-    border-color: var(--line);
-    color: var(--fg);
+    background: var(--color-white);
+    border-color: var(--color-white);
+    color: var(--color-ink);
   }
 
   .pill svg {

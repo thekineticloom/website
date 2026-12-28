@@ -9,7 +9,7 @@ export function ReachUsLinks() {
     <div className="mt-6 flex gap-3">
       <a
         href={`mailto:${site.email}?subject=${encodeURIComponent('Project enquiry')}`}
-        className="inline-flex size-14 items-center justify-center rounded-full border border-[var(--line)] transition-colors duration-500 hover:bg-cream hover:text-navy"
+        className="inline-flex size-14 items-center justify-center border border-[var(--line)] transition-colors duration-500 hover:bg-brushed hover:text-ink"
         aria-label={`Email us at ${site.email}`}
         title={site.email}
       >
@@ -19,7 +19,7 @@ export function ReachUsLinks() {
         href={safeHref(site.instagramUrl)}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex size-14 items-center justify-center rounded-full border border-[var(--line)] transition-colors duration-500 hover:bg-cream hover:text-navy"
+        className="inline-flex size-14 items-center justify-center border border-[var(--line)] transition-colors duration-500 hover:bg-brushed hover:text-ink"
         aria-label={`Instagram ${site.instagramHandle}`}
         title={site.instagramHandle}
       >
@@ -30,7 +30,7 @@ export function ReachUsLinks() {
           href={whatsappUrl(site.whatsapp)}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex size-14 items-center justify-center rounded-full border border-[var(--line)] transition-colors duration-500 hover:bg-cream hover:text-navy"
+          className="inline-flex size-14 items-center justify-center border border-[var(--line)] transition-colors duration-500 hover:bg-brushed hover:text-ink"
           aria-label="WhatsApp us"
           title="WhatsApp us"
         >

@@ -45,7 +45,7 @@ export function ServiceSlides({ c }: { c: ServiceCarousel }) {
         {!paused && !reduce && n > 1 && (
           <motion.span
             key={`p-${index}`}
-            className="absolute inset-x-0 bottom-0 h-1 origin-left bg-cream"
+            className="absolute inset-x-0 bottom-0 h-1 origin-left bg-brushed"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: slideSeconds, ease: 'linear' }}

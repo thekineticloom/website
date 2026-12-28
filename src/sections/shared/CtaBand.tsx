@@ -4,12 +4,13 @@ import { PhotoCarousel } from '../../components/backgrounds/PhotoCarousel'
 import { Reveal } from '../../components/motion/Reveal'
 import { resolveLink } from '../../lib/links'
 import { RunPill } from '../../components/ui/RunPill'
+import { SmartLink } from '../../components/ui/SmartLink'
 
 /** "When should we film first?" band at the end of most pages, over a cross-fading photo carousel. */
 export function CtaBand() {
   const { cta, site } = useContent()
   // Older published content still says "Contact Us": show the form button instead
-  const primary = cta.primary.label.trim().toLowerCase() === 'contact us' ? { label: 'Fill our form', href: '/contact#form' } : resolveLink(cta.primary, site)
+  const primary = cta.primary.label.trim().toLowerCase() === 'contact us' ? { label: 'Plan your first shoot', href: '/contact#form' } : resolveLink(cta.primary, site)
   const secondary = resolveLink(cta.secondary, site)
   const photos = (cta.photos || []).filter((p) => p?.src && p.type === 'image')
   return (
@@ -23,7 +24,9 @@ export function CtaBand() {
           <p className="statement mt-6 max-w-3xl">{cta.body}</p>
         </Reveal>
         <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-4">
-          <RunPill href={primary.href}>{primary.label}</RunPill>
+          <SmartLink href={primary.href} className="pill pill-solid">
+            {primary.label}
+          </SmartLink>
           <RunPill href={secondary.href} delay={-2.5}>
             {secondary.label}
           </RunPill>

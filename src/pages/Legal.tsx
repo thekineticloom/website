@@ -24,7 +24,7 @@ function Shell({ title, intro, children }: { title: string; intro: string; child
   )
 }
 
-const H = ({ children }: { children: ReactNode }) => <h2 className="pt-4 font-wide text-base text-white md:text-lg">{children}</h2>
+const H = ({ children }: { children: ReactNode }) => <h2 className="pt-4 font-title text-base text-white md:text-lg">{children}</h2>
 const Ul = ({ children }: { children: ReactNode }) => <ul className="list-disc space-y-2 pl-5">{children}</ul>
 
 export function Privacy() {

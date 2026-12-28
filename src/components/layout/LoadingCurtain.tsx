@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Logo } from '../ui/Logo'
+import { LogoPlate } from '../ui/LogoPlate'
 
 /** Brief intro curtain with the animated logo while live content loads (max ~2.5s, usually <300ms). */
 export function LoadingCurtain({ show }: { show: boolean }) {
@@ -12,7 +12,7 @@ export function LoadingCurtain({ show }: { show: boolean }) {
           exit={{ opacity: 0, transition: { duration: 0.35 } }}
           aria-hidden="true"
         >
-          <Logo animate className="h-24 w-auto [--logo-accent:currentColor] md:h-32" />
+          <LogoPlate animate className="p-6 md:p-8" size="w-40 md:w-56" />
         </motion.div>
       )}
     </AnimatePresence>

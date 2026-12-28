@@ -17,9 +17,9 @@
   .scrim-card {
     background: linear-gradient(90deg, rgb(var(--scrim-rgb) / 0.72) 0%, rgb(var(--scrim-rgb) / 0.25) 55%, rgb(var(--scrim-rgb) / 0.05) 100%);
   }
-  .scrim-navy {
-    background:
-      linear-gradient(180deg, rgb(0 28 85 / 0.86) 0%, rgb(0 28 85 / 0.78) 50%, rgb(0 14 45 / 0.92) 100%);
+  /* Panel black over the contact background */
+  .scrim-panel {
+    background: linear-gradient(180deg, rgb(23 25 27 / 0.9) 0%, rgb(23 25 27 / 0.86) 50%, rgb(14 15 16 / 0.96) 100%);
   }
 
 }

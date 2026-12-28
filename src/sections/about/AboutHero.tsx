@@ -32,7 +32,7 @@ export function AboutHero() {
               {about.stats.map((s) => (
                 <div key={s.label}>
                   <dt className="muted order-2 text-xs md:text-sm">{s.label}</dt>
-                  <dd className="font-wide text-3xl md:text-5xl">{s.value}</dd>
+                  <dd className="font-title text-3xl md:text-5xl">{s.value}</dd>
                 </div>
               ))}
             </dl>
